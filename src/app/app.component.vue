@@ -4,8 +4,10 @@
 <template>
   <div class="modal-container" ref="MainModalDOMELement"></div>
 
-  <main app-component >
-    <RouterView />
+  <main id="appComponent">
+      <section id="container">
+        <RouterView />
+      </section>
   </main>
 </template>
 

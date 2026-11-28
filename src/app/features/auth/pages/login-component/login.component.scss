@@ -15,18 +15,22 @@ main [login-component] {
     }
 
     [image-component] {
-        width: 200px;
+        width: clamp(200px, 50%, 400px);
         margin: $largeSize;
     } 
 
     b {
+        @include FadeIn;
         background-color: $err;
         color: $white;
         padding: $mediumSize $largeSize;
         border-radius: $largeSize;
         font-size: $preferred_font_size;
+        transform: translateX(10px) translateY(100px);
 
-        @include FadeIn;
+        &::first-letter {
+            text-transform: capitalize;
+        }
     }
 
     [form-component] {

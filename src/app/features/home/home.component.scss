@@ -1,0 +1,162 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/patterns" as *;
+
+main [home-component] {
+    @include PageContainer;
+    padding: $mediumSize 0;
+    display: flex;
+    flex-flow: column;
+    gap: $mediumSize;
+
+    & > section {
+        @include ContentContainer;
+        @include WhiteContainer;
+        flex: 1;
+        display: flex;
+        gap: $mediumSize;
+        padding: $mediumSize;
+
+        & > div {
+            flex: 1;
+            height: clamp(300px, 100%, 700px);
+            margin: auto 0;
+
+            &.left {
+                display: flex;
+                flex-flow: column;
+                justify-content: center;
+                padding-left: $largeSize;
+                gap: $largeSize;
+
+                h3 {
+                    color: $primary;
+                }
+
+                h1{
+                    font-size: $largeSize * 2;
+                    font-weight: 900;
+                }
+
+                p{
+                    max-width: 500px;
+                }
+
+                button {
+                    @include ButtonTemplate;
+                    width: max-content;
+                    display: flex;
+                    align-items: center;
+                    gap: $largeSize;
+                    font-weight: 900;
+                    border: solid 1px $primary !important;
+                    margin-top: $mediumSize;
+                    transition: .4s ease;
+
+                    span {
+                        @include BoxContainer(30px);
+                        display: grid;
+                        place-items: center;
+                        border-radius: 50%;
+                        border: solid 1px $white;
+                    }
+
+                    &:hover {
+                        @include ButtonTemplate($white);
+                        color: $primary;
+
+                        span {
+                            border-color: $primary;
+                        }
+                    }
+                }
+            }
+
+            &.right {
+                position: relative;
+                display: grid;
+                place-items: center;
+
+                .circle {
+                    @include BoxContainer(400px);
+                    @include PositionAbsoluteCenter;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: $gradient_1;
+                    z-index: 1;
+                }
+
+                img {
+                    @include BoxContainer(600px);
+                    border-radius: 50%;
+                    position: relative;
+                    object-fit: contain;
+                    z-index: 2;
+                }
+            }
+        }
+    }
+
+    @media (min-width: 1700px) {
+        padding: $largeSize 0;
+        gap: $largeSize;
+
+        & > section {
+            padding: $mediumSize 300px;
+
+            .left {
+                h3 {
+                    font-size: $largeSize;
+                }
+
+                h1 {
+                    font-size: $largeSize * 10;
+                    max-width: 450px;
+                }
+            }
+
+            .right {
+                .circle {
+                    @include BoxContainer(500px !important);
+                }
+
+                img {
+                    @include BoxContainer(700px !important);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1100px) {
+        & > section {
+            .right {
+                display: none !important;
+            }
+
+            .left {
+                @include Pattern2;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    }
+
+    @media (max-width: 650px) {
+        & > section {
+            .left {
+                padding-left: 0px !important;
+                padding: 0 $mediumSize;
+
+                h1{
+                    font-size: $largeSize * 1.5 !important;
+                }
+
+                p{
+                    font-weight: bold;
+                    color: $primary;
+                }
+            }
+        }
+    }
+
+}

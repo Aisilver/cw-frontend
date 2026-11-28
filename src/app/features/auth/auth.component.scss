@@ -1,10 +1,8 @@
 @use "/src/partial-styles/variables" as *;
 @use "/src/partial-styles/mixings" as *;
-@use "/src/partial-styles/patterns" as *;
 
 main[auth-component] {
     @include PageContainer;
-    @include Pattern1(-.9);
     display: flex;
     flex-flow: column;
     align-items: center;

@@ -5,7 +5,7 @@
   <main auth-component>
     <NavComponent navStyle="logo-only"/>
 
-    <section class="wrapper">
+    <section class="wrapper" ref="Container">
         <section class="route-wrapper">
           <logoComponent/>
           <RouterView/>

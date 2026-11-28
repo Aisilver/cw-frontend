@@ -1,6 +1,10 @@
+import type { CSSProperties } from "vue";
+
 export type Vars = {
-    duration?: number
-} & Partial<CSSStyleDeclaration>
+    duration?: number;
+    xAxis?: number;
+    yAxis?: number;
+} & CSSProperties
 
 export class Animator {
 
@@ -8,12 +12,27 @@ export class Animator {
 
     private delay = (duration: number = .5) => new Promise<void>((res) =>  setTimeout(() => res(), duration * 1000))
 
-    set(target: HTMLElement, vars: Partial<CSSStyleDeclaration>) {
+    set(target: HTMLElement, vars: Vars) {
         Object.assign(target.style, vars)
     }
 
+    private X_Y_deserilizers (vars: Vars): Vars {
+        const {xAxis , yAxis, ...rest} = vars
+        
+        if(xAxis || yAxis)
+            rest.transform = String()
+
+        if(xAxis)
+            rest.transform += ` translateX(${xAxis}px)`
+        
+        if (yAxis)
+            rest.transform += ` translateY(${yAxis}px)`
+
+        return rest
+    }
+
     async to (target: HTMLElement, vars: Vars) {
-        const {duration, ...rest} = vars
+        const {duration, ...rest} = this.X_Y_deserilizers(vars)
 
         target.style.transition = this.getTransitionValue(duration)
 
@@ -23,12 +42,13 @@ export class Animator {
     }
 
     async from(target: HTMLElement, vars: Vars) {
-        let targetOrgStyleValues: Partial<CSSStyleDeclaration> = {}
+        let targetOrgStyleValues: Vars = {}
 
-        const { duration , ...fromStyles } = vars
+        const { duration, ...fromStyles } = this.X_Y_deserilizers(vars)
 
-        for (const styles in fromStyles) {
-            targetOrgStyleValues[styles] = target.style[styles]
+        for (const styleKey in fromStyles) {
+            //@ts-ignore
+            targetOrgStyleValues[styleKey] = target.style[styleKey]
         }
 
         target.style.transition = 'none'

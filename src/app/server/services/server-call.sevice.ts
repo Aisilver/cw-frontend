@@ -1,9 +1,9 @@
 import { DefineService } from '../../functions/define-service.func'
-import { _UserService } from '../../main-services/user-service/user.service'
 import { InjectService } from '../../functions/inject-service.func'
 import type { ApiResponse } from '@shared/common'
-import { _ServerResponseDecryptionService } from './response-decryptor.service'
 import type { ServerCallBehavior } from '../types'
+import { fetchRetry } from '@/app/functions/fetch-retry.func'
+import { _AuthService } from '@/app/main-services/auth-service/auth.service'
 
 type CallMethods<Data = unknown> = {
   get(): Promise<ApiResponse<Data>>
@@ -32,7 +32,7 @@ class ServerCallService {
     if(!bodyIsNotJSON) headers.append('Content-type', 'application/json; charset=utf-8')
 
     if (!doNotIncludeAccessToken) {
-      const { AccessToken } = InjectService(_UserService)
+      const { AccessToken } = InjectService(_AuthService)
 
       headers.append('Authorization', `Bearer ${AccessToken}`)
     }
@@ -48,28 +48,38 @@ class ServerCallService {
     }
   }
 
-  private generateHttpPromise<Data = undefined>(
-    url: string,
-    method: keyof CallMethods,
-    headers: Headers,
-    data?: any,
-  ) {
-    return new Promise<ApiResponse<Data>>((res, rej) => {
-      fetch(url, {
-        headers,
-        method,
-        ...(data && {
-          body: data,
-        }),
-      })
-        .then(async (response) => {
-          const serializedResponse = await this.serializeResponse(response)
+  private async generateHttpPromise<Data = undefined>(url: string, method: keyof CallMethods, headers: Headers, data?: any) {
+    let finalResponse: ApiResponse<Data>
 
-          res(serializedResponse)
-        })
-
-        .catch((err) => rej(err))
+    const requestfetch = fetch(url, {
+      headers,
+      method,
+      ...(data && {body: data })
     })
+
+    try {
+      const response = await fetchRetry(requestfetch, { count: 1,
+        delay: async (err, retryCount) => {
+          
+          const decision = await this.onRetry(err, retryCount)
+          
+          return {
+            continueRetry: decision
+          }
+        
+        }
+      })
+
+      finalResponse = await response.json()
+    } catch (error: any) {
+      //@ts-ignore
+      finalResponse = {
+        state: "failed",
+        message: error.message
+      }
+    }
+
+    return finalResponse
   }
 
   private urlFormatter(params?: (string | number)[] | string, queries = {}): string {
@@ -98,25 +108,19 @@ class ServerCallService {
     else return urlstr()
   }
 
-  private async serializeResponse(response: Response) {
-    const serverResponseDecryptor = InjectService(_ServerResponseDecryptionService),
-      { headers } = response
-
-    let serializedData: ApiResponse<any>
+  private async onRetry (err: any, count: number): Promise<boolean> {
+    let retry = true
 
     try {
-      if (headers.get('x-encrypted-data'))
-        serializedData = JSON.parse(await serverResponseDecryptor.decrypt(await response.json()))
-      else serializedData = await response.json()
-    } catch (error: any) {
+      
+    
+    } catch {
+      
+      retry = false
 
-      serializedData = {
-        data: null,
-        state: 'failed',
-        message: error.message,
-      }
+    } finally {
+      return retry
     }
-    return serializedData
   }
 }
 

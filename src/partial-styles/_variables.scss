@@ -1,3 +1,5 @@
+@use "./functions" as *;
+
 @font-face {
     font-family: PlusJakartaSans;
     src: url("/font/PlusJakartaSans-VariableFont_wght.ttf") format("woff2-variations"),
@@ -36,3 +38,7 @@ $black: #000;
 $white: #FFF;
 
 $grey: #d9d9d9;
+
+// GRADIENTS
+
+$gradient_1: linear-gradient( 45deg, custom_transparentize($pallet_pink, -0.2), custom_transparentize($pallet_purple, -0.2));

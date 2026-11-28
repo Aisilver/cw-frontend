@@ -88,7 +88,7 @@ export default defineComponent({
         },
 
         closeLoader () { 
-            if(!this.FloatDOMElement) throw Error("failed to close: loader container cannot be found")
+            if(!this.FloatDOMElement) return
 
             render(null, this.FloatDOMElement)
 

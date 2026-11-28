@@ -2,7 +2,8 @@ import { Animator } from '@/app/classes/animator/animator.class'
 import { defineComponent, ref } from 'vue'
 import loaderComponent from '../loader-component/loader.component.vue'
 import { APP_IMAGE_PATHs_CONFIGURATIONS } from '@/app/configurations/image-paths.config.ts'
-import { Delay } from '@/app/functions/delay.func.ts'
+import { InjectService } from '@/app/functions/inject-service.func.ts'
+import { _ImageComponentService } from './services/image-component.service.ts'
 
 type DefaultImageTypes = 'no-user' | 'no-image'
 
@@ -30,9 +31,11 @@ export default defineComponent({
       
     animator = new Animator(),
 
-    loader = ref<InstanceType<typeof loaderComponent> | null>(null)
+    loader = ref<InstanceType<typeof loaderComponent> | null>(null),
 
-    return { ImgElement, animator, loader }
+    service = InjectService(_ImageComponentService)
+
+    return { ImgElement, animator, loader, service }
   },
 
   mounted() {
@@ -53,6 +56,7 @@ export default defineComponent({
   
   methods: {
     setImageFit (fit = "cover") {
+      //@ts-ignore
       if(this.ImgElement) this.animator.set(this.ImgElement, { objectFit: fit })
     },
 
@@ -68,22 +72,42 @@ export default defineComponent({
       }
     },
 
-    loadImage() {
+    async animateImgElement (duration = 3) {
+      if(this.ImgElement) 
+      await this.animator.from(this.ImgElement, {opacity: "0", duration})
+    },
+
+    async loadImage() {
+      if(!this.src || !this.ImgElement) return
+
+      if(!this.service.ImgRecord.has(this.src)) {
+        const finalSrc = await this.loadImageWithLoader()
+
+        this.service.ImgRecord.set(String(finalSrc), true)
+      } else {
+        this.ImgElement.src = this.src
+
+        this.animateImgElement(1)
+      }
+    },
+
+    async loadImageWithLoader() {
         if(!this.loader) return
 
-        const defaultImage = this.getDefaultImage(this.defaultImage as DefaultImageTypes),
+        const defaultImage = this.getDefaultImage(this.defaultImage as DefaultImageTypes)
         
-        url = this.src ?? defaultImage
+        let url = this.src ?? defaultImage
 
-        this.loader.load(() => new Promise<void>((res) => {
+        await this.loader.load(() => new Promise<void>((res) => {
           if(!this.ImgElement) throw Error("image element cannot be found")
 
           this.ImgElement.onload = () => res()
 
           this.ImgElement.onerror = () => {
+            url = defaultImage
 
             if(this.ImgElement) 
-              this.ImgElement.src = defaultImage 
+              this.ImgElement.src = url
 
               res()
           }
@@ -91,9 +115,9 @@ export default defineComponent({
           this.ImgElement.src = url
         }))
 
-        .then(() => {
-          if(this.ImgElement) this.animator.from(this.ImgElement, {opacity: "0", duration: 3})
-        })
+        await this.animateImgElement()
+
+        return url
     }
   },
 })

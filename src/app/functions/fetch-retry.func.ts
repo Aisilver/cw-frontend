@@ -7,9 +7,7 @@ type Option = {
 export async function fetchRetry<Response>(target: Promise <Response>, opts?: Option) {
     let response!: Response,
 
-    count = opts?.count ?? 3,
-
-    timeout = opts?.timeout ?? 0
+    count = opts?.count ?? 3
 
     while (!response) {
 
@@ -17,8 +15,7 @@ export async function fetchRetry<Response>(target: Promise <Response>, opts?: Op
                 response = await new Promise ((res, rej) => {
                     let timeoutId!: number
 
-                    if(timeout)
-                        timeoutId = setTimeout(() => rej(), timeout)
+                    if(opts?.timeout) timeoutId = setTimeout(() => rej(), opts.timeout)
 
                     target.then(data => res(data))
 

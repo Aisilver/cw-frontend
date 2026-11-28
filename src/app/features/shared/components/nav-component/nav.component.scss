@@ -3,22 +3,44 @@
 @use "/src/partial-styles/functions" as *;
 
 main [nav-component] {
-    position: static;
     width: 100vw;
-    margin-top: $largeSize;
     display: flex;
     justify-content: center;
-    z-index: 5;
-
-    section {
-        @include ContentContainer;
-        @include WhiteContainer(transparent, false);
-        display: flex;
-    }
 
     &:not(.logo-only) {
         section {
             @include WhiteContainer;
         }
-    }   
+    }  
+    
+    section {
+        @include ContentContainer;
+        @include WhiteContainer(transparent, false);
+        display: flex;
+        justify-content: space-between;
+
+        div {
+            display: flex;
+            gap: $mediumSize;
+
+            button {
+                font-size: $mediumSize + $smallSize;
+                font-weight: bold;
+
+                &.sign-up {
+                    @include ButtonTemplate;
+                }
+
+                &.login {
+                    @include ButtonTemplate($white, $primary);
+                }
+            }
+
+            @media (max-width: 500px) {
+                button:is(.signUp) {
+                    display: none;
+                }
+            }
+        }
+    }
 }

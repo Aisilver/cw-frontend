@@ -8,6 +8,10 @@
     &::first-letter {
         text-transform: capitalize;
     }
+
+    @media (min-width: 1500px) {
+        font-size: $largeSize * 1.5;
+    }
 }
 
 @mixin AuthPageSwitchTextStyle {
@@ -17,5 +21,6 @@
         color: $primary;
         text-decoration: underline;
         cursor: pointer;
+        font-weight: bold;
     }
 }

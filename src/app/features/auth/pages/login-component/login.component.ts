@@ -7,6 +7,7 @@ import loaderComponent from "@/app/features/shared/components/loader-component/l
 import { MainFeaturesRouter } from "@/app/features/shared/services/features-router.service";
 import { Delay } from "@/app/functions/delay.func";
 import { InjectService } from "@/app/functions/inject-service.func";
+import { _AuthService } from "@/app/main-services/auth-service/auth.service";
 import { _UserService } from "@/app/main-services/user-service/user.service";
 import { _AuthRouteCallService } from "@/app/server/routes/auth-route-call/auth-route-call.service";
 import type { SigninCredentials } from "@shared/routes";
@@ -34,7 +35,7 @@ export default defineComponent({
 
         AuthApiCall = InjectService(_AuthRouteCallService),
 
-        UserService = InjectService(_UserService),
+        AuthService = InjectService(_AuthService),
 
         mainFeaturesRouter = new MainFeaturesRouter(),
 
@@ -47,7 +48,7 @@ export default defineComponent({
             PasswordModel, 
             Loader, 
             AuthApiCall,
-            UserService,
+            AuthService,
             mainFeaturesRouter, 
             ErrorMessage
         }
@@ -63,11 +64,9 @@ export default defineComponent({
 
             this.AuthApiCall.responseChecker(response, 
                 payload => {
-                    this.UserService.setAccessToken(payload.auth_key)
+                    this.AuthService.initUser(payload)
 
-                    this.UserService.setAccount(payload.account)
-
-                    this.mainFeaturesRouter.toApp(this.UserService.MyAccount.userName)
+                    this.mainFeaturesRouter.toApp(payload.account.userName)
                 },
 
                 errMessage => {
