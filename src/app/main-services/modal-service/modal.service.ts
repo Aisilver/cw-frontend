@@ -1,6 +1,6 @@
 import { createVNode, render, type Component } from 'vue'
 import { DefineService } from '@/app/functions/define-service.func'
-import { Animator } from '@/app/classes/animator/animator.class'
+import { Animator, type Vars } from '@/app/classes/animator/animator.class'
 import { BehaviouralSubject } from '@/app/classes/subject-event/behavioural-subject-event.class'
 
 type ModalStateTypes = 'close' | "pending" | "open"
@@ -20,12 +20,12 @@ class ModalService {
 
   private animator = new Animator()
 
-  private modalPreState: Partial<CSSStyleDeclaration> = {
+  private modalPreState: Vars = {
     pointerEvents: "none",
     opacity: "0"
   }
 
-  private modalPostState: Partial<CSSStyleDeclaration> = {
+  private modalPostState: Vars = {
     pointerEvents: "all",
     opacity: "1"
   }
