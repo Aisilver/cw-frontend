@@ -8,7 +8,7 @@ export function AssetsPathBuilder (opts: Options) {
     const {name, ext, folder} = opts
     
     if(folder) 
-        return `/${folder}/${name}.${ext}`
+        return `${import.meta.env.BASE_URL}${folder}/${name}.${ext}`
     else
-        return `/${name}.${ext}`
+        return `${import.meta.env.BASE_URL}${name}.${ext}`
 }
