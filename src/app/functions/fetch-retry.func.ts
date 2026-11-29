@@ -13,7 +13,7 @@ export async function fetchRetry<Response>(target: Promise <Response>, opts?: Op
 
             try {
                 response = await new Promise ((res, rej) => {
-                    let timeoutId!: number
+                    let timeoutId: any
 
                     if(opts?.timeout) timeoutId = setTimeout(() => rej(), opts.timeout)
 
