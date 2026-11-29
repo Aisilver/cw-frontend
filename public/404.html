@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+      const segmentCount = 1;
+      const location = window.location;
+
+      const redirect = location.pathname
+        .split('/')
+        .slice(0, 1 + segmentCount)
+        .join('/');
+
+      const path = location.pathname
+        .slice(redirect.length);
+
+      const query = location.search;
+      const hash = location.hash;
+
+      location.replace(
+        location.origin + redirect +
+        '/?/' + path + query + hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
