@@ -1,6 +1,7 @@
 @use "/src/partial-styles/variables" as *;
 @use "/src/partial-styles/mixings" as *;
 @use "/src/partial-styles/patterns" as *;
+@use "/src/partial-styles/functions" as *;
 
 main [home-component] {
     @include PageContainer;
@@ -23,11 +24,38 @@ main [home-component] {
             margin: auto 0;
 
             &.left {
+                position: relative;
                 display: flex;
                 flex-flow: column;
                 justify-content: center;
                 padding-left: $largeSize;
                 gap: $largeSize;
+
+                .img-wrap {
+                    @include BoxContainer(100%);
+                    position: absolute;
+                    display: none;
+                    z-index: 1;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        @include BoxContainer(100%);
+                        background-color: custom_transparentize($black);
+                        top: 0;
+                        left: 0;
+                    }
+
+                    img {
+                        @include BoxContainer(inherit);
+                        object-fit: cover;
+                    }
+                }
+
+                & > *:not(img) {
+                    position: relative;
+                    z-index: 2;
+                }
 
                 h3 {
                     color: $primary;
@@ -134,7 +162,6 @@ main [home-component] {
             }
 
             .left {
-                @include Pattern2;
                 align-items: center;
                 text-align: center;
             }
@@ -143,17 +170,34 @@ main [home-component] {
 
     @media (max-width: 650px) {
         & > section {
+            padding: 0 !important;
+            overflow: hidden;
+
             .left {
                 padding-left: 0px !important;
-                padding: 0 $mediumSize;
+
+                .img-wrap {
+                    display: block !important;
+
+                    &::after {
+                        @include Pattern2;
+                    }
+                }
+
+                h1, h3, p {
+                    padding: 0 $mediumSize;
+                }
+
+                h1, h3 {
+                    color: $white !important;
+                }
 
                 h1{
                     font-size: $largeSize * 1.5 !important;
                 }
 
                 p{
-                    font-weight: bold;
-                    color: $primary;
+                    color: $grey;
                 }
             }
         }

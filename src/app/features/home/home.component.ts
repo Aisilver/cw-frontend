@@ -24,9 +24,11 @@ export default defineComponent ({
 
         mainFeaturesRouter = new MainFeaturesRouter(),
 
-        LandingImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.LANDING_IMAGE
+        LandingImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.LANDING_IMAGE,
 
-        return { userService, mainFeaturesRouter, LandingImageUrl, LandingImageDOM, CircleDOM, animator }
+        MobileLandingImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.MOBILE_LANDING_IMAGE
+
+        return { userService, mainFeaturesRouter, LandingImageUrl, MobileLandingImageUrl, LandingImageDOM, CircleDOM, animator }
     },
 
     computed: {

@@ -16,7 +16,7 @@ type CallMethods<Data = unknown> = {
 }
 
 class ServerCallService {
-  
+
   private get Enviroment() {
     return import.meta.env
   }
@@ -59,7 +59,7 @@ class ServerCallService {
     })
 
     try {
-      const response = await fetchRetry(requestfetch, { count: 1,
+      const response = await fetchRetry(() => requestfetch, { count: 1,
         delay: async (err, retryCount) => {
           
           const decision = await this.onRetry(err, retryCount)

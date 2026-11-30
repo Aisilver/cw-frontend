@@ -4,6 +4,8 @@ export const APP_IMAGE_PATHs_CONFIGURATIONS = {
     LOGO: AssetsPathBuilder({name: "logo", ext: "png"}),
 
     LANDING_IMAGE: AssetsPathBuilder({folder: "images", name: "landing-image", ext: "png"}),
+
+    MOBILE_LANDING_IMAGE: AssetsPathBuilder({folder: "images", name: "mobile-landing-image", ext: "jpeg"}),
     
     CONNECTION_LOST: AssetsPathBuilder({folder: "images", name: "undraw_connection-lost_am29", ext: "svg"}),
 

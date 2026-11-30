@@ -37,7 +37,7 @@ main [nav-component] {
             }
 
             @media (max-width: 500px) {
-                button:is(.signUp) {
+                button:is(.sign-up) {
                     display: none;
                 }
             }

@@ -60,10 +60,10 @@ export default defineComponent({
       if(this.ImgElement) this.animator.set(this.ImgElement, { objectFit: fit })
     },
 
-    getDefaultImage(imgKey: DefaultImageTypes = 'no-image') {
+    getDefaultImage() {
       const {USER_ICON, NO_IMAGE} = APP_IMAGE_PATHs_CONFIGURATIONS
 
-      switch (imgKey) {
+      switch (this.defaultImage) {
         case 'no-user':
           return USER_ICON
 
@@ -78,14 +78,14 @@ export default defineComponent({
     },
 
     async loadImage() {
-      if(!this.src || !this.ImgElement) return
+      if(!this.ImgElement) return
 
-      if(!this.service.ImgRecord.has(this.src)) {
+      if(!this.service.ImgRecord.has(this.src ?? this.getDefaultImage())) {
         const finalSrc = await this.loadImageWithLoader()
 
         this.service.ImgRecord.set(String(finalSrc), true)
       } else {
-        this.ImgElement.src = this.src
+        this.ImgElement.src = this.src ?? this.getDefaultImage()
 
         this.animateImgElement(1)
       }
@@ -94,7 +94,7 @@ export default defineComponent({
     async loadImageWithLoader() {
         if(!this.loader) return
 
-        const defaultImage = this.getDefaultImage(this.defaultImage as DefaultImageTypes)
+        const defaultImage = this.getDefaultImage()
         
         let url = this.src ?? defaultImage
 

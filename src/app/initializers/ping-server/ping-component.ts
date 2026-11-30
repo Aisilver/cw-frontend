@@ -1,11 +1,8 @@
+import { Animator } from "@/app/classes/animator/animator.class";
 import { APP_IMAGE_PATHs_CONFIGURATIONS } from "@/app/configurations/image-paths.config";
 
-export class PingComponent {
-    readonly TotalRetries = 2
-
-    readonly TryDurationinMS = 15_0000; //15s
-
-    private tries = 1
+class PingComponent {
+    private animator = new Animator()
 
     private readonly html = `
         <div class="icon-holder">
@@ -16,11 +13,11 @@ export class PingComponent {
             </div>
         </div>
 
-        <h3 class="title">Getting things ready...</h3>
+        <h3 class="title"></h3>
 
         <div class="line"></div>
 
-        <p class="text">Please wait while we make sure everything is okay.</p>
+        <p class="text"></p>
     `
 
     private declare componentBody: HTMLElement
@@ -57,25 +54,23 @@ export class PingComponent {
         this.TextElement = this.componentBody.querySelector(".text")
     }
 
-    Retrying () {
-        this.tries++
+    Initialize () {
+        this.animator.set(this.componentBody, {display: "flex"})
+    }
 
-        if(this.tries < this.TotalRetries) {
-            this.titleElement.innerText = "Still trying to connect…"
+    async UpdatePingUi (titleText: string, text: string, lineAnimationDur = 10) {
+        this.titleElement.innerText = titleText
 
-            this.TextElement.innerText = "The server isn't responding just yet. We're giving it another try. Thanks for your patience!"
-        }
+        this.TextElement.innerText = text
 
-        else if(this.tries == this.TotalRetries){
-            this.titleElement.innerText = "Trying for the last time..."
-        }
+        await this.animator.to(this.lineElement, {width: "70%", duration: lineAnimationDur})
     }
 
     PingSuccessfull() {
         this.componentBody.remove()
     }
 
-    Failed () {
+    Failed (titleText: string, text: string) {
         const {CONNECTION_LOST} = APP_IMAGE_PATHs_CONFIGURATIONS
 
         this.lineElement.remove()
@@ -84,8 +79,8 @@ export class PingComponent {
             <img src="${CONNECTION_LOST}">
         `
 
-        this.titleElement.innerText = "Failed to connect with server..."
-
-        this.TextElement.innerText = "We couldn't reach the server. Try again later."
+        this.UpdatePingUi(titleText, text)
     }
 }
+
+export const _PingComponent = new PingComponent ()

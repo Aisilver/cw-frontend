@@ -5,8 +5,12 @@
     <main home-component>
         <nav-component/>
 
-        <section class="landing-page">
+        <section>
             <div class="left">
+                <div class="img-wrap">
+                    <img :src="MobileLandingImageUrl" alt="">
+                </div>
+
                 <h3>LEARN, PLAY, GROW</h3>
 
                 <h1>Discover more. Do more.</h1>

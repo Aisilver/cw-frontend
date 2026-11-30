@@ -28,4 +28,4 @@ class AuthService {
     }
 }
 
-export const _AuthService = DefineService("auth-service", new AuthService()) 
+export const _AuthService = DefineService("auth-service", new AuthService())  

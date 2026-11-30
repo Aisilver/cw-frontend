@@ -31,25 +31,45 @@ export class Animator {
         return rest
     }
 
-    async to (target: HTMLElement, vars: Vars) {
-        const {duration, ...rest} = this.X_Y_deserilizers(vars)
+    private targetOriginalStyleValuesExtractor (target: HTMLElement, newStyleValues: {}) {
+        let targetOrgStyleValues: Vars = {}
 
-        target.style.transition = this.getTransitionValue(duration)
+        for (const styleKey in newStyleValues) {
+            //@ts-ignore
+            targetOrgStyleValues[styleKey] = target.style[styleKey]
+        }
+
+        return targetOrgStyleValues
+    }
+
+    private async setTransition (target: HTMLElement, transition: string) {
+        target.style.transition = transition
+
+        // Allow the browser to apply the transition first
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    }
+
+    async to (target: HTMLElement, vars: Vars) {
+        const {duration, ...rest} = this.X_Y_deserilizers(vars),
+
+        orgStyles = this.targetOriginalStyleValuesExtractor(target, rest)
+
+        await this.setTransition(target, this.getTransitionValue(duration))
 
         Object.assign(target.style, rest)
 
         await this.delay(duration)
+
+        await this.setTransition(target, "none")
+
+        Object.assign(target.style, orgStyles)
     }
 
     async from(target: HTMLElement, vars: Vars) {
-        let targetOrgStyleValues: Vars = {}
 
-        const { duration, ...fromStyles } = this.X_Y_deserilizers(vars)
+        const { duration, ...fromStyles } = this.X_Y_deserilizers(vars),
 
-        for (const styleKey in fromStyles) {
-            //@ts-ignore
-            targetOrgStyleValues[styleKey] = target.style[styleKey]
-        }
+        orgStyles = this.targetOriginalStyleValuesExtractor(target, fromStyles)
 
         target.style.transition = 'none'
         Object.assign(target.style, fromStyles)
@@ -57,9 +77,9 @@ export class Animator {
         // Force the browser to register the starting styles.
         target.getBoundingClientRect()
 
-        target.style.transition = this.getTransitionValue(duration)
+        await this.setTransition(target, this.getTransitionValue(duration))
         
-        Object.assign(target.style, targetOrgStyleValues)
+        Object.assign(target.style, orgStyles)
 
         await this.delay(duration)
     }

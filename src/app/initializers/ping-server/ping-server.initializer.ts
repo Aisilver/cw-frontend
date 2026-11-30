@@ -1,31 +1,35 @@
 import { InjectService } from '@/app/functions/inject-service.func'
 import { _AppRouteCallService } from '@/app/server/routes/app-route-call/app-route-call.service'
 import { _ServerCallService } from '@/app/server/services/server-call.sevice'
-import { PingComponent } from './ping-component'
 import { fetchRetry } from '@/app/functions/fetch-retry.func'
-
-const pingComponent = new PingComponent()
+import { _PingComponent } from './ping-component'
 
 export async function INIT_pingServer() {
-  const AppAPiCall = InjectService(_AppRouteCallService)
+  const TotalRetries = 2,
 
-  try {
-    await fetchRetry(AppAPiCall.ping(), {
-      count: pingComponent.TotalRetries,
+  TryDurationinMS = 15_000, //15s,
 
-      timeout: pingComponent.TryDurationinMS,
+  pingLineAnimationDuration = TryDurationinMS / 1000,
+  
+  AppAPiCall = InjectService(_AppRouteCallService)
 
-      delay() {
-        pingComponent.Retrying()
+  _PingComponent.UpdatePingUi("Getting things ready...", "Please wait while we make sure everything is okay.", pingLineAnimationDuration)
 
-        return { continueRetry: true }
-      },
-    })
+  await fetchRetry(() => AppAPiCall.ping(), {
+    count: TotalRetries,
 
-    pingComponent.PingSuccessfull()
-  } catch (error: any) {
-    pingComponent.Failed()
+    timeout: TryDurationinMS,
 
-    throw error
-  }
+    delay(err, count) {
+      const retryMessage = "The server isn't responding just yet. We're giving it another try. Thanks for your patience!"
+
+      if(count < TotalRetries)
+        _PingComponent.UpdatePingUi("Still trying to connect…", retryMessage, pingLineAnimationDuration)
+      
+      else if(count == TotalRetries)
+        _PingComponent.UpdatePingUi("Trying for the last time...", retryMessage, pingLineAnimationDuration) 
+
+      return { continueRetry: true }
+    },
+  })
 }
