@@ -16,6 +16,7 @@ type CallMethods<Data = unknown> = {
 }
 
 class ServerCallService {
+  
   private get Enviroment() {
     return import.meta.env
   }

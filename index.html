@@ -6,23 +6,6 @@
     <link rel="stylesheet" href="/icon-plugins/all.min.css">
     <link rel="stylesheet" href="/styles/ping-component-style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-      (function () {
-        const redirect = window.location.search;
-      
-        if (redirect.startsWith('?/')) {
-          const decoded = redirect.slice(2);
-          const path = decoded.replace(/~and~/g, '&');
-        
-          window.history.replaceState(
-            null,
-            '',
-            window.location.pathname.replace(/\/$/, '') +
-            '/' + path
-          );
-        }
-      })();
-    </script>
     <title>AfterClass</title>
   </head>
   <style>
