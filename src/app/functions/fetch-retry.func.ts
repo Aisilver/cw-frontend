@@ -1,7 +1,9 @@
+export type RetryDecision = {continueRetry: boolean}
+
 type Option = {
     count?: number,
     timeout?: number
-    delay(err: any, retryCount: number): Promise<{continueRetry: boolean}> | {continueRetry: boolean}
+    delay(err: any, retryCount: number): Promise<RetryDecision> | RetryDecision
 }
 
 export async function fetchRetry<Response>(target: () => Promise<Response>, opts?: Option) {
@@ -15,13 +17,14 @@ export async function fetchRetry<Response>(target: () => Promise<Response>, opts
 
             try {
                 response = await new Promise (async (res, rej) => {
-                    let timeoutId: any
 
-                    if(opts?.timeout) timeoutId = setTimeout(() => rej(), opts.timeout)
+                    if(opts?.timeout) setTimeout(() => rej(), opts.timeout)
 
-                    const value = await target()
+                    target()
+                    
+                    .then(value => res(value))
 
-                    res(value)
+                    .catch(err => rej(err))
                 })
 
             } catch (error) {

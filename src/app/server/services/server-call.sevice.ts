@@ -2,8 +2,9 @@ import { DefineService } from '../../functions/define-service.func'
 import { InjectService } from '../../functions/inject-service.func'
 import type { ApiResponse } from '@shared/common'
 import type { ServerCallBehavior } from '../types'
-import { fetchRetry } from '@/app/functions/fetch-retry.func'
+import { fetchRetry, type RetryDecision } from '@/app/functions/fetch-retry.func'
 import { _AuthService } from '@/app/main-services/auth-service/auth.service'
+import { _AuthRouteCallService } from '../routes/auth-route-call/auth-route-call.service'
 
 type CallMethods<Data = unknown> = {
   get(): Promise<ApiResponse<Data>>
@@ -15,20 +16,28 @@ type CallMethods<Data = unknown> = {
   delete(): Promise<ApiResponse<Data>>
 }
 
+type FetchRequirements = {
+  url: string, 
+  method: keyof CallMethods, 
+  headers: Headers, 
+  data?: any
+}
+
+type FetchError = Error & Response & {body: ApiResponse | string}
+
 class ServerCallService {
 
   private get Enviroment() {
     return import.meta.env
   }
 
-  call<Data = unknown>(
-    params: (string | number)[] | string = '',
-    queries = {},
-    opt: ServerCallBehavior = {},
-  ): CallMethods<Data> {
+  call<Data = unknown>(params: (string | number)[] | string = '', queries = {}, opt: ServerCallBehavior = {}): CallMethods<Data> {
+
     const url = this.urlFormatter(params, queries),
-      headers = new Headers(),
-      { doNotIncludeAccessToken, bodyIsNotJSON } = opt
+
+    headers = new Headers(),
+  
+    { doNotIncludeAccessToken, bodyIsNotJSON } = opt
 
     if(!bodyIsNotJSON) headers.append('Content-type', 'application/json; charset=utf-8')
 
@@ -39,42 +48,88 @@ class ServerCallService {
     }
 
     return {
-      get: () => this.generateHttpPromise(url, 'get', headers),
+      get: () => this.generateHttpPromise({headers, method: "get", url}),
 
-      post: (body: object) => this.generateHttpPromise(url, 'post', headers, bodyIsNotJSON ? body : JSON.stringify(body)),
+      post: (body: object) => this.generateHttpPromise({url, method: 'post', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}),
 
-      put: (body: object) => this.generateHttpPromise(url, 'put', headers, bodyIsNotJSON ? body : JSON.stringify(body)),
+      put: (body: object) => this.generateHttpPromise({url, method: 'put', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}),
 
-      delete: () => this.generateHttpPromise(url, 'delete', headers),
+      delete: () => this.generateHttpPromise({headers, method: "get", url}),
     }
   }
 
-  private async generateHttpPromise<Data = undefined>(url: string, method: keyof CallMethods, headers: Headers, data?: any) {
-    let finalResponse: ApiResponse<Data>
+  private urlFormatter(params?: (string | number)[] | string, queries = {}): string {
+    let queryStr
+    
+    const { VITE_BASE_API_URL } = this.Enviroment,
+      urlstr = () => {
+        if (!params) return `${VITE_BASE_API_URL}`
+      
+        return typeof params == 'string'
+          ? `${VITE_BASE_API_URL}/${params}`
+          : [VITE_BASE_API_URL, ...params].join('/')
+      }
+    
+    if (Object.entries(queries).length > 0) {
+      queryStr = Object.entries(queries)
+        .map((query) => {
+          const [key, value] = query
+        
+          return `${key}=${value}` 
+        })
+        .join('&')
+    }
+  
+    if (queryStr) return `${urlstr()}?${queryStr}`
+    else return urlstr()
+  }
 
-    const requestfetch = fetch(url, {
+  private async responseDeserizer (res: Response) {
+    const content_type = res.headers.get('Content-type')
+
+    if(content_type?.includes("json"))
+      return await res.json()
+    else
+      return await res.text()
+  }
+
+  private async fetch (paylod: FetchRequirements) {
+    const {headers, method, url, data} = paylod,
+    
+    response = await fetch(url, {
       headers,
       method,
-      ...(data && {body: data })
-    })
+      ...(data && {body: data }),
+      credentials: "include"
+    }),
+
+    body = await this.responseDeserizer(response)
+
+    if(!response.ok) {
+      const {status, statusText} = response,
+
+      error = Object.assign(new Error(statusText), {status, body})
+
+      throw error
+    }
+
+    return body
+  }
+
+  private async generateHttpPromise<Data = undefined>(paylod: FetchRequirements) {
+    let finalResponse: ApiResponse<Data>
 
     try {
-      const response = await fetchRetry(() => requestfetch, { count: 1,
-        delay: async (err, retryCount) => {
-          
-          const decision = await this.onRetry(err, retryCount)
-          
-          return {
-            continueRetry: decision
-          }
-        
-        }
-      })
 
-      finalResponse = await response.json()
+      finalResponse = await fetchRetry(() => this.fetch(paylod), {
+        count: 2,
+        delay: (err, retrycount) => this.onRetry(err, retrycount)
+      })
+      
     } catch (error: any) {
-      //@ts-ignore
       finalResponse = {
+        //@ts-ignore
+        data: null,
         state: "failed",
         message: error.message
       }
@@ -83,45 +138,29 @@ class ServerCallService {
     return finalResponse
   }
 
-  private urlFormatter(params?: (string | number)[] | string, queries = {}): string {
-    let queryStr
-
-    const { VITE_BASE_API_URL } = this.Enviroment,
-      urlstr = () => {
-        if (!params) return `${VITE_BASE_API_URL}`
-
-        return typeof params == 'string'
-          ? `${VITE_BASE_API_URL}/${params}`
-          : [VITE_BASE_API_URL, ...params].join('/')
-      }
-
-    if (Object.entries(queries).length > 0) {
-      queryStr = Object.entries(queries)
-        .map((query) => {
-          const [key, value] = query
-
-          return `${key}=${value}` 
-        })
-        .join('&')
-    }
-
-    if (queryStr) return `${urlstr()}?${queryStr}`
-    else return urlstr()
-  }
-
-  private async onRetry (err: any, count: number): Promise<boolean> {
+  private async onRetry (err: FetchError, count: number): Promise<RetryDecision> {
     let retry = true
 
-    try {
-      
-    
-    } catch {
-      
-      retry = false
+    const authApiCall = InjectService(_AuthRouteCallService),
 
-    } finally {
-      return retry
-    }
+    authService = InjectService(_AuthService),
+    
+    {status, body} = err,
+
+    {code} = body as ApiResponse
+
+    try {
+      if(typeof body != "string" && code == "ACCESS_TOKEN_EXPIRED" && status == 401) {
+        const response = await authApiCall.renewAccessToken()
+
+        if(!authApiCall.responseChecker(response)) throw Error
+
+        authService.setAccessToken(response.data)
+      }
+      
+    } catch {retry = false}
+
+    return {continueRetry: retry}
   }
 }
 

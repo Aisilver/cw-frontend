@@ -9,6 +9,10 @@ class AuthRouteCallService extends RouteHandler {
     createAccount = (payload: SignUpRequestPayload) => this.httpCall<void>("create-account", undefined, {doNotIncludeAccessToken: true}).post(payload)
 
     login = (cred: SigninCredentials) => this.httpCall<SigninResponseData>("login", undefined, {doNotIncludeAccessToken: true}).post(cred)
+
+    initAccount = () => this.httpCall<SigninResponseData>("init-user", undefined, {doNotIncludeAccessToken: true}).get()
+
+    renewAccessToken = () => this.httpCall<string>("access-token", undefined, {doNotIncludeAccessToken: true}).get()
 }
 
 export const _AuthRouteCallService = DefineService("auth-route-call-service", new AuthRouteCallService("auth"))
