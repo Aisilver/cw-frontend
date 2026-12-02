@@ -1,6 +1,6 @@
 import { RouteHandler } from "@/app/abs-classes/route-handler.class";
 
-export class MainFeaturesRouter extends RouteHandler{
+export class MainFeaturesRouter extends RouteHandler {
     toHome() {
         this.router.push("/")
     }
@@ -13,6 +13,7 @@ export class MainFeaturesRouter extends RouteHandler{
     }
 
     toApp (username: string) {
-        this.router.push(`/@${username}`)
+        // this.router.push(`/@${username}`)
+        this.router.push(`/panel`)
     }
 }

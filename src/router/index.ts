@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { AutoLoginGuard } from './guards/auto-login.guard.ts'
+import { AuthAutoLoginGuard } from './guards/auth-auto-login.guard.ts'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -16,7 +17,7 @@ const router = createRouter({
         {
           path: "/auth",
           component: () => import("../app/features/auth/pages/login-component/login.component.vue"),
-          beforeEnter: AutoLoginGuard
+          beforeEnter: AuthAutoLoginGuard
         },
         {
           path: "/auth/signup",
@@ -26,9 +27,19 @@ const router = createRouter({
     },
 
     {
-      path: "/:username",
-      component: () => import("../app/features/panel/panel.component.vue"),
-      beforeEnter: AutoLoginGuard
+      path: "/panel",
+      component: () => import("../app/features/admin/admin-panel.component.vue"),
+      beforeEnter: AutoLoginGuard,
+      children: [
+        {
+          path: "/panel",
+          component: () => import("../app/features/admin/routes/base/panel-base.component.vue")
+        },
+        {
+          path: "/panel/lessons",
+          component: () => import("../app/features/admin/routes/lessons/lessosns.component.vue")
+        },
+      ]
     }
   ],
 })

@@ -1,84 +1,77 @@
-import { APP_IMAGE_PATHs_CONFIGURATIONS } from "@/app/configurations/image-paths.config";
-import formComponent from "@/app/features/shared/components/form-component/form.component.vue";
-import FormErrMessageComponent from "@/app/features/shared/components/form-err-message/form-err-message.component.vue";
-import imageComponent from "@/app/features/shared/components/image-component/image.component.vue";
-import inputComponent from "@/app/features/shared/components/input-component/input.component.vue";
-import loaderComponent from "@/app/features/shared/components/loader-component/loader.component.vue";
-import { MainFeaturesRouter } from "@/app/features/shared/services/features-router.service";
-import { Delay } from "@/app/functions/delay.func";
-import { InjectService } from "@/app/functions/inject-service.func";
-import { _AuthService } from "@/app/main-services/auth-service/auth.service";
-import { _UserService } from "@/app/main-services/user-service/user.service";
-import { _AuthRouteCallService } from "@/app/server/routes/auth-route-call/auth-route-call.service";
-import type { SigninCredentials } from "@shared/routes";
-import { defineComponent, ref } from "vue";
+import { APP_IMAGE_PATHs_CONFIGURATIONS } from '@/app/configurations/image-paths.config'
+import formComponent from '@/app/features/shared/components/form-component/form.component.vue'
+import FormErrMessageComponent from '@/app/features/shared/components/form-err-message/form-err-message.component.vue'
+import imageComponent from '@/app/features/shared/components/image-component/image.component.vue'
+import inputComponent from '@/app/features/shared/components/input-component/input.component.vue'
+import loaderComponent from '@/app/features/shared/components/loader-component/loader.component.vue'
+import { MainFeaturesRouter } from '@/app/features/shared/services/features-router.service'
+import { Delay } from '@/app/functions/delay.func'
+import { InjectService } from '@/app/functions/inject-service.func'
+import { _AuthService } from '@/app/main-services/auth-service/auth.service'
+import { _UserService } from '@/app/main-services/user-service/user.service'
+import { _AuthRouteCallService } from '@/app/server/routes/auth-route-call/auth-route-call.service'
+import type { SigninCredentials } from '@shared/routes'
+import { defineComponent, ref } from 'vue'
 
 export default defineComponent({
-    components: {
-        imageComponent,
-        loaderComponent,
-        formComponent,
-        inputComponent,
-        FormErrMessageComponent
-    },
+  components: {
+    imageComponent,
+    loaderComponent,
+    formComponent,
+    inputComponent,
+    FormErrMessageComponent,
+  },
 
-    setup() {
-        const LoginImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.WELCOME,
+  setup() {
+    const LoginImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.WELCOME,
+      SignInCred = ref<SigninCredentials>({ username: '', password: '' }),
+      UsernameModel = ref<InstanceType<typeof inputComponent>>(),
+      PasswordModel = ref<InstanceType<typeof inputComponent>>(),
+      Loader = ref<InstanceType<typeof loaderComponent>>(),
+      AuthApiCall = InjectService(_AuthRouteCallService),
+      AuthService = InjectService(_AuthService),
+      mainFeaturesRouter = new MainFeaturesRouter(),
+      ErrorMessage = ref<string>()
 
-        SignInCred = ref<SigninCredentials>({username: "", password: ""}),
-        
-        UsernameModel = ref<InstanceType<typeof inputComponent>>(),
+    return {
+      SignInCred,
+      LoginImageUrl,
+      UsernameModel,
+      PasswordModel,
+      Loader,
+      AuthApiCall,
+      AuthService,
+      mainFeaturesRouter,
+      ErrorMessage,
+    }
+  },
 
-        PasswordModel = ref<InstanceType<typeof inputComponent>>(),
+  methods: {
+    async Login() {
+      if (!this.Loader) return
 
-        Loader = ref<InstanceType<typeof loaderComponent>>(),
+      const response = await this.Loader.load(() => this.AuthApiCall.login(this.SignInCred), {
+        'spinner-loader': { spinnerSize: 20 },
+      })
 
-        AuthApiCall = InjectService(_AuthRouteCallService),
+      this.AuthApiCall.responseChecker(
+        response,
+        (payload) => {
+          this.AuthService.initUser(payload)
 
-        AuthService = InjectService(_AuthService),
-
-        mainFeaturesRouter = new MainFeaturesRouter(),
-
-        ErrorMessage = ref<string>()
-
-        return{ 
-            SignInCred,
-            LoginImageUrl, 
-            UsernameModel, 
-            PasswordModel, 
-            Loader, 
-            AuthApiCall,
-            AuthService,
-            mainFeaturesRouter, 
-            ErrorMessage
-        }
-    },
-
-    methods: {
-        async Login () {
-            if(!this.Loader) return
-
-            const response = await this.Loader.load(
-                () => this.AuthApiCall.login(this.SignInCred),
-            {"spinner-loader": {spinnerSize: 20}})
-
-            this.AuthApiCall.responseChecker(response, 
-                payload => {
-                    this.AuthService.initUser(payload)
-
-                    this.mainFeaturesRouter.toApp(payload.account.userName)
-                },
-
-                errMessage => {
-                    this.ErrorMessage = errMessage
-
-                    Delay(2000).then(() => this.ErrorMessage = undefined)
-                }
-            )
+          this.mainFeaturesRouter.toApp(payload.account.userName)
         },
 
-        toSignup () {
-          this.mainFeaturesRouter.toAuth("signup")  
-        }
-    }
+        (errMessage) => {
+          this.ErrorMessage = errMessage
+
+          Delay(2000).then(() => (this.ErrorMessage = undefined))
+        },
+      )
+    },
+
+    toSignup() {
+      this.mainFeaturesRouter.toAuth('signup')
+    },
+  },
 })

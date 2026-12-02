@@ -3,7 +3,7 @@ import { _ServerCallService } from '../services/server-call.sevice'
 import type { ServerCallBehavior } from '../types'
 import type { ApiResponse } from '@shared/common'
 
-export abstract class RouteHandler {
+export abstract class APIRouteHandler {
   declare private routePrefix: string
 
   constructor(routePrefix: string) {

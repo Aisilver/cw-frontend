@@ -1,4 +1,5 @@
 import { DefineService } from "@/app/functions/define-service.func";
+import type { Roles } from "@shared/common";
 import type { Account } from "@shared/entities";
 
 class UserService {
@@ -15,7 +16,20 @@ class UserService {
         } catch {
             return false 
         }
-    } 
+    }
+
+    get Role (): Roles {
+        const {admin, student, teacher, parent} = this.MyAccount
+        
+        if(admin)
+            return "admin"
+        else if(teacher)
+            return "teacher"
+        else if(parent)
+            return "parent"
+        else 
+            return "student"
+    }
 
     setAccount (acct: Account) {
         this._MyAccount = acct

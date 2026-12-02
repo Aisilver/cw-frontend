@@ -8,6 +8,8 @@ import { _AuthRouteCallService } from "@/app/server/routes/auth-route-call/auth-
 class AuthService {
     private declare _AccessToken: string;
 
+    private _SavedUrl?: string
+
     readonly AutoAuthState = new BehaviouralSubject<"pristine" | "dirty">("pristine")
     
     get AccessToken () {
@@ -38,6 +40,18 @@ class AuthService {
         if(!authApiCall.responseChecker(response)) throw Error
 
         this.initUser(response.data)
+    }
+
+    saveCurrentUrl () {
+        this._SavedUrl = window.location.href
+    }
+
+    getSavedUrl () {
+        const url = this._SavedUrl
+        
+        this._SavedUrl = undefined
+
+        return url
     }
 }
 

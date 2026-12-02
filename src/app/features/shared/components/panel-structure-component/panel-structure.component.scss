@@ -1,0 +1,56 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-structure-component] {
+    @include PageContainer;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 1fr;
+    column-gap: $mediumSize;
+
+    & > aside {
+        grid-column: 1;
+        display: flex;
+        border: solid 1px green;
+    }
+
+    & > section {
+        grid-column: 2;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        & > header {
+            @include ContentContainer;
+            position: sticky;
+            top: $mediumSize;
+            height: 70px;
+            border: solid 1px red;
+        } 
+
+        & > div {
+            @include ContentContainer;
+            border: solid 1px;
+            height: 2000px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        grid-template-rows: 1fr 80px;
+        grid-template-columns: 1fr;
+        row-gap: $largeSize;
+
+        & > section {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        & > aside {
+            position: sticky;
+            bottom: $mediumSize;
+            grid-column: 1;
+            grid-row: 2;
+            margin: 0 $mediumSize;
+        }
+    }
+}

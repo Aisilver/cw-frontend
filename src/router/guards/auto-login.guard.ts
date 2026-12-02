@@ -4,11 +4,11 @@ import { _UserService } from "@/app/main-services/user-service/user.service";
 import type { RouteLocationNormalizedGeneric, RouteLocationNormalizedLoadedGeneric } from "vue-router";
 
 export async function AutoLoginGuard (to: RouteLocationNormalizedGeneric, from: RouteLocationNormalizedLoadedGeneric) {
+    let result
+
     const authService = InjectService(_AuthService),
 
         userService = InjectService(_UserService)
-
-    let result
 
     try {
         if(userService.isLoggedIn) return true
@@ -19,6 +19,8 @@ export async function AutoLoginGuard (to: RouteLocationNormalizedGeneric, from: 
         else throw Error
         
     } catch {
+        authService.saveCurrentUrl()
+        
         result = "/auth"
     } finally {
         return result

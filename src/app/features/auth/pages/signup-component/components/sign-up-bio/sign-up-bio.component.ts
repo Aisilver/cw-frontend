@@ -18,32 +18,26 @@ export default defineComponent({
     formComponent,
     FormErrMessageComponent,
     inputComponent,
-    radioComponent
+    radioComponent,
   },
 
   setup() {
     const service = InjectService(_SignupService),
+      FormComponent = ref<InstanceType<typeof formComponent>>(),
+      FirstNameModel = ref<InstanceType<typeof inputComponent>>(),
+      LastNameModel = ref<InstanceType<typeof inputComponent>>(),
+      mainFeaturesRouter = new MainFeaturesRouter(),
+      Role = ref<Roles>(service.Role.getValue()),
+      NewUser = ref(service.NewUser ?? APP_ENTITY_DUMMY_DATA.USER)
 
-    FormComponent = ref<InstanceType<typeof formComponent>>(),
-
-    FirstNameModel = ref<InstanceType<typeof inputComponent>>(),
-
-    LastNameModel = ref<InstanceType<typeof inputComponent>>(),
-
-    mainFeaturesRouter = new MainFeaturesRouter(),
-
-    Role = ref<Roles>(service.Role.getValue()),
-
-    NewUser = ref(service.NewUser ?? APP_ENTITY_DUMMY_DATA.USER)
-
-    return { 
-      service, 
-      Role, 
-      NewUser, 
+    return {
+      service,
+      Role,
+      NewUser,
       FormComponent,
       FirstNameModel,
       LastNameModel,
-      mainFeaturesRouter
+      mainFeaturesRouter,
     }
   },
 
@@ -52,14 +46,14 @@ export default defineComponent({
       this.Role = this.service.Role.getValue()
     },
 
-    Next () {
+    Next() {
       this.service.setUser(this.NewUser)
 
       this.service.toAccountSetup()
     },
 
-    ToLogin () {
-      this.mainFeaturesRouter.toAuth("login")
-    }
-  }
+    ToLogin() {
+      this.mainFeaturesRouter.toAuth('login')
+    },
+  },
 })

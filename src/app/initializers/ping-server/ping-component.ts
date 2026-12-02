@@ -1,10 +1,10 @@
-import { Animator } from "@/app/classes/animator/animator.class";
-import { APP_IMAGE_PATHs_CONFIGURATIONS } from "@/app/configurations/image-paths.config";
+import { Animator } from '@/app/classes/animator/animator.class'
+import { APP_IMAGE_PATHs_CONFIGURATIONS } from '@/app/configurations/image-paths.config'
 
 class PingComponent {
-    private animator = new Animator()
+  private animator = new Animator()
 
-    private readonly html = `
+  private readonly html = `
         <div class="icon-holder">
             <div class="three-body">
                 <div class="three-body__dot"></div>
@@ -20,67 +20,67 @@ class PingComponent {
         <p class="text"></p>
     `
 
-    private declare componentBody: HTMLElement
+  declare private componentBody: HTMLElement
 
-    private declare iconHolderElement: HTMLElement
+  declare private iconHolderElement: HTMLElement
 
-    private declare titleElement: HTMLElement
+  declare private titleElement: HTMLElement
 
-    private declare lineElement: HTMLElement
+  declare private lineElement: HTMLElement
 
-    private declare TextElement: HTMLElement
+  declare private TextElement: HTMLElement
 
-    private compClassName = "ping-component"
+  private compClassName = 'ping-component'
 
-    constructor() {
-        this.componentBody = document.createElement("section")
+  constructor() {
+    this.componentBody = document.createElement('section')
 
-        this.componentBody.classList.add(this.compClassName)
+    this.componentBody.classList.add(this.compClassName)
 
-        this.componentBody.innerHTML = this.html
+    this.componentBody.innerHTML = this.html
 
-        window.document.body.append(this.componentBody)
+    window.document.body.append(this.componentBody)
 
-        //@ts-ignore
-        this.iconHolderElement = this.componentBody.querySelector(".icon-holder")
+    //@ts-ignore
+    this.iconHolderElement = this.componentBody.querySelector('.icon-holder')
 
-        //@ts-ignore
-        this.titleElement = this.componentBody.querySelector(".title")
+    //@ts-ignore
+    this.titleElement = this.componentBody.querySelector('.title')
 
-        //@ts-ignore
-        this.lineElement = this.componentBody.querySelector(".line")
+    //@ts-ignore
+    this.lineElement = this.componentBody.querySelector('.line')
 
-        //@ts-ignore
-        this.TextElement = this.componentBody.querySelector(".text")
-    }
+    //@ts-ignore
+    this.TextElement = this.componentBody.querySelector('.text')
+  }
 
-    Initialize () {
-        this.animator.set(this.componentBody, {display: "flex"})
-    }
+  Initialize() {
+    this.animator.set(this.componentBody, { display: 'flex' })
+  }
 
-    async UpdatePingUi (titleText: string, text: string, lineAnimationDur = 10) {
-        this.titleElement.innerText = titleText
+  async UpdatePingUi(titleText: string, text: string, lineAnimationDur = 10) {
+    this.titleElement.innerText = titleText
 
-        this.TextElement.innerText = text
+    this.TextElement.innerText = text
 
-        await this.animator.to(this.lineElement, {width: "70%", duration: lineAnimationDur})
-    }
+    await this.animator.to(this.lineElement, { width: '70%', duration: lineAnimationDur })
+  }
 
-    PingSuccessfull() {
-        this.componentBody.remove()
-    }
+  PingSuccessfull() {
+    this.componentBody.remove()
+  }
 
-    Failed (titleText: string, text: string) {
-        const {CONNECTION_LOST} = APP_IMAGE_PATHs_CONFIGURATIONS
+  Failed(titleText: string, text: string) {
+    const { CONNECTION_LOST } = APP_IMAGE_PATHs_CONFIGURATIONS
 
-        this.lineElement.remove()
+    this.lineElement.remove()
 
-        this.iconHolderElement.innerHTML = `
+    this.iconHolderElement.innerHTML = `
             <img src="${CONNECTION_LOST}">
         `
 
-        this.UpdatePingUi(titleText, text)
-    }
+    this.UpdatePingUi(titleText, text)
+  }
 }
 
-export const _PingComponent = new PingComponent ()
+export const _PingComponent = new PingComponent()
