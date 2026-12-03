@@ -1,0 +1,9 @@
+main [user-pod-component] {
+    display: flex;
+    border-radius: 50%;
+    overflow: hidden;
+
+    [image-component] {
+        flex: 1;
+    }
+}

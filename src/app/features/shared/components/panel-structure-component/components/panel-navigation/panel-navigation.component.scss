@@ -1,0 +1,104 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-navigation-component] {
+    @include WhiteContainer;
+    flex: 1;
+    height: unset;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 50px 1fr 70px;
+    grid-template-areas: "header" "body" "footer";
+    row-gap: $largeSize;
+
+    header {
+        grid-area: header;
+        display: flex;
+        align-items: center;
+    }
+
+    ul {
+        grid-area: body;
+        list-style: none;
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize + $smallSize;
+        padding-left: $mediumSize;
+
+        li {
+            position: relative;
+            background-color: custom_transparentize($pallet_purple, -.8);
+            height: 40px;
+            border-radius: $largeSize;
+            display: flex;
+            align-items: center;
+            gap: $largeSize;
+            padding-left: $mediumSize;
+            color: $primary;
+            cursor: pointer;
+            overflow: hidden;
+            transition: .4s ease;
+
+            & > * {
+                z-index: 1;
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                background-color: $primary;
+                width: 0%;
+                height: 100%;
+                z-index: 0;
+                border-radius: inherit;
+                transition: inherit;
+            }
+
+            &:hover, &.active {
+                color: $white;
+
+                &::before {
+                    width: 100%;
+                }
+            }
+            
+            b {
+                text-transform: capitalize;
+                font-size: $preferred_font_size;
+            }
+        }
+    }
+
+    footer {
+        display: flex;
+        align-items: center;
+        gap: $mediumSize;
+        grid-area: footer;
+        background-color: custom_transparentize($pallet_purple);
+        border-radius: $mediumSize;
+        padding: $mediumSize;
+
+        div {
+            display: flex;
+            flex-flow: column;
+            font-size: $preferred_font_size;
+            gap: $smallSize;
+
+            b{
+                text-transform: capitalize;
+            }
+
+            p{
+                font-size: $mediumSize;
+                color: $primary;
+            }
+
+            i{
+                font-size: 8px;
+                text-transform: capitalize;
+            }
+        }
+    }
+}

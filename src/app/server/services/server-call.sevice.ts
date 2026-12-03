@@ -33,7 +33,7 @@ class ServerCallService {
 
   call<Data = unknown>(params: (string | number)[] | string = '', queries = {}, opt: ServerCallBehavior = {}): CallMethods<Data> {
 
-    const url = this.urlFormatter(params, queries),
+    const url = this.apiURLFormatter(params, queries),
 
     headers = new Headers(),
   
@@ -58,7 +58,7 @@ class ServerCallService {
     }
   }
 
-  private urlFormatter(params?: (string | number)[] | string, queries = {}): string {
+  apiURLFormatter(params?: (string | number)[] | string, queries = {}): string {
     let queryStr
     
     const { VITE_BASE_API_URL } = this.Enviroment,

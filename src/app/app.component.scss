@@ -17,6 +17,7 @@
 
 #appComponent {
     @include PageContainer;
+    height: unset !important;
     display: flex;
     background: $gradient_1;
     position: relative;

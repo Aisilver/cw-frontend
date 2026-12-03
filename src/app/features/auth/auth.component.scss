@@ -26,6 +26,7 @@ main[auth-component] {
         .route-wrapper {
             [logo-component] {
                 padding-top: $mediumSize;
+                padding-left: $largeSize;
             }
         }
 

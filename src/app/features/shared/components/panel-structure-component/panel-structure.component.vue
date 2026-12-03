@@ -4,17 +4,15 @@
 <template>
     <main panel-structure-component>
         <aside>
-            <panel-navigation-component/>
+            <panel-navigation-component :navigation="navigation"/>
         </aside>
 
-        <section>
-            <header>
-                <panel-header-component/>
-            </header>
+        <header>
+            <panel-header-component/>
+        </header>
 
-            <div>
-                <slot />
-            </div>
-        </section>
+        <div>
+            <slot />
+        </div>
     </main>
 </template>

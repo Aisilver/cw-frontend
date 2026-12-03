@@ -5,52 +5,51 @@ main [panel-structure-component] {
     @include PageContainer;
     display: grid;
     grid-template-columns: 200px 1fr;
-    grid-template-rows: 1fr;
+    grid-template-rows: 70px 1fr;
+    grid-template-areas: "aside header" "aside content";
     column-gap: $mediumSize;
+    row-gap: $largeSize;
+    padding-left: $mediumSize;
+    overflow-y: scroll;
 
     & > aside {
-        grid-column: 1;
+        position: sticky;
+        top: 0;
+        grid-area: aside;
         display: flex;
-        border: solid 1px green;
+        padding: $mediumSize 0;
+        max-height: 100vh;
     }
 
-    & > section {
-        grid-column: 2;
+    & > header {
+        @include ContentContainer;
+        position: sticky;
+        grid-area: header;
+        top: $mediumSize;
+        border: solid 1px red;
+    } 
+
+    & > div {
         display: flex;
-        flex-flow: column;
-        gap: $largeSize;
-
-        & > header {
-            @include ContentContainer;
-            position: sticky;
-            top: $mediumSize;
-            height: 70px;
-            border: solid 1px red;
-        } 
-
-        & > div {
-            @include ContentContainer;
-            border: solid 1px;
-            height: 2000px;
-        }
+        @include ContentContainer;
+        grid-area: content;
+        border: solid 1px;
+        height: 2000px;
     }
 
     @media (max-width: 600px) {
-        grid-template-rows: 1fr 80px;
+        grid-template-rows: 70px 1fr 60px;
         grid-template-columns: 1fr;
+        grid-template-areas: "header" "content" "aside";
         row-gap: $largeSize;
-
-        & > section {
-            grid-column: 1;
-            grid-row: 1;
-        }
+        padding-left: 0px;
 
         & > aside {
             position: sticky;
+            width: clamp(300px, 95vw, 500px);
             bottom: $mediumSize;
-            grid-column: 1;
-            grid-row: 2;
-            margin: 0 $mediumSize;
+            margin: 0 auto;
+            padding: 0px;
         }
     }
 }

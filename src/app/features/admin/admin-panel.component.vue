@@ -2,7 +2,7 @@
 
 
 <template>
-    <panelStructureComponent>
+    <panelStructureComponent :navigation="Navigations">
         <RouterView />
     </panelStructureComponent>
 </template> 

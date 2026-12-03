@@ -4,6 +4,8 @@ import loaderComponent from '../loader-component/loader.component.vue'
 import { APP_IMAGE_PATHs_CONFIGURATIONS } from '@/app/configurations/image-paths.config.ts'
 import { InjectService } from '@/app/functions/inject-service.func.ts'
 import { _ImageComponentService } from './services/image-component.service.ts'
+import type { Media } from '@shared/entities/media.entity.js'
+import { _ServerCallService } from '@/app/server/services/server-call.sevice.ts'
 
 type DefaultImageTypes = 'no-user' | 'no-image'
 
@@ -14,7 +16,7 @@ export default defineComponent({
 
   props: {
     src: {
-      type: String,
+      required: false
     },
 
     defaultImage: {
@@ -30,9 +32,10 @@ export default defineComponent({
     const ImgElement = ref<HTMLImageElement | null>(null),
       animator = new Animator(),
       loader = ref<InstanceType<typeof loaderComponent> | null>(null),
-      service = InjectService(_ImageComponentService)
+      service = InjectService(_ImageComponentService),
+      serverCallService = InjectService(_ServerCallService)
 
-    return { ImgElement, animator, loader, service }
+    return { ImgElement, animator, loader, service, serverCallService }
   },
 
   mounted() {
@@ -60,7 +63,7 @@ export default defineComponent({
     getDefaultImage() {
       const { USER_ICON, NO_IMAGE } = APP_IMAGE_PATHs_CONFIGURATIONS
 
-      switch (this.defaultImage) {
+      switch (this.defaultImage as DefaultImageTypes) {
         case 'no-user':
           return USER_ICON
 
@@ -76,12 +79,14 @@ export default defineComponent({
     async loadImage() {
       if (!this.ImgElement) return
 
-      if (!this.service.ImgRecord.has(this.src ?? this.getDefaultImage())) {
+      const url = this.srcDeserializer(this.src)
+
+      if (!this.service.ImgRecord.has(url)) {
         const finalSrc = await this.loadImageWithLoader()
 
         this.service.ImgRecord.set(String(finalSrc), true)
       } else {
-        this.ImgElement.src = this.src ?? this.getDefaultImage()
+        this.ImgElement.src = url ?? this.getDefaultImage()
 
         this.animateImgElement(1)
       }
@@ -90,9 +95,7 @@ export default defineComponent({
     async loadImageWithLoader() {
       if (!this.loader) return
 
-      const defaultImage = this.getDefaultImage()
-
-      let url = this.src ?? defaultImage
+      let url = this.srcDeserializer(this.src)
 
       await this.loader.load(
         () =>
@@ -102,7 +105,7 @@ export default defineComponent({
             this.ImgElement.onload = () => res()
 
             this.ImgElement.onerror = () => {
-              url = defaultImage
+              url = this.getDefaultImage()
 
               if (this.ImgElement) this.ImgElement.src = url
 
@@ -117,5 +120,17 @@ export default defineComponent({
 
       return url
     },
+
+    srcDeserializer (src?: any) {
+      if(!src) 
+        return this.getDefaultImage()
+      else if(typeof src == "string")
+        return src
+      else {
+        const {name, ext} = src as Media
+
+        return this.serverCallService.apiURLFormatter(["media", `${name}.${ext}`])
+      }
+    }
   },
 })

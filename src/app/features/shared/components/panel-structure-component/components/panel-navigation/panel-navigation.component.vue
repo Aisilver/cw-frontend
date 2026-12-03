@@ -3,6 +3,26 @@
 
 <template>
     <main panel-navigation-component>
-        
+        <header>
+            <logo-component/>
+        </header>
+
+        <ul>
+            <li v-for="value in Routes" :class="{active: value.baseRoute == CurrentRoute}" @click="RouteTo(value)">
+                <icon-component :name="GetIcon(value.iconConfig)?.name" :type="GetIcon(value.iconConfig)?.type"/>
+
+                <b>{{ GetName(value.nameConfig) }}</b>
+            </li>
+        </ul>
+
+        <footer>
+            <user-pod-component :isUser="true" :size="50"/>
+
+            <div>
+                <b>{{ Userservice.MyAccount.user?.firstName }}</b>
+                <p>@{{ Userservice.MyAccount.userName }}</p>
+                <i>{{ Userservice.Role }}</i>
+            </div>
+        </footer>
     </main>
 </template>

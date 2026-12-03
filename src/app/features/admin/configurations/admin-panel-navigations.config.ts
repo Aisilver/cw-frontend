@@ -1,49 +1,63 @@
 import type { PanelNavigation } from '../../../interfaces/panel-navigation.type'
 
-export const ADMIN_PANEL_NAVIGATIONS_CONFIGURATIONS: PanelNavigation[] = [
-  {
-    baseRoute: '/',
-    accessibility: ['any'],
-    nameConfig: {
-      admin: 'dashboard',
-      teacher: 'dashboard',
-      parent: 'home',
-      student: 'home',
-    },
-    iconConfig: {
-      admin: {
-        name: 'layout-dashboard',
-      },
-    },
-  },
+export const ADMIN_PANEL_NAVIGATIONS_CONFIGURATIONS: PanelNavigation = {
+  panelBaseRoute: "panel",
 
-  {
-    baseRoute: 'users',
-    accessibility: ['admin'],
-    iconConfig: {
-      admin: {
-        name: 'users',
+  routes: [
+    {
+      baseRoute: '/',
+      accessibility: ['admin'],
+      active: true,
+      nameConfig: {
+        admin: 'dashboard',
+        teacher: 'dashboard',
+        parent: 'home',
+        student: 'home',
+      },
+      iconConfig: {
+        admin: {
+          name: 'dashboard',
+        },
       },
     },
-  },
 
-  {
-    baseRoute: 'lessons',
-    accessibility: ['admin'],
-    iconConfig: {
-      admin: {
-        name: 'book-open',
+    { 
+      nameConfig: {
+        "admin": "users"
+      },
+      baseRoute: 'users',
+      accessibility: ['admin'],
+      iconConfig: {
+        admin: {
+          name: 'users',
+        },
       },
     },
-  },
 
-  {
-    baseRoute: 'orders',
-    accessibility: ['admin'],
-    iconConfig: {
-      admin: {
-        name: 'shopping-bag',
+    {
+      nameConfig: {
+        "admin": "lessons"
+      },
+      baseRoute: 'lessons',
+      accessibility: ['admin'],
+      iconConfig: {
+        admin: {
+          name: 'book-open',
+        },
       },
     },
-  },
-]
+
+    {
+      nameConfig: {
+        "admin": "orders"
+      },
+      baseRoute: 'orders',
+      accessibility: ['admin'],
+      iconConfig: {
+        admin: {
+          name: 'shopping-bag',
+        },
+      },
+    },
+  ]
+}

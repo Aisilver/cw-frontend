@@ -19,7 +19,9 @@ class UserService {
     }
 
     get Role (): Roles {
-        const {admin, student, teacher, parent} = this.MyAccount
+        const {admin, teacher, parent} = this.MyAccount
+
+        return "admin"
         
         if(admin)
             return "admin"
@@ -29,6 +31,7 @@ class UserService {
             return "parent"
         else 
             return "student"
+        
     }
 
     setAccount (acct: Account) {

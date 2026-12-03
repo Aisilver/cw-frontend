@@ -37,7 +37,7 @@ const router = createRouter({
         },
         {
           path: "/panel/lessons",
-          component: () => import("../app/features/admin/routes/lessons/lessosns.component.vue")
+          component: () => import("../app/features/admin/routes/lessons/lessons.component.vue")
         },
       ]
     }

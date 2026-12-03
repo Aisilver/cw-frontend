@@ -1,16 +1,14 @@
 @use "/src/partial-styles/variables" as *;
 
 main[logo-component] {
+    width: clamp(50px, 100%, 200px);
     container-type: inline-size;
-    container-name: logo;
     display: flex;
-    justify-content: center;
-    width: clamp(50px, 50%, 150px);
     gap: $mediumSize;
     align-items: center;
     cursor: pointer;
 
-    main[image-component] {
+    [image-component] {
         width: 30px;
         border-radius: $mediumSize;
     }
@@ -23,12 +21,6 @@ main[logo-component] {
     @container logo (max-width: 100px) {
         h3 {
             display: none;
-        }
-    }
-
-    @media (min-width: 1500px) {
-        main[image-component] {
-            width: 50px;
         }
     }
 }

@@ -9,8 +9,8 @@ export default defineComponent({
     },
 
     props: {
-        navigations: {
-            default: [],
+        navigation: {
+            type: Object,
             required: true
         }
     },
