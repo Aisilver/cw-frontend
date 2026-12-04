@@ -50,19 +50,13 @@ export class Animator {
     }
 
     async to (target: HTMLElement, vars: Vars) {
-        const {duration, ...rest} = this.X_Y_deserilizers(vars),
-
-        orgStyles = this.targetOriginalStyleValuesExtractor(target, rest)
+        const {duration, ...rest} = this.X_Y_deserilizers(vars)
 
         await this.setTransition(target, this.getTransitionValue(duration))
 
         Object.assign(target.style, rest)
 
         await this.delay(duration)
-
-        await this.setTransition(target, "none")
-
-        Object.assign(target.style, orgStyles)
     }
 
     async from(target: HTMLElement, vars: Vars) {

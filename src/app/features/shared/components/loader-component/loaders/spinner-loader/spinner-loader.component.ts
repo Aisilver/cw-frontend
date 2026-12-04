@@ -2,7 +2,8 @@ import { defineComponent } from "vue";
 
 export type SpinnerLoaderOptions = {
     colorStyle?: "primary",
-    spinnerSize?: number
+    spinnerSize?: number,
+    text?: string
 }
 
 export default defineComponent ({

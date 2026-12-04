@@ -3,18 +3,25 @@ import { DefineService } from '@/app/functions/define-service.func'
 import { Animator, type Vars } from '@/app/classes/animator/animator.class'
 import { BehaviouralSubject } from '@/app/classes/subject-event/behavioural-subject-event.class'
 
-type ModalStateTypes = 'close' | "pending" | "open"
+export interface ModalHandler {
+  Open <Input = unknown, Output = unknown> (component: Component, inputs: Input, onClose?: (param?: Output) => void): void
+}
+
+type ModalEventTypes = 
+  'closed' | 
+  'close' |
+  "opened" |
+  "open"
 
 type ModalParam = {component: any, inputs: any, onClose?: (param?: any) => void}
 
-class ModalService {
+class ModalService implements ModalHandler {
+
   declare private modalDom: HTMLElement
 
   private Initialized = false
 
-  private modalStateEvent = new BehaviouralSubject<ModalStateTypes>("close")
-
-  private animationDuration = 0.5
+  private modalStateEvent = new BehaviouralSubject<ModalEventTypes>("closed")
 
   private savedModals: ModalParam[] = []
 
@@ -47,32 +54,29 @@ class ModalService {
 
   }
 
-  Open(component: Component, inputs: any, onClose?: (param?: any) => void) {
+  Open<Input = unknown, Output = unknown>(component: Component, inputs: Input, onClose?: (param?: Output) => void) {
+    if(this.modalStateEvent.getValue() != 'closed')
+       return this.savedModals.push({component, inputs, onClose})
 
-    if(this.modalStateEvent.getValue() == 'open') {
-      this.savedModals.push({component, inputs})
-      return
-    }
+    this.modalStateEvent.emit("open")
 
-    const modalDom = this.modalDom, 
+    const closehandler = (output: Output) => {
+      if(onClose) onClose(output) 
+      
+      this.modalStateEvent.emit("close")
 
-    ev = this.modalStateEvent,
+      render(null, this.modalDom)
+    },
         
     vnode = createVNode(component, {
-      ...inputs,
+      inputs: inputs,
 
-      async onClose(param?: any) {
-        ev.emit('close')
-
-        render(null, modalDom)
-
-        if(onClose) onClose(param) 
-      },
+      onClose: closehandler
     })
 
     render(vnode, this.modalDom)
 
-    ev.emit("open")
+    this.modalStateEvent.emit("opened")
   }
 
   private openNextModal () {
@@ -85,13 +89,21 @@ class ModalService {
     this.Open(component, inputs, onClose)
   }
 
-  private animationHandler (state: ModalStateTypes) {
-    if(state == 'open') {
-      this.animator.to(this.modalDom, {...this.modalPostState, duration: this.animationDuration})
-    } else {
-      this.animator.from(this.modalDom, {...this.modalPostState, duration:this.animationDuration})
+  private async animationHandler (state: ModalEventTypes) {
+    const animationDuration = 0.5
 
-      .then(() => this.openNextModal())
+    switch(state) {
+      
+      case 'open': this.animator.to(this.modalDom, {...this.modalPostState, duration: animationDuration})
+        break;
+      case 'close': {
+        await this.animator.to(this.modalDom, {...this.modalPreState, duration: animationDuration})
+
+        this.modalStateEvent.emit("closed")
+      
+        this.openNextModal()
+      }
+        break;
     }
   }
 }

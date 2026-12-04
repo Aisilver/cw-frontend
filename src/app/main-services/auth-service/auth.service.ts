@@ -53,6 +53,11 @@ class AuthService {
 
         return url
     }
+
+    logout () {
+        //@ts-ignore
+        this._AccessToken = undefined
+    }
 }
 
 export const _AuthService = DefineService("auth-service", new AuthService())  

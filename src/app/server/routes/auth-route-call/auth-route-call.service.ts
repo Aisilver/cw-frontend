@@ -26,6 +26,8 @@ class AuthRouteCallService extends APIRouteHandler {
 
   renewAccessToken = () =>
     this.httpCall<string>('access-token', undefined, { doNotIncludeAccessToken: true }).get()
+
+  logout = () => this.httpCall<void>(['logout']).get()
 }
 
 export const _AuthRouteCallService = DefineService(

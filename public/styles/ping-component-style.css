@@ -3,6 +3,7 @@
 }
 
 .ping-component {
+    font-family: PlusJakartaSans;
     display: none;
     flex-flow: column;
     align-items: center;

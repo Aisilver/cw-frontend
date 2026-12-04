@@ -1,4 +1,5 @@
 @use "/src/partial-styles/variables" as *; 
+@use "/src/partial-styles/mixings" as *; 
 
 @mixin SpinnerBorderColorSetter ($color) {
   border-top-color: $color;
@@ -8,15 +9,15 @@
 }
 
 main [spinner-loader-component] {
-  display: grid;
-  place-items: center;
+  @include CenterChild;
+  gap: $largeSize;
 
   &.primary {
-      background-color: $white; 
+    background-color: $white; 
 
-      .spinner {
-        @include SpinnerBorderColorSetter($primary)
-      }
+    .spinner {
+      @include SpinnerBorderColorSetter($primary)
+    }
   }
 
   .spinner {
@@ -35,5 +36,9 @@ main [spinner-loader-component] {
           transform: rotate(360deg);
         }
       }
+  }
+  
+  b{
+    @include CapitalizeFirstLetter;
   }
 }

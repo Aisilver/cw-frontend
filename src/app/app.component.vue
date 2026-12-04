@@ -2,9 +2,8 @@
 <style scoped lang="scss" src="./app.component.scss"></style>
 
 <template>
-  <div class="modal-container" ref="MainModalDOMELement"></div>
-
   <main id="appComponent">
+    <div class="modal-container" ref="MainModalDOMELement"></div>
       <section id="container">
         <RouterView />
       </section>

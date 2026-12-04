@@ -1,5 +1,109 @@
+@use "/src/partial-styles/variables" as *;
 @use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/functions" as *;
 
-main {
+#dialog-component {
     @include CenteredModalBasicStyles(medium);
+    padding: $largeSize $mediumSize !important;
+    display: flex;
+    align-items: center;
+    flex-flow: column;
+    gap: $mediumSize;
+
+    &.success {
+        h4 {
+            color: $pallet_green;
+        }
+
+        & > div {
+            background-color: custom_transparentize($pallet_green, -.8);
+        }
+
+        button {
+            @include ButtonTemplate($pallet_green);
+        }
+    }
+
+    &.warning {
+        h4 {
+            color: $pallet_orange;
+        }
+
+        & > div {
+            background-color: custom_transparentize($pallet_orange, -.8);
+        }
+
+        button {
+            @include ButtonTemplate($pallet_orange);
+        }
+    }
+
+    h4 {
+        font-size: $mediumSize * 2;
+        color: $primary;
+
+        &::first-letter {
+            text-transform: capitalize;
+        }
+    }
+
+    & > div {
+        @include BoxContainer(60px);
+        @include CenterChild;
+        border-radius: 50%;
+        font-size: $largeSize;
+        background-color: custom_transparentize($primary, -.8);
+        margin: $mediumSize 0;
+    }
+
+    p{
+        @include CapitalizeFirstLetter;
+    }
+
+    & > p {
+        width: 90%;
+        text-align: center;
+        padding: $mediumSize;
+        background-color: custom_transparentize($grey);
+        border-radius: $smallSize;
+        font-size: $preferred_font_size;
+    }
+
+    section {
+        width: clamp(250px, 90%, 400px);
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        div {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: $largeSize;
+
+            button {
+                text-transform: capitalize;
+
+                &:nth-child(1) {
+                    @include ButtonTemplate($grey !important);
+                    color: $black !important;
+                }
+            }
+        }
+
+        p{
+            align-self: flex-end;
+            font-size: $mediumSize;
+        }
+    }
+
+    button {
+        @include ButtonTemplate;
+        width: 130px;
+        margin-top: $largeSize;
+    }
+
+    @media (min-width: 1500px) {
+        @include CenteredModalBasicStyles(small);
+    }
 }

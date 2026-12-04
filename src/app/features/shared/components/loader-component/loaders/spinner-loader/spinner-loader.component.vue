@@ -4,5 +4,7 @@
 <template>
     <main spinner-loader-component :class="Style">
         <div class="spinner" :style="{width: Size, height: Size}"></div>
+
+        <b v-if="$props.opts?.text">{{ $props.opts?.text }} ...</b>
     </main>
 </template>

@@ -82,3 +82,15 @@
     left: 50%;
     transform: translate(-50%, -50%);
 }
+
+@mixin CenterChild {
+    display: grid;
+    place-items: center;
+    place-content: center;
+}
+
+@mixin CapitalizeFirstLetter {
+    &::first-letter {
+        text-transform: capitalize
+    }
+}

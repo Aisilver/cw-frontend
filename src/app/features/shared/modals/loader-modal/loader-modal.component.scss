@@ -1,0 +1,13 @@
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/variables" as *;
+
+main [loader-modal-component] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    height: 250px;
+
+    @media (min-width: 1500px) {
+        @include CenteredModalBasicStyles(small);
+        height: 350px;
+    }
+} 

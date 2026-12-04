@@ -18,10 +18,14 @@
         <footer>
             <user-pod-component :isUser="true" :size="50"/>
 
-            <div>
+            <div class="acct-info">
                 <b>{{ Userservice.MyAccount.user?.firstName }}</b>
                 <p>@{{ Userservice.MyAccount.userName }}</p>
                 <i>{{ Userservice.Role }}</i>
+            </div>
+
+            <div class="icon" @click="service.logOut">
+                <icon-component name="door-open" />
             </div>
         </footer>
     </main>

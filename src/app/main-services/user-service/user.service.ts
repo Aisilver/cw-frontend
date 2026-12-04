@@ -34,6 +34,11 @@ class UserService {
         
     }
 
+    logout () {
+        //@ts-ignore
+        this._MyAccount = undefined
+    }
+
     setAccount (acct: Account) {
         this._MyAccount = acct
     }

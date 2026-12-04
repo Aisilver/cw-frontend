@@ -5,12 +5,13 @@ import iconComponent from "../../../icon-component/icon.component.vue";
 import { InjectService } from "@/app/functions/inject-service.func.ts";
 import { _UserService } from "@/app/main-services/user-service/user.service.ts";
 import userPodComponent from "../../../user-pod-component/user-pod.component.vue";
+import { _PanelNavigationService } from "../../services/panel-navigation-manager.service.ts";
 
 export default defineComponent({
     components: {
         logoComponent,
         iconComponent,
-        userPodComponent,
+        userPodComponent
     },
 
     props: {
@@ -26,9 +27,11 @@ export default defineComponent({
 
         Routes: PanelNavigationConfiguration[] = props.navigation.routes,
 
-        CurrentRoute = ref<string>()
+        service = InjectService(_PanelNavigationService),
 
-        return { Userservice, Routes, CurrentRoute }
+        CurrentRoute = ref<string>()
+        
+        return { Userservice, Routes, CurrentRoute, service}
     },
 
     mounted() {
@@ -36,7 +39,7 @@ export default defineComponent({
     },
 
     watch: {
-        $route (value) {
+        $route () {
             this.CurrentRoute = this.getCurrentRoute()
         }
     },
@@ -67,10 +70,6 @@ export default defineComponent({
             [empty, panelBaseRoute, currentRoute] = path.split("/")
 
             return currentRoute ?? "/"
-        },
-
-        Logout () {
-
         }
     }
 })
