@@ -9,16 +9,20 @@ export default defineComponent({
   },
   setup() {
     const { LOGO } = APP_IMAGE_PATHs_CONFIGURATIONS,
-      mainfeaturesRouterService = new MainFeaturesRouter(),
+      mainfeaturesRouterService = ref<MainFeaturesRouter>(),
       logoUrl = ref(LOGO),
       title = ref('afterclass')
 
     return { logoUrl, title, mainfeaturesRouterService }
   },
 
+  mounted() {
+    this.mainfeaturesRouterService = new MainFeaturesRouter(this.$router)
+  },
+
   methods: {
     ToHome() {
-      this.mainfeaturesRouterService.toHome()
+      this.mainfeaturesRouterService?.toHome()
     },
   },
 })

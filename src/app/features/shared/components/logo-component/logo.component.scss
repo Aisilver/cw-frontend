@@ -1,4 +1,5 @@
 @use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
 
 main[logo-component] {
     width: clamp(50px, 100%, 200px);
@@ -9,7 +10,7 @@ main[logo-component] {
     cursor: pointer;
 
     [image-component] {
-        width: 30px;
+        @include BoxContainer(30px);
         border-radius: $mediumSize;
     }
 
@@ -18,8 +19,10 @@ main[logo-component] {
         font-size: $preferred_font_size;
     }
 
-    @container logo (max-width: 100px) {
-        h3 {
+    @container (max-width: 100px) {
+        justify-content: center;
+
+        b {
             display: none;
         }
     }

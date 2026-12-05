@@ -5,7 +5,7 @@ import loaderModalComponent from './loader-modal/loader-modal.component.vue'
 import DialogueComponent from "./dialogue-modal/dialogue-modal.component.vue"
 import type { LoaderModalParam } from './loader-modal/loader-modal.component.ts'
 
-export class GCModalService {
+class GCModalService {
     private declare modalService: ModalHandler
 
     RegisterModalHandler (service: ModalHandler) {

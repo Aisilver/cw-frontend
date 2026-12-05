@@ -17,13 +17,15 @@ export default defineComponent({
     const AccountCreated = ref<boolean | null>(null),
       loader = ref<InstanceType<typeof loaderComponent> | null>(null),
       service = InjectService(_SignupService),
-      mainFeaturesRouter = new MainFeaturesRouter(),
+      mainFeaturesRouter = ref<MainFeaturesRouter>(),
       AuthApiCall = InjectService(_AuthRouteCallService)
 
     return { AccountCreated, loader, AuthApiCall, service, mainFeaturesRouter }
   },
 
   mounted() {
+    this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
+
     this.CreateAccount()
   },
 
@@ -44,7 +46,7 @@ export default defineComponent({
     },
 
     ToLogin() {
-      this.mainFeaturesRouter.toAuth()
+      this.mainFeaturesRouter?.toAuth()
     },
   },
 

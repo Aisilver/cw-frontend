@@ -3,16 +3,19 @@ import type { Roles } from "@shared/common";
 import type { Account } from "@shared/entities";
 
 class UserService {
-    private declare _MyAccount: Account
+    private declare _MyAccount: Account;
+
+    LoggedOut = false
 
     get MyAccount () {
         if(!this._MyAccount) throw Error("User has not logged in yet")
+
         return this._MyAccount
     }
 
     get isLoggedIn () {
         try {
-            return !this.MyAccount == false 
+            return !this.MyAccount == false && this.LoggedOut != true
         } catch {
             return false 
         }
@@ -35,12 +38,13 @@ class UserService {
     }
 
     logout () {
-        //@ts-ignore
-        this._MyAccount = undefined
+        this.LoggedOut = true
     }
 
     setAccount (acct: Account) {
         this._MyAccount = acct
+
+        this.LoggedOut = false
     }
 }
 

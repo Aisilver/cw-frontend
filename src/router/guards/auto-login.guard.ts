@@ -11,13 +11,12 @@ export async function AutoLoginGuard (to: RouteLocationNormalizedGeneric, from: 
         userService = InjectService(_UserService)
 
     try {
-        if(userService.isLoggedIn) return true
+        if(userService.LoggedOut) throw Error
 
-        else if (authService.AutoAuthState.getValue() == "pristine")
+        else if (!userService.isLoggedIn && authService.AutoAuthState.getValue() == "pristine")
             await authService.AutoLoginUser()
 
-        else throw Error
-        
+        result = true
     } catch {
         authService.saveCurrentUrl()
         

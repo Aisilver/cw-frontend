@@ -18,6 +18,8 @@ export class Usernamevalidator extends Validator {
 
     if (!MUST_START_WITH_A_LETTER.test(value)) return { STARTS_WITH_A_SYMBOL_OR_NUMBER: true }
 
+    if (value.length > 10) return { TOO_LONG: true }
+
     return null
   }
 

@@ -20,11 +20,15 @@ export default defineComponent({
     setup(props) {
         const navState = ref<NavStateTypes>((props.navStyle as NavStateTypes) ?? "default"),
 
-        mainFeaturesRouter = new MainFeaturesRouter(),
+        mainFeaturesRouter = ref<MainFeaturesRouter>(),
 
         userService = InjectService(_UserService)
 
         return { navState, mainFeaturesRouter, userService }
+    },
+
+    mounted() {
+        this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
     },
 
     computed: {
@@ -35,11 +39,11 @@ export default defineComponent({
     
     methods: {
         ToSignUp () {
-            this.mainFeaturesRouter.toAuth("signup")
+            this.mainFeaturesRouter?.toAuth("signup")
         },
 
         Login () {
-            this.mainFeaturesRouter.toAuth("login")
+            this.mainFeaturesRouter?.toAuth("login")
         }
     }
 })

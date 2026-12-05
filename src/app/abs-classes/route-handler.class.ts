@@ -1,5 +1,9 @@
-import { useRouter } from "vue-router";
+import { type _RouterClassic } from "vue-router";
 
 export abstract class RouteHandler {
-    protected router = useRouter()
+    protected router: _RouterClassic
+
+    constructor ($router: _RouterClassic) {
+        this.router = $router
+    }
 }

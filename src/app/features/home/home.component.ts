@@ -18,7 +18,7 @@ export default defineComponent({
       LandingImageDOM = ref<HTMLElement | null>(null),
       CircleDOM = ref<HTMLElement | null>(null),
       animator = new Animator(),
-      mainFeaturesRouter = new MainFeaturesRouter(),
+      mainFeaturesRouter = ref<MainFeaturesRouter>(),
       LandingImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.LANDING_IMAGE,
       MobileLandingImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.MOBILE_LANDING_IMAGE
 
@@ -39,21 +39,24 @@ export default defineComponent({
     },
   },
 
-  methods: {
-    Login() {
-      this.mainFeaturesRouter.toAuth('login')
-    },
-
-    SignUp() {
-      this.mainFeaturesRouter.toAuth('signup')
-    },
-  },
-
   async mounted() {
+    this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
+
     if (!this.LandingImageDOM || !this.CircleDOM) return
 
     this.animator.from(this.CircleDOM, { opacity: 0, duration: 1 })
 
     this.animator.from(this.LandingImageDOM, { xAxis: 100, yAxis: 100, opacity: 0, duration: 2 })
   },
+
+  methods: {
+    Login() {
+      this.mainFeaturesRouter?.toAuth('login')
+    },
+
+    SignUp() {
+      this.mainFeaturesRouter?.toAuth('signup')
+    },
+  },
+
 })

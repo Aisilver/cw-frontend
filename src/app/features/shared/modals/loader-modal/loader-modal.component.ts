@@ -1,5 +1,6 @@
 import { defineComponent, ref } from "vue";
 import loaderComponent from "../../components/loader-component/loader.component.vue";
+import { Delay } from "@/app/functions/delay.func.ts";
 
 export type LoaderModalParam = {loaderText?: string, target: () => Promise<any>}
 
@@ -31,6 +32,6 @@ export default defineComponent({
 
         this.Loader?.load(target, {"spinner-loader": {text: loaderText ?? 'loading', spinnerSize: 80}})
 
-        .then(res => this.$props.onClose(res))
+        .then(res => Delay(1500).then(() => this.$props.onClose(res)))
     }
 })

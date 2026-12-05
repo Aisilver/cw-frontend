@@ -2,7 +2,7 @@
 <script lang="ts" src="./panel-structure.component.ts"></script>
 
 <template>
-    <main panel-structure-component>
+    <main panel-structure-component :class="{openSidebar: OpenSideBar}">
         <aside>
             <panel-navigation-component :navigation="navigation"/>
         </aside>

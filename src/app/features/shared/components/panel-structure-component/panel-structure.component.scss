@@ -4,13 +4,18 @@
 main [panel-structure-component] {
     @include PageContainer;
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 60px 1fr;
     grid-template-rows: 70px 1fr;
     grid-template-areas: "aside header" "aside content";
     column-gap: $mediumSize;
     row-gap: $largeSize;
     padding-left: $mediumSize;
     overflow-y: scroll;
+    transition: .4s ease;
+
+    &.openSidebar {
+        grid-template-columns: 230px 1fr;
+    }
 
     & > aside {
         position: sticky;
@@ -21,20 +26,20 @@ main [panel-structure-component] {
         max-height: 100vh;
     }
 
-    & > header {
+    & > header, & > div {
         @include ContentContainer;
+    }
+
+    & > header {
         position: sticky;
         grid-area: header;
         top: $mediumSize;
-        border: solid 1px red;
     } 
 
     & > div {
         display: flex;
-        @include ContentContainer;
         grid-area: content;
-        border: solid 1px;
-        height: 2000px;
+        margin-bottom: $mediumSize;
     }
 
     @media (max-width: 600px) {

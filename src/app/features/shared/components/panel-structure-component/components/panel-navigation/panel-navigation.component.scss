@@ -4,6 +4,7 @@
 
 main [panel-navigation-component] {
     @include WhiteContainer;
+    container-type: inline-size;
     flex: 1;
     height: unset;
     display: grid;
@@ -11,6 +12,7 @@ main [panel-navigation-component] {
     grid-template-rows: 50px 1fr 70px;
     grid-template-areas: "header" "body" "footer";
     row-gap: $largeSize;
+    overflow-x: hidden;
 
     header {
         grid-area: header;
@@ -24,7 +26,6 @@ main [panel-navigation-component] {
         display: flex;
         flex-flow: column;
         gap: $mediumSize + $smallSize;
-        padding-left: $mediumSize;
 
         li {
             position: relative;
@@ -79,6 +80,7 @@ main [panel-navigation-component] {
         background-color: custom_transparentize($pallet_purple);
         border-radius: $mediumSize;
         padding: $mediumSize;
+        transition: .2s ease;
 
         .acct-info {
             display: flex;
@@ -109,11 +111,70 @@ main [panel-navigation-component] {
             display: grid;
             place-items: center;
             cursor: pointer;
+            margin-left: $mediumSize * 2;
             transition: .4s ease;
 
             &:hover {
                 background-color: $white;
                 color: $primary;
+            }
+        }
+    }
+
+    @container (max-width: 100px) {
+        & > header {
+            @include BoxContainer(50px);
+            padding-right: $mediumSize;
+        }
+
+        & > footer {
+            opacity: 0;
+        }
+
+        & > ul {
+
+            li {
+                @include BoxContainer(40px);
+                @include CenterChild;
+                padding-left: 0px;
+
+                b {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        display: flex;
+        width: clamp(250px, 95%, 400px);
+        flex: unset;
+        margin: 0 auto;
+
+        & > header, & > footer {
+            display: none;
+        } 
+
+        ul {
+            flex: 1;
+            flex-flow: row;
+            justify-content: space-between;
+            padding: 0px $mediumSize $mediumSize $mediumSize;
+
+            li {
+                @include BoxContainer(30px);
+                @include CenterChild;
+                padding-left: 0px;
+                position: relative;
+                overflow: visible;
+
+                b{
+                    position: absolute;
+                    bottom: -($mediumSize + $smallSize);
+                    font-size: $smallSize + 3;
+                    color: $primary !important;
+                    letter-spacing: 1px;
+                }
             }
         }
     }

@@ -22,7 +22,7 @@ export default defineComponent({
     FormErrMessageComponent,
   },
 
-  setup() {
+  setup(props) {
     const LoginImageUrl = APP_IMAGE_PATHs_CONFIGURATIONS.WELCOME,
       SignInCred = ref<SigninCredentials>({ username: '', password: '' }),
       UsernameModel = ref<InstanceType<typeof inputComponent>>(),
@@ -30,7 +30,7 @@ export default defineComponent({
       Loader = ref<InstanceType<typeof loaderComponent>>(),
       AuthApiCall = InjectService(_AuthRouteCallService),
       AuthService = InjectService(_AuthService),
-      mainFeaturesRouter = new MainFeaturesRouter(),
+      mainFeaturesRouter = ref<MainFeaturesRouter>(),
       ErrorMessage = ref<string>()
 
     return {
@@ -46,6 +46,10 @@ export default defineComponent({
     }
   },
 
+  mounted(){
+    this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
+  },
+
   methods: {
     async Login() {
       if (!this.Loader) return
@@ -57,9 +61,14 @@ export default defineComponent({
       this.AuthApiCall.responseChecker(
         response,
         (payload) => {
+          const savedUrl = this.AuthService.getSavedUrl()
+
           this.AuthService.initUser(payload)
 
-          this.mainFeaturesRouter.toApp(payload.account.userName)
+          if(savedUrl)
+            window.location.href = savedUrl
+          else
+            this.mainFeaturesRouter?.toApp(payload.account.userName)
         },
 
         (errMessage) => {
@@ -71,7 +80,7 @@ export default defineComponent({
     },
 
     toSignup() {
-      this.mainFeaturesRouter.toAuth('signup')
+      this.mainFeaturesRouter?.toAuth('signup')
     },
   },
 })

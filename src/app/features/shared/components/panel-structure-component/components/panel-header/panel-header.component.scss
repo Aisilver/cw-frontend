@@ -1,0 +1,65 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-header-component] {
+    @include WhiteContainer;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 60px 1fr 300px 60px 200px;
+    grid-template-rows: 1fr;
+    grid-template-areas: "hamburger_logo . search icon acct_box";
+    column-gap: $mediumSize;
+
+    .logo-hamburger {
+        grid-area: hamburger_logo;
+        @include BoxContainer(50px);
+        @include CenterChild;
+        cursor: pointer;
+
+        .hamburger {
+            @include BoxContainer(50px);
+            @include CenterChild;
+            font-size: $mediumSize * 2;
+        }
+
+        @media (min-width: 600px) {
+            [logo-component] {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hamburger {
+                display: none !important;
+            }
+        }
+    }
+
+    [panel-search-component] {
+        grid-area: search;
+        border: solid 1px;
+    }
+
+    [panel-acct-box-component] {
+        grid-area: acct_box;
+        border: solid 1px;
+    }
+
+    [panel-orders-component] {
+        grid-area: icon;
+        border: solid 1px;
+    }
+
+    @media (max-width: 800px) {
+        grid-template-columns: 40px 1fr 300px 60px 60px;
+    }
+
+    @media (max-width: 670px) {
+        grid-template-columns: 60px 1fr 250px 60px 60px;
+    }
+    
+    @media (max-width: 670px) {
+        grid-template-columns: 60px 1fr 60px 60px 60px;
+    }
+}

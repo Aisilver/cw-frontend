@@ -26,7 +26,7 @@ export default defineComponent({
       FormComponent = ref<InstanceType<typeof formComponent>>(),
       FirstNameModel = ref<InstanceType<typeof inputComponent>>(),
       LastNameModel = ref<InstanceType<typeof inputComponent>>(),
-      mainFeaturesRouter = new MainFeaturesRouter(),
+      mainFeaturesRouter = ref<MainFeaturesRouter>(),
       Role = ref<Roles>(service.Role.getValue()),
       NewUser = ref(service.NewUser ?? APP_ENTITY_DUMMY_DATA.USER)
 
@@ -41,6 +41,10 @@ export default defineComponent({
     }
   },
 
+  mounted(){
+    this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
+  },
+
   methods: {
     onRoleChange() {
       this.Role = this.service.Role.getValue()
@@ -53,7 +57,7 @@ export default defineComponent({
     },
 
     ToLogin() {
-      this.mainFeaturesRouter.toAuth('login')
+      this.mainFeaturesRouter?.toAuth('login')
     },
   },
 })

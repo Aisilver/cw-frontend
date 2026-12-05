@@ -24,7 +24,7 @@
                 <i>{{ Userservice.Role }}</i>
             </div>
 
-            <div class="icon" @click="service.logOut">
+            <div class="icon" @click="service.logOut($router)">
                 <icon-component name="door-open" />
             </div>
         </footer>

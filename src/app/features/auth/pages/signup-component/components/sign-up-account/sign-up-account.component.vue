@@ -38,6 +38,10 @@
                     Must be at least 6 charaters long.
                 </formErrMessageComponent>
 
+                <formErrMessageComponent v-if="UsernameModel?.Model.errors?.['TOO_LONG']">
+                    Must not be more than 10 charaters long.
+                </formErrMessageComponent>
+
                 <formErrMessageComponent v-if="UsernameModel?.Model.errors?.['STARTS_WITH_A_SYMBOL_OR_NUMBER']">
                     Cannot start with a symbol or number.
                 </formErrMessageComponent>
