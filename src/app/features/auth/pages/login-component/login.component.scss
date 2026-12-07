@@ -19,18 +19,14 @@ main [login-component] {
         margin: $largeSize;
     } 
 
-    b {
+    .err-meg {
         @include FadeIn;
+        @include CapitalizeFirstLetter;
         background-color: $err;
         color: $white;
         padding: $mediumSize $largeSize;
         border-radius: $largeSize;
         font-size: $preferred_font_size;
-        transform: translateX(10px) translateY(100px);
-
-        &::first-letter {
-            text-transform: capitalize;
-        }
     }
 
     [form-component] {

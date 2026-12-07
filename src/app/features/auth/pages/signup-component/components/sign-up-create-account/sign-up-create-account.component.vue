@@ -12,9 +12,9 @@
 
                     <image-component :src="ImageUrl"/>
 
-                    <button v-if="AccountCreated" @click="ToLogin" >To Login</button>
+                    <button v-if="AccountCreated" @click="ToLogin">To Login</button>
 
-                    <button @click="CreateAccount()" class="retry" v-if="!AccountCreated">Retry</button>
+                    <button class="retry" v-if="!AccountCreated" @click="CreateAccount()">Retry</button>
                 </section>
             </template>
 

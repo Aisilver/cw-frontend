@@ -18,6 +18,30 @@ main [sign-up-bio-component] {
         width: clamp(250px, 100%, 700px);
     }
 
+    .phoneNumber-label {
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize;
+
+        & > div {
+            display: flex;
+            gap: $mediumSize;
+            align-items: center;
+
+            & > div {
+                @include BoxContainer(45px);
+                @include CenterChild;
+                background-color: $primary;
+                border-radius: $mediumSize;
+                color: $white;
+            }
+
+            [input-component] {
+                flex: 1;
+            }
+        }
+    }
+
     .radio-label {
         display: flex;
         flex-flow: column;

@@ -20,7 +20,9 @@ main[logo-component] {
     }
 
     @container (max-width: 100px) {
-        justify-content: center;
+        [image-component] {
+            margin: 0 auto; 
+        }
 
         b {
             display: none;

@@ -10,6 +10,7 @@ import FormErrMessageComponent from '@/app/features/shared/components/form-err-m
 import radioComponent from '@/app/features/shared/components/radio-component/radio.component.vue'
 import { APP_ENTITY_DUMMY_DATA } from '@/app/configurations/dummy-entity-data.config.ts'
 import { MainFeaturesRouter } from '@/app/features/shared/services/features-router.service.ts'
+import { PhoneNumberValidator } from '@/app/features/shared/validators/PhoneNumberValidator.ts'
 
 export default defineComponent({
   components: {
@@ -26,6 +27,7 @@ export default defineComponent({
       FormComponent = ref<InstanceType<typeof formComponent>>(),
       FirstNameModel = ref<InstanceType<typeof inputComponent>>(),
       LastNameModel = ref<InstanceType<typeof inputComponent>>(),
+      PhoneNumberModel = ref<InstanceType<typeof inputComponent>>(),
       mainFeaturesRouter = ref<MainFeaturesRouter>(),
       Role = ref<Roles>(service.Role.getValue()),
       NewUser = ref(service.NewUser ?? APP_ENTITY_DUMMY_DATA.USER)
@@ -37,12 +39,15 @@ export default defineComponent({
       FormComponent,
       FirstNameModel,
       LastNameModel,
+      PhoneNumberModel,
       mainFeaturesRouter,
     }
   },
 
   mounted(){
     this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
+
+    this.PhoneNumberModel?.addValidator(PhoneNumberValidator)
   },
 
   methods: {

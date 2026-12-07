@@ -46,7 +46,9 @@ export class Usernamevalidator extends Validator {
 
           res(data.exists ? { USERNAME_EXISTS: true } : null)
         } catch (error) {
+          
           res({ VERIFICATION_FAILED: true })
+          
         } finally {
           this.inputComponentInst.endAsyncValidationProcess()
         }

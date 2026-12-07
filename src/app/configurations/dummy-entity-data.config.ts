@@ -2,15 +2,17 @@ import type { Account, User } from '@shared/entities'
 import { CopyOf } from '../functions/copy-of.func'
 
 export const APP_ENTITY_DUMMY_DATA = {
-  USER: CopyOf({
+  USER: CopyOf<User>({
     firstName: '',
     lastName: '',
     gender: 'male',
+    phoneNumber: "",
     maritalStatus: 'single',
-  }) as User,
+  }),
 
-  ACCOUNT: CopyOf({
+  ACCOUNT: CopyOf<Account>({
     userName: '',
     password: '',
-  }) as Account,
+    type: "primary"
+  }),
 }

@@ -5,5 +5,9 @@ export const APP_REGEXES_CONFIGURATIONS = {
 
     MUST_HAVE_A_CAPITAL_LETTER: /[A-Z]/,
 
-    MUST_HAVE_A_SYMBOL: /[^a-zA-Z0-9\s]/
+    MUST_HAVE_A_SYMBOL: /[^a-zA-Z0-9\s]/,
+
+    MUST_ONLY_HAVE_NUMBERS: /^[0-9]+$/,
+
+    MUST_NOT_START_WITH_ZERO: /^[1-9]\d*$/
 }

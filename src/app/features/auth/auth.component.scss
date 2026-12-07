@@ -1,7 +1,7 @@
 @use "/src/partial-styles/variables" as *;
 @use "/src/partial-styles/mixings" as *;
 
-main[auth-component] {
+main [auth-component] {
     @include PageContainer;
     display: flex;
     flex-flow: column;

@@ -7,8 +7,10 @@
 
         <image-component :src="LoginImageUrl" objectFit="contain"/>
 
-        <b v-if="ErrorMessage">{{ ErrorMessage }}</b>
-
+        <div class="err-meg" v-if="ErrorMessage">
+            <b>{{ ErrorMessage }}</b>
+        </div>
+        
         <form-component v-slot="{ formKey, valid }" @submit="Login()">
 
             <label>

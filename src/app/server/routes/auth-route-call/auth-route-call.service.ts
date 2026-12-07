@@ -9,6 +9,11 @@ class AuthRouteCallService extends APIRouteHandler {
       doNotIncludeAccessToken: true,
     }).get()
 
+    verifyPhoneNumber = (phoneNumber: string) => 
+      this.httpCall<ItExists>(['verify-phoneNumber', phoneNumber], undefined, {
+        doNotIncludeAccessToken: true
+      }).get()
+
   createAccount = (payload: SignUpRequestPayload) =>
     this.httpCall<void>('create-account', undefined, { doNotIncludeAccessToken: true }).post(
       payload,

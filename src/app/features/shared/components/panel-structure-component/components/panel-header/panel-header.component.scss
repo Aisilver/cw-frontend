@@ -30,7 +30,10 @@ main [panel-header-component] {
         }
 
         @media (max-width: 600px) {
+            @include BoxContainer(35px);
+
             .hamburger {
+                @include BoxContainer(50px);
                 display: none !important;
             }
         }
@@ -62,4 +65,10 @@ main [panel-header-component] {
     @media (max-width: 670px) {
         grid-template-columns: 60px 1fr 60px 60px 60px;
     }
+
+    @media (max-width: 600px) {
+        @include WhiteContainer($white, true, $smallSize);
+        flex: 1;
+    }
+
 }

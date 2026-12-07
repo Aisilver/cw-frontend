@@ -38,7 +38,7 @@
                         name="lastName"
                         maxlength="15"/>
                 </inputComponent>
-                <FormErrMessageComponent v-if="LastNameModel?.Model.dirty && FirstNameModel?.Model?.errors?.['required']">
+                <FormErrMessageComponent v-if="LastNameModel?.Model.dirty && LastNameModel?.Model?.errors?.['required']">
                     This field cannot be empty.
                 </FormErrMessageComponent>
             </label>
@@ -50,6 +50,45 @@
                     v-model="NewUser.middleName" 
                     name="middleName"/>
             </inputComponent>
+
+            <section class="phoneNumber-label">
+                <div>
+                    <div>
+                        <b>+44</b>
+                    </div>
+
+                    <inputComponent ref="PhoneNumberModel" :formContextKey="formKey">
+                        <input 
+                            type="text" 
+                            required
+                            name="phonenumber"
+                            placeholder="Phone number"
+                            v-model="NewUser.phoneNumber"
+                            maxlength="10">
+                    </inputComponent>
+                </div>
+
+                <FormErrMessageComponent v-if="PhoneNumberModel?.Model.dirty && PhoneNumberModel?.Model?.errors?.['required']">
+                    This field cannot be empty.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="PhoneNumberModel?.Model?.errors?.['MUST_NOT_START_WITH_ZERO']">
+                    Field cannot start with zero.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="PhoneNumberModel?.Model?.errors?.['TOO_SHORT']">
+                    Must be at least 10 numbers long.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="PhoneNumberModel?.Model?.errors?.['MUST_ONLY_HAVE_NUMBERS']">
+                    Phone number must consist of only numbers.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="PhoneNumberModel?.Model?.errors?.['PHONE_NUMBER_EXISTS']">
+                    Oops seems "+44 {{ NewUser.phoneNumber }}" has already been used.
+                </FormErrMessageComponent>
+
+            </section>
 
             <section class="radio-label">
                 <b>Gender</b>
