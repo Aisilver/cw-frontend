@@ -1,0 +1,23 @@
+@use "/src/partial-styles/mixings" as *;
+
+main [drob-down-component] {
+    @include BoxContainer(100%);
+    position: relative;
+
+    .drop-down {
+       position: absolute;
+       height: max-content;
+       opacity: 0;
+       pointer-events: none;
+       top: -100px;
+       transform: scaleY(0);
+       transition: .2s ease;
+
+       &.opened {
+            top: 150%;
+            pointer-events: all;
+            opacity: 1;
+            transform: scaleY(1);
+       }
+    }
+}

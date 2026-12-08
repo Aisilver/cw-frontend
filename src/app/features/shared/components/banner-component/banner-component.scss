@@ -1,0 +1,31 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [banner-component] {
+    display: flex;
+    flex-flow: column;
+    gap: $mediumSize;
+    justify-content: center;
+    align-items: center;
+    padding: $largeSize;
+
+    & > section {
+        flex: 1;
+        width: 40%;
+        display: flex;
+        overflow: hidden;
+
+        [image-component] {
+            @include BoxContainer(100%);
+        }
+    }
+
+    b{
+        @include CapitalizeFirstLetter
+    }
+
+    button {
+        @include ButtonTemplate;
+        margin-top: $mediumSize * 2;
+    }
+}

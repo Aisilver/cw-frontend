@@ -6,7 +6,7 @@ main [panel-header-component] {
     @include WhiteContainer;
     flex: 1;
     display: grid;
-    grid-template-columns: 60px 1fr 300px 60px 200px;
+    grid-template-columns: 60px 1fr 300px 60px 150px;
     grid-template-rows: 1fr;
     grid-template-areas: "hamburger_logo . search icon acct_box";
     column-gap: $mediumSize;
@@ -41,17 +41,14 @@ main [panel-header-component] {
 
     [panel-search-component] {
         grid-area: search;
-        border: solid 1px;
     }
 
     [panel-acct-box-component] {
         grid-area: acct_box;
-        border: solid 1px;
     }
 
     [panel-orders-component] {
         grid-area: icon;
-        border: solid 1px;
     }
 
     @media (max-width: 800px) {
@@ -59,11 +56,8 @@ main [panel-header-component] {
     }
 
     @media (max-width: 670px) {
-        grid-template-columns: 60px 1fr 250px 60px 60px;
-    }
-    
-    @media (max-width: 670px) {
-        grid-template-columns: 60px 1fr 60px 60px 60px;
+        grid-template-columns: 40px 1fr 60px 30px 50px;
+        grid-template-areas: "hamburger_logo search search icon acct_box";
     }
 
     @media (max-width: 600px) {

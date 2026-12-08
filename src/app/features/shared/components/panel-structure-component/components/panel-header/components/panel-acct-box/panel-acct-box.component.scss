@@ -4,5 +4,96 @@
 @use "/src/partial-styles/functions" as *;
 
 main [panel-acct-box-component] {
-    
+    display: flex;
+    container-type: inline-size;
+
+    .short-acct-display {
+        @include BoxContainer(100%);
+        display: flex;
+        gap: $mediumSize;
+        align-items: center;
+        cursor: pointer;
+
+        .info {
+            @include CenterChild;
+            flex: 1;
+            gap: $smallSize;
+
+            b {
+                font-size: $preferred_font_size;
+                text-transform: capitalize;
+            }
+
+            i {
+                width: 100%;
+                font-size: $mediumSize;
+                color: $primary;
+            }
+        }
+    }
+
+    .acct-details-display {
+        @include BoxContainer(null, 400px, null);
+        @include WhiteContainer;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+        padding: $largeSize ($mediumSize * 4);
+
+        & > section {
+            display: flex;
+            gap: $mediumSize;
+
+            .info {
+                flex: 1;
+                display: flex;
+                flex-flow: column;
+                gap: $smallSize;
+                justify-content: center;
+
+                b{
+                    text-transform: capitalize;
+                }
+
+                p {
+                    @include CapitalizeFirstLetter;
+                    font-size: $preferred_font_size;
+                }
+
+                & > div {
+                    display: flex;
+                    gap: $mediumSize;
+                    font-size: $preferred_font_size;
+                }
+            }
+        }
+
+        button {
+            @include ButtonTemplate;
+            display: flex;
+            justify-content: center;
+            gap: $mediumSize;
+        }
+    }
+
+    @container (max-width: 70px) {
+        .short-acct-display {
+            @include CenterChild;
+
+            [user-pod-component] {
+                transform: scale(.8);
+            }
+
+            .info {
+                display: none;
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .acct-details-display {
+            @include BoxContainer(null, 300px, null);
+            padding: $mediumSize $largeSize;
+        }
+    }
 }

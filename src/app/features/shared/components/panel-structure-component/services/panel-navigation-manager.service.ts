@@ -7,6 +7,8 @@ import { MainFeaturesRouter } from '../../../services/features-router.service'
 import { _UserService } from '@/app/main-services/user-service/user.service'
 import { _AuthService } from '@/app/main-services/auth-service/auth.service'
 import { BehaviouralSubject } from '@/app/classes/subject-event/behavioural-subject-event.class'
+import { Subject } from '@/app/classes/subject-event/subject-event.class'
+import type { BigSearchCategory } from '@shared/common'
 
 class PanelNavigationService {
   private LogOut_doNotDisturbKey = "logout_do_not_disturb"
@@ -20,6 +22,10 @@ class PanelNavigationService {
   private AuthService = InjectService(_AuthService)
 
   SideBarToggleEvent = new BehaviouralSubject<boolean>(false)
+
+  OrdersClickEvent = new Subject()
+
+  BigSearchSelect = new Subject<{category: keyof BigSearchCategory, data: any}>()
 
   toggle_sidebar(){
     this.SideBarToggleEvent.emit(!this.SideBarToggleEvent.getValue())

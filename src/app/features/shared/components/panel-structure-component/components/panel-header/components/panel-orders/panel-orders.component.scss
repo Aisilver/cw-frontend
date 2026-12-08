@@ -1,0 +1,32 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-orders-component] {
+    grid-area: icon;
+    @include CenterChild;
+    font-size: $largeSize;
+    color: $pallet_purple;
+    position: relative;
+
+    &.disabled {
+        @include Disabled;
+        color: $grey;
+    }
+
+    .orders-count {
+        @include BoxContainer($preferred_font_size);
+        @include CenterChild;
+        background-color: $err;
+        color: $white;
+        position: absolute;
+        border-radius: 50%;
+        font-size: $mediumSize;
+        font-weight: bold;
+        top: 0;
+        right: -$smallSize;
+    }
+
+    @media (max-width: 600px) {
+        font-size: $mediumSize * 2;
+    }
+}

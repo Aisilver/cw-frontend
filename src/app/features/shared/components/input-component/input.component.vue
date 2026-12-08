@@ -12,13 +12,15 @@
                 :class="{
                     hasValue: HasValue && PlaceHolder, 
                     hasError: HasError, 
-                    isValidating: IsvalidatingAsync
+                    isValidating: IsvalidatingAsync,
+                    isTextArea: isTextArea
                 }">
 
                 <div v-if="PlaceHolder">{{ PlaceHolder }}</div>
                 
                 <slot />
-        
+                
+                <p v-if="isTextArea" class="text-count"> {{ InputElement?.value.length }} / {{ InputElement?.maxLength }}</p>
             </div>
 
             <button type="button" class="password-toggle" v-if="TypeOfInputIsPassword" @click="TogglePasswordView">

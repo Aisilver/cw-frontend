@@ -1,4 +1,4 @@
-import type { Account, User } from '@shared/entities'
+import type { Account, Product, User } from '@shared/entities'
 import { CopyOf } from '../functions/copy-of.func'
 
 export const APP_ENTITY_DUMMY_DATA = {
@@ -15,4 +15,14 @@ export const APP_ENTITY_DUMMY_DATA = {
     password: '',
     type: "primary"
   }),
+
+  PRODUCT: CopyOf<Product>({
+    name: "",
+    description: "",
+    location: "",
+    totalSpaces: 20,
+    availabaleSpaces: 20,
+    price: 20,
+    type: "lesson", 
+  })
 }

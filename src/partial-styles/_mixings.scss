@@ -42,7 +42,6 @@
 @mixin WhiteContainer ($bgColor: $white, $shadow: true, $padding: $mediumSize) {
     border-radius: $mediumSize;
     background-color: $bgColor;
-    height: max-content;
     padding: $padding;
 
     @if $shadow == true {
@@ -75,6 +74,7 @@
     background-color: $bg;
     color: $color;
     cursor: pointer;
+    font-weight: bold;
 }
 
 @mixin PositionAbsoluteCenter {

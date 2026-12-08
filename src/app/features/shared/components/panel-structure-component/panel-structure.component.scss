@@ -30,6 +30,10 @@ main [panel-structure-component] {
         @include ContentContainer;
     }
 
+    & > header, & > aside {
+        z-index: 100;
+    }
+
     & > header {
         position: sticky;
         grid-area: header;

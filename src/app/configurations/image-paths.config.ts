@@ -19,7 +19,7 @@ export const APP_IMAGE_PATHs_CONFIGURATIONS = {
 
   USER_ICON: AssetsPathBuilder({ folder: 'images', name: 'user-icon', ext: 'png' }),
 
-  NO_IMAGE: AssetsPathBuilder({ folder: 'images', name: 'no-image', ext: 'png' }),
+  NO_IMAGE: AssetsPathBuilder({ folder: 'images', name: 'no-image', ext: 'jpeg' }),
 
   SIGN_UP_PARENT_IMAGE: AssetsPathBuilder({
     folder: 'images',
@@ -60,4 +60,6 @@ export const APP_IMAGE_PATHs_CONFIGURATIONS = {
   }),
 
   SCHOOL_IMAGE: AssetsPathBuilder({ folder: 'images', name: 'school-image', ext: 'jpg' }),
+
+  NO_SEARCH_MATCH: AssetsPathBuilder({folder: "images", name: "undraw_searching-everywhere_tffi", ext: "svg"})
 }

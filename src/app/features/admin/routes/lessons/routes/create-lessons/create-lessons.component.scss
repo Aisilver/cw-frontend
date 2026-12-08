@@ -1,0 +1,34 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [create-lessons-component] {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+
+    & header, & > section {
+        @include WhiteContainer;
+    }
+
+    & > section {
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        button {
+            @include NoLine;
+            @include ButtonTemplate(transparent);
+            display: flex;
+            align-items: center;
+            gap: $mediumSize;
+            color: $black;
+            padding: $mediumSize;
+        }
+
+        & > [loader-component] {
+            flex: 1;
+        }
+    }
+}

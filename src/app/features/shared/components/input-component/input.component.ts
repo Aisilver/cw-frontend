@@ -73,7 +73,7 @@ export default defineComponent({
   },
 
   mounted() {
-    this.InputElement = this.LabelHolderElement?.querySelector('input') ?? null
+    this.InputElement = this.LabelHolderElement?.querySelector('input, textarea') ?? null
 
     if (!this.InputElement) throw Error('No input element was passed')
 
@@ -113,6 +113,10 @@ export default defineComponent({
       if(this.validateOnBlur && this.HasValue && errors?.['required']) return false
 
       return dirty != undefined && errors != undefined
+    },
+
+    isTextArea () {
+      return this.InputElement?.tagName.trim().toLowerCase() !== "input"
     }
   },
 

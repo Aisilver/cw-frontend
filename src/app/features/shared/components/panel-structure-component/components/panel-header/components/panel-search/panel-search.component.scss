@@ -1,0 +1,119 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-search-component] {
+    [drop-down-component] {
+        @include BoxContainer(100%);
+    }
+    
+    .search-container{
+        @include BoxContainer(100%);
+        border: solid 1px $grey;
+        border-radius: $mediumSize;
+        display: flex;
+        padding: 0 $smallSize;
+        gap: $mediumSize;
+
+        div{
+            @include BoxContainer(null, 30px, 100%);
+            @include CenterChild;
+            color: $grey;
+        }
+
+        label {
+            flex: 1;
+            display: flex;
+
+            input{
+                @include NoLine;
+                flex: 1; 
+                background: none;
+            }
+        }
+    }
+
+    .search-field {
+        @include WhiteContainer;
+        width: 500px;
+        height: max-content;
+        min-height: 150px;
+        max-height: 400px;
+        display: flex;
+
+        [loader-component] {
+            flex: 1;
+
+            .search-output {
+                flex: 1;
+                display: flex;
+                flex-flow: column;
+                gap: $largeSize;
+                padding: $mediumSize;
+
+                [banner-component] {
+                    flex: 1;
+                    height: 300px;
+                }
+
+                .search-box {
+                    display: flex;
+                    flex-flow: column;
+                    gap: $mediumSize;
+
+                    b{
+                        text-transform: capitalize;
+                    }
+
+                    ul {
+                        display: inherit;
+                        flex-flow: inherit;
+                        gap: inherit;
+
+                        li{
+                            list-style: none;
+                            display: flex;
+                            height: 80px;
+                            gap: $mediumSize + $smallSize;
+                            cursor: pointer;
+
+                            [image-component] {
+                                width: 120px;
+                                border-radius: $mediumSize;
+                            }
+
+                            .info {
+                                flex: 1;
+                                display: flex;
+                                flex-flow: column;
+                                justify-content: center;
+                                gap: $smallSize;
+
+                                b{
+                                    font-size: $preferred_font_size;
+                                    color: $primary
+                                }
+
+                                p{
+                                    @include CapitalizeFirstLetter;
+                                    font-size: $mediumSize;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .search-field {
+            width: 400px;
+        }
+    }
+
+    @media (max-width: 450px) {
+        .search-field {
+            width: 350px;
+        }
+    }
+}

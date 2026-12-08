@@ -31,9 +31,11 @@ export default defineComponent({
 
         LoaderContainer = ref<HTMLElement | null>(null),
 
-        animator = new Animator()
+        animator = new Animator(),
 
-        return { FloatDOMElement, LoaderContainer, animator }
+        Loading = ref(false)
+
+        return { FloatDOMElement, LoaderContainer, animator, Loading }
     },
 
     mounted() {
@@ -85,6 +87,8 @@ export default defineComponent({
             this.animator.set(this.FloatDOMElement, {pointerEvents: "all"})
 
             this.animator.set(vnode.el as HTMLElement, {flex: "1"})
+
+            this.Loading = true
         },
 
         closeLoader () { 
@@ -101,6 +105,8 @@ export default defineComponent({
             }
 
             this.animator.set(this.FloatDOMElement, {pointerEvents: "none"})
+
+            this.Loading = false
         },
 
         async load<Data = unknown>(target: () => Promise<Data>, opts: LoaderParameter = "fade-loader") {
