@@ -31,7 +31,7 @@
                                                 <div class="info">
                                                     <b>{{ value.name }}</b>
 
-                                                    <p>{{ value.location }}</p>
+                                                    <p>{{ deseralize(value.location) }}</p>
 
                                                     <p><i>Price:</i> ${{ value.price }}</p>
 

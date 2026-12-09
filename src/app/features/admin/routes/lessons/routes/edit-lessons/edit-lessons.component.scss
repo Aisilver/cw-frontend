@@ -1,0 +1,48 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [edit-lessons-component] {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $mediumSize;
+
+    & > header {
+        @include WhiteContainer;
+    }
+
+    & > section {
+        @include WhiteContainer;
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        button {
+            @include ButtonTemplate(transparent, $black);
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: $mediumSize;
+        }
+
+        [loader-component] {
+            flex: 1;
+        }
+    } 
+
+    #main {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        h4 {
+            text-align: center;
+
+            span {
+                color: $primary;
+                text-transform: uppercase;
+            }
+        }
+    }
+}

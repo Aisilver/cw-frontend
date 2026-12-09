@@ -101,6 +101,10 @@ export default defineComponent({
                 return `No results found for "${this.Searchtext}".`
             else 
                 return "Enter a valid keyword..."
+        },
+
+        deseralize (str: string) {
+            return str.replace(/_/g, " ")
         }
     }
 })

@@ -116,4 +116,10 @@ main [panel-search-component] {
             width: 350px;
         }
     }
+
+    @media (max-width: 350px) {
+        .search-field {
+            width: 290px;
+        }
+    }
 }

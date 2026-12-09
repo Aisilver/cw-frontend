@@ -5,13 +5,14 @@ main [drob-down-component] {
     position: relative;
 
     .drop-down {
+       @include BoxContainer(max-content);
        position: absolute;
-       height: max-content;
        opacity: 0;
        pointer-events: none;
        top: -100px;
        transform: scaleY(0);
        transition: .2s ease;
+       z-index: 3;
 
        &.opened {
             top: 150%;

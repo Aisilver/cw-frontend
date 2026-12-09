@@ -3,8 +3,6 @@
 
 <template>
     <main id="dialog-component" :class="Options.type">
-        <h4>{{ Options.title ?? (Options.type ?? 'message') }}</h4>
-
         <div>
             <iconComponent v-if="Options.type == 'warning'" name="exclamation"/>
 
@@ -12,6 +10,8 @@
 
             <iconComponent v-else name="envelope"/>
         </div>
+
+        <h4>{{ Options.title ?? (Options.type ?? 'message') }}</h4>
 
         <p v-if="Options.dialogueType == 'confirm-dialogue'">{{ Options.message }}?</p>
 

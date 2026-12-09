@@ -127,6 +127,7 @@ export default defineComponent({
         resetAlignment () {
             if(this.DropDownElement)
                 this.animator.set(this.DropDownElement, {
+                    top: "0px",
                     ...(this.hookFromLeft && {left: "0px"}),
 
                     ...(this.hookFromRight && {right: "0px"})

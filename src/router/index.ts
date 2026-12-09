@@ -42,6 +42,10 @@ const router = createRouter({
             {
               path: "/panel/lessons/create-lessons",
               component: () => import("../app/features/admin/routes/lessons/routes/create-lessons/create-lessons.component.vue")
+            },
+            {
+              path: "/panel/lessons/edit-lessons/:lessonId",
+              component: () => import("../app/features/admin/routes/lessons/routes/edit-lessons/edit-lessons.component.vue")
             }
           ]
         },

@@ -97,6 +97,10 @@ main [input-component] {
                 resize: none;
                 padding: $mediumSize;
                 font-family: $primary_font;
+
+                @media (max-width: 500px) {
+                    height: 150px;
+                }
             }
 
             .text-count {

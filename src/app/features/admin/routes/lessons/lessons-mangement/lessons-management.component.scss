@@ -1,0 +1,188 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/functions" as *;
+
+main [lessons-management-component] {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+
+    & > section {
+        width: clamp(250px, 100%, 1200px);
+        display: flex;
+        height: 400px;
+        position: relative;
+        margin: 0 auto;
+
+        [image-component] {
+            flex: 1;
+            border-radius: $mediumSize;
+        }
+
+        [loader-component] {
+            @include BoxContainer(50px);
+            @include WhiteContainer;
+            @include NoLine;
+            display: flex;
+            position: absolute;
+            bottom: $largeSize;
+            right: $largeSize;
+            padding: $smallSize;
+            z-index: 10;
+
+            button {
+                @include BoxContainer(100%);
+                @include CenterChild;
+                @include NoLine;
+                background-color: transparent;
+                font-size: $largeSize;
+                color: $pallet_purple;
+                cursor: pointer;
+            }
+        }
+    }
+
+    [form-component] {
+        width: clamp(250px, 90%, 700px);
+        margin: 0 auto;
+
+        .type-select {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize * 2;
+
+            .wrapper {
+                display: flex;
+                gap: $largeSize;
+
+                div {
+                    display: flex;
+                    align-items: center;
+                    gap: $mediumSize;
+
+                    p {
+                        font-size: $preferred_font_size;
+                    }
+                }
+            }
+        }
+
+        .location-section {
+            max-width: 250px;
+            display: flex;
+            flex-flow: column;
+            gap: $largeSize;
+
+            .location {
+                display: flex;
+                height: 45px;
+                gap: $mediumSize;
+                align-items: center;
+
+                & > div {
+                    display: flex;
+                    align-items: center;
+                    flex: 1;
+                    padding-left: $largeSize;
+                    height: inherit;
+                    font-weight: bold;
+                    text-transform: capitalize;
+                    font-size: $preferred_font_size;
+                    border: solid 1px $primary;
+                    border-radius: $mediumSize;
+                }
+
+                button {
+                    @include CenterChild;
+                    @include NoLine;
+                    @include BoxContainer(35px);
+                    background-color: $primary;
+                    border-radius: $mediumSize;
+                    color: $white;
+                    cursor: pointer;
+                    transform: rotate(0deg);
+                    transition: .4s ease;
+
+                    &.flip {
+                        transform: rotate(-180deg);
+                    }
+                }
+            }
+            
+            .location-drop-down {
+                @include WhiteContainer;
+                width: max-content;
+                min-width: 150px;
+                list-style: none;
+                display: flex;
+                flex-flow: column;
+                gap: $mediumSize;
+
+                li {
+                    text-transform: capitalize;
+                    padding: $smallSize;
+                    cursor: pointer;
+                    border-radius: $smallSize;
+                    font-size: $preferred_font_size;
+
+                    &.active, &:hover {
+                        background-color: custom_transparentize($pallet_purple, -.8);
+                    }
+                }
+            }
+        }
+
+        & > [loader-component] {
+            width: clamp(120px, 90%, 200px);
+            height: 45px;
+        }
+
+        button[type=submit] {
+            @include ButtonTemplate;
+            
+            &.disabled {
+                @include Disabled;
+            }
+        }
+
+        .edit-btn-group {
+            display: flex;
+            gap: $mediumSize * 2;
+            height: 45px;
+
+            #edit-cancel {
+                @include ButtonTemplate($white, $primary);
+                border: solid 1px;
+            }
+
+            & > * {
+                flex: 1;
+            }
+
+            #edit-submit {
+                @include ButtonTemplate;
+
+                &.disabled {
+                    @include Disabled;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 500px) {
+        & > section {
+            height: 150px;
+
+            [loader-component] {
+                @include BoxContainer(35px);
+                    bottom: $mediumSize;
+                    right: $mediumSize;
+    
+                button {
+                    font-size: $preferred_font_size;
+                }
+            }
+        }     
+    }
+}

@@ -8,17 +8,13 @@
         </header>
 
         <section>
-            <button>
+            <button @click="Back">
                 <iconComponent name="arrow-left"/>
                 
                 <b>Back</b>
             </button>
 
-            <loaderComponent>
-                <template #content>
-                    <lessonsManagementComponent />
-                </template>
-            </loaderComponent>
+            <lessonsManagementComponent @lesson_created="LessonCreated($event)"/>
         </section>
     </main>
 </template>

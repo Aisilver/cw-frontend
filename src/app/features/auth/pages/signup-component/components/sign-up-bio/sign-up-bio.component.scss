@@ -34,6 +34,7 @@ main [sign-up-bio-component] {
                 background-color: $primary;
                 border-radius: $mediumSize;
                 color: $white;
+                font-size: $preferred_font_size;
             }
 
             [input-component] {

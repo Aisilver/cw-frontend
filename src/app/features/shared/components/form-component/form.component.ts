@@ -35,6 +35,18 @@ export default defineComponent({
         return { inputModelMap, formKey, onInputsModelChange, onInputsModelChangeSubs, valid}
     },
 
+    computed: {
+        pristine () {
+            for (const [name, model] of this.inputModelMap.entries()) {
+                const {dirty} = model
+
+                if(dirty) return false
+            }
+
+            return true
+        }
+    },
+
     mounted() {
         this.onInputsModelChangeSubs = this.onInputsModelChange.subscribe(() => {
             try {

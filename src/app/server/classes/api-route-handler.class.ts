@@ -11,13 +11,15 @@ export abstract class APIRouteHandler {
   }
 
   protected httpCall<Data = unknown>(
-    params: (string | number)[] | string,
+    params: (string | number)[] | string = "",
     queries = {},
     opt: ServerCallBehavior = {},
   ) {
     const serverCallService = InjectService(_ServerCallService)
 
-    if(typeof params == "string")
+    if(!params)
+      params = [this.routePrefix]
+    else if(typeof params == "string")
       params = [this.routePrefix, params]
     else 
       params = [this.routePrefix, ...params]
