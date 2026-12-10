@@ -14,7 +14,7 @@
                 <b>Back</b>
             </button>
 
-            <lessonsManagementComponent @lesson_created="LessonCreated($event)"/>
+            <lessonsManagementComponent @lesson_created="LessonCreated($event)" @failed="Failed()"/>
         </section>
     </main>
 </template>

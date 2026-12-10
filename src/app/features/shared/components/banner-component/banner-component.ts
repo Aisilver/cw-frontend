@@ -20,5 +20,7 @@ export default defineComponent({
         CTA_text: {
             type: String
         } 
-    }
+    },
+
+    emits: ["cta"]
 })

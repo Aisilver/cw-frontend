@@ -40,6 +40,10 @@ const router = createRouter({
           component: () => import("../app/features/admin/routes/lessons/lessons.component.vue"),
           children: [
             {
+              path: "/panel/lessons/",
+              component: () => import("../app/features/admin/routes/lessons/routes/lessons-page/lessons-page.component.vue")
+            },
+            {
               path: "/panel/lessons/create-lessons",
               component: () => import("../app/features/admin/routes/lessons/routes/create-lessons/create-lessons.component.vue")
             },

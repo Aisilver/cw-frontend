@@ -61,5 +61,9 @@ export const APP_IMAGE_PATHs_CONFIGURATIONS = {
 
   SCHOOL_IMAGE: AssetsPathBuilder({ folder: 'images', name: 'school-image', ext: 'jpg' }),
 
-  NO_SEARCH_MATCH: AssetsPathBuilder({folder: "images", name: "undraw_searching-everywhere_tffi", ext: "svg"})
+  NO_SEARCH_MATCH: AssetsPathBuilder({folder: "images", name: "undraw_searching-everywhere_tffi", ext: "svg"}),
+
+  MISSING_PIECE: AssetsPathBuilder({folder: "images", name: "undraw_missing-piece_ji4z", ext: "svg"}),
+
+  EMPTY: AssetsPathBuilder({folder: "images", name: "undraw_empty_4zx0", ext: "svg"})
 }

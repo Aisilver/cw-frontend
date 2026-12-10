@@ -5,7 +5,7 @@ import { Subject } from "@/app/classes/subject-event/subject-event.class";
 import type { Subscription } from "@/app/classes/subject-event/types";
 
 export default defineComponent({
-    emits: ["submit"],
+    emits: ["submit", "change"],
     
     setup() {
         const inputModelMap = new Map<string, InputModel>(),
@@ -35,18 +35,6 @@ export default defineComponent({
         return { inputModelMap, formKey, onInputsModelChange, onInputsModelChangeSubs, valid}
     },
 
-    computed: {
-        pristine () {
-            for (const [name, model] of this.inputModelMap.entries()) {
-                const {dirty} = model
-
-                if(dirty) return false
-            }
-
-            return true
-        }
-    },
-
     mounted() {
         this.onInputsModelChangeSubs = this.onInputsModelChange.subscribe(() => {
             try {
@@ -60,7 +48,31 @@ export default defineComponent({
             } catch {
                 this.valid = false
             }
+
+            this.$emit("change")
         })
+    },
+
+    methods: {
+        pristine () {
+            for (const [name, model] of this.inputModelMap.entries()) {
+                const {dirty} = model
+
+                if(dirty) return false
+            }
+
+            return true
+        },
+
+        dirty () {
+            for (const [name, model] of this.inputModelMap.entries()) {
+                const {pristine} = model
+
+                if(pristine) return false
+            }
+
+            return true
+        }
     },
   
     beforeUnmount() {

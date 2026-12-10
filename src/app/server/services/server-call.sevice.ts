@@ -27,6 +27,8 @@ type FetchError = Error & Response & {body: ApiResponse | string}
 
 class ServerCallService {
 
+  private authService = InjectService(_AuthService)
+
   private get Enviroment() {
     return import.meta.env
   }
@@ -37,24 +39,24 @@ class ServerCallService {
 
     headers = new Headers(),
   
-    { doNotIncludeAccessToken, bodyIsNotJSON } = opt
+    { doNotIncludeAccessToken, bodyIsNotJSON, isAnInnerJob} = opt
 
     if(!bodyIsNotJSON) headers.append('Content-type', 'application/json; charset=utf-8')
 
     if (!doNotIncludeAccessToken) {
-      const { AccessToken } = InjectService(_AuthService)
+      const { AccessToken } = this.authService
 
       headers.append('Authorization', `Bearer ${AccessToken}`)
     }
 
     return {
-      get: () => this.generateHttpPromise({headers, method: "get", url}),
+      get: () => this.generateHttpPromise({headers, method: "get", url}, isAnInnerJob),
 
-      post: (body: object) => this.generateHttpPromise({url, method: 'post', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}),
+      post: (body: object) => this.generateHttpPromise({url, method: 'post', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}, isAnInnerJob),
 
-      put: (body: object) => this.generateHttpPromise({url, method: 'put', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}),
+      put: (body: object) => this.generateHttpPromise({url, method: 'put', headers, data: bodyIsNotJSON ? body : JSON.stringify(body)}, isAnInnerJob),
 
-      delete: () => this.generateHttpPromise({headers, method: "get", url}),
+      delete: () => this.generateHttpPromise({headers, method: "get", url}, isAnInnerJob),
     }
   }
 
@@ -71,9 +73,14 @@ class ServerCallService {
       }
     
     if (Object.entries(queries).length > 0) {
+      
       queryStr = Object.entries(queries)
+        
+        .filter(([, value]) => value !== undefined && value !== null)
+
         .map((query) => {
           const [key, value] = query
+
         
           return `${key}=${value}` 
         })
@@ -116,14 +123,19 @@ class ServerCallService {
     return body
   }
 
-  private async generateHttpPromise<Data = undefined>(paylod: FetchRequirements) {
+  private async generateHttpPromise<Data = undefined>(paylod: FetchRequirements, isAnInnerJob = false) {
     let finalResponse: ApiResponse<Data>
 
     try {
 
       finalResponse = await fetchRetry(() => this.fetch(paylod), {
         count: 2,
-        delay: (err, retrycount) => this.onRetry(err, retrycount)
+        delay: (err, retrycount) => {
+          
+          if(isAnInnerJob) return {continueRetry: false}
+
+          return this.onRetry(err, retrycount)
+        }
       })
       
     } catch (error: any) {
@@ -141,21 +153,24 @@ class ServerCallService {
   private async onRetry (err: FetchError, count: number): Promise<RetryDecision> {
     let retry = true
 
-    const authApiCall = InjectService(_AuthRouteCallService),
+    try {    
+      const {status, body} = err,
 
-    authService = InjectService(_AuthService),
-    
-    {status, body} = err,
+      {code} = body as ApiResponse
 
-    {code} = body as ApiResponse
-
-    try {
       if(typeof body != "string" && code == "ACCESS_TOKEN_EXPIRED" && status == 401) {
-        const response = await authApiCall.renewAccessToken()
+        const {state, data} = await this.call<string>(
+          ['auth', 'access-token'], 
+          undefined, 
+          {
+            doNotIncludeAccessToken: true, 
+            isAnInnerJob: true
+          }
+        ).get()
 
-        if(!authApiCall.responseChecker(response)) throw Error
+        if(state !== "succeeded") throw Error
 
-        authService.setAccessToken(response.data)
+        this.authService.setAccessToken(data)
       }
       
     } catch {retry = false}

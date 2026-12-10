@@ -44,5 +44,17 @@ main [edit-lessons-component] {
                 text-transform: uppercase;
             }
         }
+
+        & > *:not(h4) {
+            flex: 1;
+        }
+    }
+
+    @media (max-width: 500px) {
+        & > section {
+            button {
+                padding: $mediumSize;
+            }
+        }
     }
 }

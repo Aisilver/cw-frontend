@@ -14,10 +14,14 @@ main [lessons-management-component] {
         height: 400px;
         position: relative;
         margin: 0 auto;
+        border: solid 1px $primary;
+        border-radius: $mediumSize;
+        padding: 1px;
+        overflow: hidden;
+
 
         [image-component] {
             flex: 1;
-            border-radius: $mediumSize;
         }
 
         [loader-component] {

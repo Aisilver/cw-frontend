@@ -4,11 +4,11 @@
 <template>
     <main banner-component>
         <section>
-            <imageComponent :src="$props.imgUrl"/>
+            <imageComponent :src="$props.imgUrl" objectFit="contain"/>
         </section>
 
         <b>{{ $props.text }}</b>
 
-        <button v-if="$props.CTA_text">{{ $props.CTA_text }}</button>
+        <button @click="$emit('cta')" v-if="$props.CTA_text">{{ $props.CTA_text }}</button>
     </main>
 </template>

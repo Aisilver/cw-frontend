@@ -30,11 +30,19 @@ export default defineComponent({
 
             this.GC_Modal.openDialogue({
                 title: `${type} created successfully`,
-                message: `Your new ${type} is now available and ready to be explored`,
+                message: `${name} ${type} is now available and ready to be explored`,
                 type: "success"
             })
 
             .then(() => this.Back())
+        },
+
+        Failed() {
+            this.GC_Modal.openDialogue({
+                title: "failed to create",
+                message: "unfortunately the system failed to create the lesson. Please try again later",
+                type: "warning"
+            })
         },
 
         Back() {

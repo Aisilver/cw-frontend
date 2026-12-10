@@ -6,5 +6,6 @@ export type EncryptedResponse = {
 
 export type ServerCallBehavior = {
   doNotIncludeAccessToken?: boolean,
-  bodyIsNotJSON?: boolean
+  bodyIsNotJSON?: boolean,
+  isAnInnerJob?: boolean
 }

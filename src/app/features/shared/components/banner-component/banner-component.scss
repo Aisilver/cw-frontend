@@ -11,7 +11,8 @@ main [banner-component] {
 
     & > section {
         flex: 1;
-        width: 40%;
+        width: clamp(200px, 40%, 600px);
+        max-height: 400px;
         display: flex;
         overflow: hidden;
 
@@ -21,11 +22,30 @@ main [banner-component] {
     }
 
     b{
-        @include CapitalizeFirstLetter
+        @include CapitalizeFirstLetter;
+        text-align: center;
     }
 
     button {
+        @include CapitalizeFirstLetter;
         @include ButtonTemplate;
         margin-top: $mediumSize * 2;
+
+        &:hover {
+            @include ButtonTemplate($white, $primary);
+            border: solid 2px $primary;
+        }
+    }
+
+    @media (max-width: 500px) {
+        margin: $mediumSize;
+
+        & > section {
+            max-height: 300px;
+        }
+
+        b {
+            font-size: $preferred_font_size;
+        }
     }
 }

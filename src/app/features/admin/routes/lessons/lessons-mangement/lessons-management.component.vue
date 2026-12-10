@@ -17,7 +17,7 @@
             </loaderComponent>
         </section>
 
-        <formComponent v-slot="{formKey}" @submit="Submit" ref="FormComponent">
+        <formComponent v-slot="{formKey}" @submit="Submit" @change="OnFormChange" ref="FormComponent">
             
             <label>
                 <inputComponent ref="LessonNameModel" :formContextKey="formKey">
@@ -25,12 +25,21 @@
                         type="text" 
                         name="title"
                         placeholder="Lesson name"
+                        maxlength="20"
                         required
                         v-model="NewProduct.name">
                 </inputComponent>
 
                 <FormErrMessageComponent v-if="LessonNameModel?.Model.dirty && LessonNameModel.Model.errors?.['required']">
                     This field cannot be empty.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="LessonNameModel?.Model.errors?.['LESSON_NAME_EXISTS']">
+                    Another {{ NewProduct.type }} with the same name as "{{ NewProduct.name }}" already exists.
+                </FormErrMessageComponent>
+
+                <FormErrMessageComponent v-if="LessonNameModel?.Model.errors?.['VALIDATION_FAILED']">
+                    Oops, validation failed or an unexpected server error occurred. Please try again.
                 </FormErrMessageComponent>
             </label>
 
@@ -103,7 +112,7 @@
                 <dropDownComponent :hookFromLeft="true" ref="LocationDropDown">
                     <div class="location">
                         <div>
-                            {{ NewProduct.location }}
+                            {{ deserialize(NewProduct.location) }}
                         </div>
 
                         <button type="button" id="drop-trigger" :class="{flip: LocationDropDown?.Opened}">
@@ -135,6 +144,10 @@
                     This field accepts numbers only.
                 </FormErrMessageComponent>
 
+                <FormErrMessageComponent v-if="SpacesModel?.Model.errors?.['SPACE_IS_LESS_THAN_AVAILABLE_SPACES']">
+                    The number of spaces entered cannot be less than the available spaces, Current available spaces is: {{ LessonToEdit?.availabaleSpaces }}.
+                </FormErrMessageComponent>
+
                 <FormErrMessageComponent v-if="SpacesModel?.Model.errors?.['SPACE_TOO_LOW']">
                     A '{{ NewProduct.type }}' space cannot be less than 20.
                 </FormErrMessageComponent>
@@ -151,7 +164,7 @@
 
                 <loaderComponent ref="EditLessonLoader" v-if="isEditMode">
                     <template #content>
-                        <button type="submit" id="edit-submit" :disabled="EditFormIsNotValid" :class="{disabled: EditFormIsNotValid}">Save Changes</button>
+                        <button type="submit" id="edit-submit" :disabled="EditFormisNotValid" :class="{disabled: EditFormisNotValid}">Save Changes</button>
                     </template>
                 </loaderComponent>
             </section>

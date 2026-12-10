@@ -17,11 +17,14 @@
             <loader-component ref="Loader" :hideContent="true">
                 <template #content>
                     <section id="main">
-                        <h4>Editing: <span>{{ LessonToEdit?.name }}</span></h4>
+                        <h4 v-if="LessonToEdit">Editing: <span>{{ LessonToEdit?.name }}</span></h4>
 
-                        <lessonsManagementComponent v-if="LessonToEdit" :LessonToEdit="LessonToEdit" @lesson_updated="LessonEdited"/>
+                        <lessonsManagementComponent v-if="LessonToEdit" :LessonToEdit="LessonToEdit" @lesson_updated="LessonEdited" @failed="Failed()"/>
 
-                        <bannerComponent v-if="!LessonEdited" />
+                        <bannerComponent 
+                            v-if="!LessonToEdit" 
+                            :imgUrl="BannerImgUrl" 
+                            text="Sorry, couldn't find the lesson you're looking for. It may have been removed or is no longer available."/>
                     </section>
                 </template>
             </loader-component>

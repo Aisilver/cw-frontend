@@ -104,6 +104,14 @@ export default defineComponent({
     this.RunValidation(this.InputElement)
 
     this.HasValue = this.InputElement.value.trim() != ""
+
+    setTimeout(() => {
+      if(!this.InputElement) return
+      
+      this.HasValue = this.InputElement.value.trim() != ""
+
+      this.RunValidation(this.InputElement)
+    }, 1500)
   },
 
   computed: {
@@ -189,6 +197,13 @@ export default defineComponent({
     addValidator(ValidatorClass: ValidatorConstructor) {
       const val = new ValidatorClass()
 
+      //@ts-ignore
+      val.setComponentInstance(this)
+
+      this.Validators.push(val)
+    },
+
+    addAlreadyInstantiatedValidator (val: Validator) {
       //@ts-ignore
       val.setComponentInstance(this)
 

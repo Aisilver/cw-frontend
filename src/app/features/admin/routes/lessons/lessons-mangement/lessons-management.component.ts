@@ -19,6 +19,8 @@ import dropDownComponent from "@/app/features/shared/components/drop-down-compon
 import { InjectService } from "@/app/functions/inject-service.func";
 import { _LessonRouteCallService } from "@/app/server/routes/lessons-route-call/lessons-route-call.service";
 import { SessionStorage } from "@/app/classes/client-storage/clientStorage.class";
+import { LessonNameValidator } from "../validators/lesson-name-validator";
+import { TextDeserializer } from "@/app/functions/text-deseralizer.func";
 
 const sessionStorage = new SessionStorage()
 
@@ -41,7 +43,7 @@ export default defineComponent({
         }
     },
 
-    emits: ["lesson_created", "lesson_updated"],
+    emits: ["lesson_created", "lesson_updated", "failed"],
 
     setup(props) {
         const NewProduct = ref(APP_ENTITY_DUMMY_DATA.PRODUCT),
@@ -82,7 +84,9 @@ export default defineComponent({
 
         Locations = CopyOf(APP_LESSON_LOCATIONS),
 
-        LocationDropDown = ref<InstanceType<typeof dropDownComponent>>()
+        LocationDropDown = ref<InstanceType<typeof dropDownComponent>>(),
+
+        EditFormisNotValid = ref(true)
 
         return {  
             NewProduct,
@@ -103,7 +107,8 @@ export default defineComponent({
             Locations,
             LocationChanged,
             LocationDropDown,
-            LessonApiCall
+            LessonApiCall,
+            EditFormisNotValid
         }
     },
 
@@ -125,14 +130,24 @@ export default defineComponent({
 
         this.PriceModel?.addValidator(LessonPriceValidator)
 
-        this.SpacesModel?.addValidator(LessonSpacesValidator)
+        this.PassedLessonManagement()
+
+        if(this.isEditMode && this.LessonToEdit) {
+            this.SpacesModel?.addAlreadyInstantiatedValidator(new LessonSpacesValidator(this.LessonToEdit as Product))
+
+            this.LessonNameModel?.addAlreadyInstantiatedValidator(new LessonNameValidator(this.LessonToEdit as Product))
+        } else {
+            this.SpacesModel?.addAlreadyInstantiatedValidator(new LessonSpacesValidator())
+
+            this.LessonNameModel?.addAlreadyInstantiatedValidator(new LessonNameValidator())
+        }
     },
 
     computed: {
         formIsValid () {
             if(!this.FormComponent) return false
 
-            return this.FormComponent.valid && !this.ImageRef == false
+            return this.FormComponent.valid && !this.LessonImgUrl == false
         },
 
         isEditMode () {
@@ -140,19 +155,23 @@ export default defineComponent({
         },
 
         locationChanged () {
-            return (this.LessonToEdit as (Product | undefined))?.location != this.NewProduct.location
-        },
-
-        EditFormIsNotValid () {
-            if(!this.FormComponent || !this.isEditMode) return true
-
-            const formIsNotValidAndNotTouched = !this.formIsValid && this.FormComponent.pristine
-
-            return formIsNotValidAndNotTouched || !this.ImageChanged || this.locationChanged
+            return this.deserialize((this.LessonToEdit as (Product | undefined))?.location) != this.deserialize(this.NewProduct.location)
         }
     },
 
     methods: {
+        PassedLessonManagement () {
+            const lessonToEdit = (this.LessonToEdit as Product | undefined)
+
+            if(!lessonToEdit) return
+
+            const {_id, productImg, ...rest} = lessonToEdit
+
+            this.LessonImgUrl = productImg
+
+            this.NewProduct = CopyOf(rest)
+        },
+
         OnImageUploaded (payload: ImageUploaderData) {
             const {clientUrl, imgRef} = payload
 
@@ -162,44 +181,73 @@ export default defineComponent({
 
             if(this.isEditMode) {
                 this.ImageChanged = true
+
+                this.EditFormisNotValid = this.EditFormIsNotValid_validator()
             }
             
             sessionStorage.set(this.ImageUrlStorageKey, payload)
         },
 
         SelectLocation (location: string) {
+            if(this.isEditMode)
+                this.EditFormisNotValid = this.EditFormIsNotValid_validator()
+
             this.NewProduct.location = location
 
             this.LocationDropDown?.CloseDropDown()
         },
 
         async Submit() {
-            if(!this.isEditMode) {
-                if(!this.CreateLessonLoader) return
+            try {
+                if(!this.isEditMode) {
+                    if(!this.CreateLessonLoader) return
 
-                const response = await this.CreateLessonLoader.load(() => this.LessonApiCall.createLesson({lesson: this.NewProduct, imageRef: this.ImageRef}), {
-                    "spinner-loader": {
-                        spinnerSize: 30
-                    }
-                })
+                    const response = await this.CreateLessonLoader.load(() => this.LessonApiCall.createLesson({lesson: this.NewProduct, imageRef: this.ImageRef}), {
+                        "spinner-loader": {
+                            spinnerSize: 30
+                        }
+                    })
 
-                if(this.LessonApiCall.responseChecker(response))
-                    this.$emit("lesson_created", this.NewProduct)
-            } else {
-                const {_id} = (this.LessonToEdit as Product);
+                    if(!this.LessonApiCall.responseChecker(response)) throw Error(response.message)
 
-                if(!this.EditLessonLoader || !_id) return
+                        this.$emit("lesson_created", this.NewProduct)
+                } else {
+                    const {_id} = (this.LessonToEdit as Product);
 
-                const response = await this.EditLessonLoader.load(() => this.LessonApiCall.updateLesson(_id, {lesson: this.NewProduct, imageRef: this.ImageRef}), {
-                    "spinner-loader": {
-                        spinnerSize: 30
-                    }
-                })
+                    if(!this.EditLessonLoader || !_id) return
 
-                if(this.LessonApiCall.responseChecker(response))
-                    this.$emit("lesson_updated")
+                    const response = await this.EditLessonLoader.load(() => this.LessonApiCall.updateLesson(_id, {lesson: this.NewProduct, imageRef: this.ImageRef}), {
+                        "spinner-loader": {
+                            spinnerSize: 30
+                        }
+                    })
+
+                    if(!this.LessonApiCall.responseChecker(response)) throw Error(response.message)
+                        this.$emit("lesson_updated")
+                }
+            } catch (error: any) {
+                this.$emit("failed", error.message)
             }
         },
+
+        EditFormIsNotValid_validator () {
+            if(!this.FormComponent || !this.isEditMode) return true
+
+            const ImageOrlocationChanged = this.ImageChanged || this.locationChanged
+
+            if(this.FormComponent.pristine() && !ImageOrlocationChanged) return true
+            
+            return !this.formIsValid
+        },
+
+        OnFormChange() {
+            if(this.isEditMode)
+                this.EditFormisNotValid = this.EditFormIsNotValid_validator()
+        },
+
+        deserialize(str?: string) {
+            return TextDeserializer(str)
+        }
     },
 
     unmounted() {

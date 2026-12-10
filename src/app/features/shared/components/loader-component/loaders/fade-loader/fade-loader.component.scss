@@ -5,8 +5,10 @@
 main[fade-loader-component] {
     $bg: $pallet_pink;
     $overlap_bg: $pallet_purple;
+    
     position: relative;
     background-color: $bg;
+    border-radius: $mediumSize;
     overflow: hidden;
 
     &::after {

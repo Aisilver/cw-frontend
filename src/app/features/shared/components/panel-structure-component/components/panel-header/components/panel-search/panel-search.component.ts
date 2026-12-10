@@ -10,6 +10,7 @@ import { _SearchRouteCallService } from "@/app/server/routes/search-route-call/s
 import type { BigSearchCategory, BigSearchOutput } from "@shared/common";
 import { defineComponent, ref } from "vue";
 import { _PanelNavigationService } from "../../../../services/panel-navigation-manager.service";
+import { TextDeserializer } from "@/app/functions/text-deseralizer.func";
 
 export default defineComponent({
     components: {
@@ -104,7 +105,7 @@ export default defineComponent({
         },
 
         deseralize (str: string) {
-            return str.replace(/_/g, " ")
+            return TextDeserializer(str)
         }
     }
 })
