@@ -41,4 +41,10 @@ main [spinner-loader-component] {
   b{
     @include CapitalizeFirstLetter;
   }
+
+  @media (max-width: 500px) {
+    b{
+      font-size: $preferred_font_size;
+    }
+  }
 }

@@ -31,24 +31,70 @@
                                     <th>Type</th>
                                     <th>Price ($)</th>
                                     <th>Location</th>
+                                    <th>Enrollments</th>
                                     <th></th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 <tr v-for="lesson in Lessons" :key="lesson._id">
-                                    <td>
+                                    <td class="img-container">
                                         <imageComponent :src="lesson.productImg"/>
                                     </td>
 
                                     <td>
-                                        {{ lesson.name }}
+                                        <p>{{ lesson.name }}</p>
                                     </td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                                    <td>
+                                        <p>{{ lesson.type }}</p>
+                                    </td>
+                                    <td>
+                                        <p>${{ lesson.price }}</p>
+                                    </td>
+                                    <td>
+                                        <p>{{ deserialize(lesson.location) }}</p>
+                                    </td>
 
+                                    <td class="enrollments">
+                                        <p v-if="!hasEnrollments(lesson.enrollments)">None</p>
+
+                                        <div v-if="hasEnrollments(lesson.enrollments)">
+                                            <userPodComponent 
+                                                v-for=" enrollment in getFirstFourStudents(lesson.enrollments)" 
+                                                :studentId="enrollment.studentId"
+                                                :key="enrollment._id"/>
+                                        </div>
+                                    </td>
+
+                                    <td class="action">
+                                        <dropDownComponent :hookFromRight="true" :groupName="DropDownGroupName">
+                                            <button id="drop-trigger">
+                                                <iconComponent name="ellipsis"/>
+                                            </button>
+
+                                            <template #content>
+                                                <ul>
+                                                    <li @click="PageRouter?.toLessonDetails(lesson._id)">
+                                                        <iconComponent name="info" />
+
+                                                        <b>Details</b>
+                                                    </li>
+
+                                                    <li @click="PageRouter?.toEditLesson(lesson._id)">
+                                                        <iconComponent name="pen" />
+
+                                                        <b>Edit</b>
+                                                    </li>
+
+                                                    <li @click="checkAvailablity(lesson)">
+                                                        <iconComponent name="calendar-check" />
+
+                                                        <b>Availability</b>
+                                                    </li>
+                                                </ul>
+                                            </template>
+                                        </dropDownComponent>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>

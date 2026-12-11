@@ -42,8 +42,6 @@ export default defineComponent({
     this.setImageFit(this.objectFit)
 
     this.loadImage()
-
-    console.log(this.src)
   },
 
   watch: {

@@ -5,7 +5,7 @@
     <main drob-down-component ref="MainContainer">
         <slot />
 
-        <div class="drop-down" :class="{opened: Opened}" ref="DropDownElement">
+        <div id="dropDown" :class="{opened: Opened}" ref="DropDownElement">
             <slot name="content"/>
         </div>
     </main>

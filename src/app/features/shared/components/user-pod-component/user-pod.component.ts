@@ -1,9 +1,9 @@
-import { defineComponent } from "vue";
+import { defineComponent, ref } from "vue";
 import imageComponent from "../image-component/image.component.vue";
 import { InjectService } from "@/app/functions/inject-service.func.ts";
 import { _UserService } from "@/app/main-services/user-service/user.service.ts";
-import type { Account } from "@shared/entities/account.entity.js";
 import type { Media } from "@shared/entities/media.entity.js";
+import { _AccountRouteApiCallService } from "@/app/server/routes/account-route-call/account-route-call.service.ts";
 
 export default defineComponent({
     components: {
@@ -13,6 +13,10 @@ export default defineComponent({
     props: {
         isUser: {
             type: Boolean
+        },
+
+        studentId: {
+            type: String
         },
 
         acct: {
@@ -25,13 +29,42 @@ export default defineComponent({
         }
     },
 
-    setup(props) {
+    setup() {
         const Userservice = InjectService(_UserService),
 
-        Acct: Account = props.isUser ? Userservice.MyAccount : (props.acct as any),
+        AcctRoutaApiCall = InjectService(_AccountRouteApiCallService),
 
-        ProfileImg: Media | undefined = Acct.profileImg
+        ImageComponent = ref<InstanceType<typeof imageComponent>>(),
 
-        return { Userservice, ProfileImg }
+        ProfileImg = ref<Media | null>()
+
+        return { Userservice, ProfileImg, AcctRoutaApiCall, ImageComponent }
+    },
+
+    async mounted() {
+        if(this.isUser)
+            this.ProfileImg = this.Userservice.MyAccount.profileImg
+
+        if(this.studentId)
+            this.ProfileImg = await this.getProfileImgByStudentId(this.studentId)
+    },
+
+    methods: {
+        async getProfileImgByStudentId (studentId: string) {
+            try {
+                if(!this.ImageComponent?.loader) throw Error
+
+                const response = await this.ImageComponent.loader.load(() => this.AcctRoutaApiCall.getAccount(undefined, {byStudentId: studentId}))
+
+                if(!this.AcctRoutaApiCall.responseChecker(response)) throw Error
+
+                if(!response.data?.profileImg) throw Error
+
+                return response.data.profileImg
+
+            } catch {
+                return null
+            }
+        }
     }
 })  

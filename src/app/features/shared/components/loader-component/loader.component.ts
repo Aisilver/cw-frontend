@@ -45,8 +45,6 @@ export default defineComponent({
 
         if(!content) return
 
-        this.animator.set(ui_float as HTMLElement, {pointerEvents: "none"})
-
         this.animator.set(content as HTMLElement, {flex: "1"})
 
         if(this.hideContent) this.animator.set(content as HTMLElement, {opacity: "0"})
@@ -84,8 +82,6 @@ export default defineComponent({
 
             render(vnode, this.FloatDOMElement)
 
-            this.animator.set(this.FloatDOMElement, {pointerEvents: "all"})
-
             this.animator.set(vnode.el as HTMLElement, {flex: "1"})
 
             this.Loading = true
@@ -103,8 +99,6 @@ export default defineComponent({
                 
                 this.animator.set(content as HTMLElement, {opacity: "1"})
             }
-
-            this.animator.set(this.FloatDOMElement, {pointerEvents: "none"})
 
             this.Loading = false
         },

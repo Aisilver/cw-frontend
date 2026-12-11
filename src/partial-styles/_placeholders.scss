@@ -1,0 +1,34 @@
+@use "./variables" as *;
+@use "./functions" as *;
+@use "./mixings" as *;
+
+@mixin DropDownTemplate {
+    @include WhiteContainer;
+    width: 180px;
+    display: flex;
+    flex-flow: column;
+    gap: $mediumSize;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: $mediumSize;
+        padding: $mediumSize $smallSize;
+        cursor: pointer;
+        border-radius: $mediumSize;
+        transition: .3s ease;
+
+        &:hover {
+            background-color: custom_transparentize($pallet_purple);
+        }
+
+        [icon-component] {
+            @include BoxContainer(30px);
+            @include CenterChild
+        }
+
+        b {
+            font-size: $preferred_font_size;
+        }
+    }
+}

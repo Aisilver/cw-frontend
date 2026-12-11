@@ -7,6 +7,6 @@
             height: size ? size + 'px' : '35px'
         }">
         
-        <imageComponent :src="ProfileImg" defaultImage="no-user"/>
+        <imageComponent ref="ImageComponent" :src="ProfileImg" defaultImage="no-user"/>
     </main>
 </template>

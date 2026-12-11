@@ -5,7 +5,11 @@ export class LessonsPageRouterService extends RouteHandler {
         this.router.push("/panel/lessons/create-lessons")
     }
 
-    toEditLesson (lessonId: string) {
+    toEditLesson (lessonId?: string) {
         this.router.push(`/panel/lessons/edit-lessons/${lessonId}`)
+    }
+
+    toLessonDetails (lessonId?: string) {
+        this.router.push(`/panel/lessons/view-lessons/${lessonId}`)
     }
 }

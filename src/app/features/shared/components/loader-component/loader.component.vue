@@ -3,7 +3,7 @@
 
 <template>
     <main loader-component ref="LoaderContainer">
-        <ui_float ref="FloatDOMElement"></ui_float>
+        <ui_float :class="{active: Loading}" ref="FloatDOMElement"></ui_float>
 
         <slot name="content"/>
     </main>

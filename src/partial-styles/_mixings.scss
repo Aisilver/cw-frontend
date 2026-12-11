@@ -59,11 +59,11 @@
     padding: $mediumSize;
 
     @if $size == medium {
-        width: clamp($min_width, 60%, 800px);
+        width: clamp($min_width, 95%, 800px);
     }@else  if $size == large {
-        width: clamp($min_width, 90%, 1200px);
+        width: clamp($min_width, 95%, 1200px);
     }@else {
-        width: clamp($min_width, 40%, 500px);
+        width: clamp($min_width, 95%, 500px);
     }
 }
 
@@ -92,5 +92,14 @@
 @mixin CapitalizeFirstLetter {
     &::first-letter {
         text-transform: capitalize
+    }
+}
+
+@mixin OverlappingContainer ($overlap: 12px) {
+    display: flex;
+    padding-left: $overlap;
+    
+    & > * {
+        margin-left: -$overlap;
     }
 }

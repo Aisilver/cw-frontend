@@ -1,6 +1,6 @@
 import { InjectService } from "@/app/functions/inject-service.func";
 import { defineComponent, ref } from "vue";
-import { _DropDownService } from "./services/drop-down.service";
+import { _DropDownService, type DropGroupEvent } from "./services/drop-down.service";
 import type { Subscription } from "@/app/classes/subject-event/types";
 import { Animator } from "@/app/classes/animator/animator.class";
 
@@ -27,7 +27,9 @@ export default defineComponent({
     emits: ["opened", "closed"],
 
     setup() {
-        const MainContainer = ref<HTMLElement | null>(null),
+        const ID = crypto.randomUUID(),
+        
+        MainContainer = ref<HTMLElement | null>(null),
 
         DropDownElement = ref<HTMLElement | null>(null),
 
@@ -39,14 +41,15 @@ export default defineComponent({
 
         Subscription = ref<Subscription>(),
 
+        DropTriggerId = "drop-trigger",
+
         Opened = ref(false)
 
-        return { MainContainer, DropDownElement, TriggerElement, Opened, service, animator, Subscription }
+        return { ID, MainContainer, DropDownElement, TriggerElement, Opened, service, animator, Subscription, DropTriggerId }
     },
     
     mounted () {
-        this.Subscription = this.service.DropDownGroupOpenCloseEvent
-            .subscribe(groupName => {if(groupName == this.groupName) this.CloseDropDown()})
+        this.Subscription = this.service.DropDownGroupOpenCloseEvent.subscribe(ev => this.OnDropGroupEvent(ev))
 
         if(!this.MainContainer || !this.DropDownElement) return
 
@@ -54,7 +57,7 @@ export default defineComponent({
             ev.stopPropagation()
         })
 
-        this.TriggerElement = this.MainContainer.querySelector("#drop-trigger")
+        this.TriggerElement = this.MainContainer.querySelector(`#${this.DropTriggerId}`)
 
         this.TriggerElement?.addEventListener("click", () => this.ToggleDropDown())
 
@@ -64,16 +67,35 @@ export default defineComponent({
     },
 
     methods: {
+        OnDropGroupEvent (ev: DropGroupEvent) {
+            const {dropId, groupName, opened, closeAll} = ev
+            
+            if(closeAll) this.CloseDropDown()
+
+            else if(
+                dropId !== this.ID && 
+                groupName == this.groupName &&
+                opened
+            ) this.CloseDropDown()
+        },
+
         ToggleDropDown () {
             if(!this.Opened) {
-                // before it renders
-                setTimeout(() => this.$emit("opened"), 200)
+
+                this.Opened = true
+
                 // After it renders
                 setTimeout(() => {
                     this.FixAlignment()
                 }, 400)
 
-                this.Opened = true
+                if(this.groupName) this.service.DropDownGroupOpenCloseEvent.emit({
+                    dropId: this.ID,
+                    opened: this.Opened,
+                    groupName: this.groupName
+                })
+
+                this.$emit("opened")
             }else {
                 this.CloseDropDown()
             }
@@ -100,7 +122,7 @@ export default defineComponent({
                 top: Number(parentElement?.getBoundingClientRect().top ?? 0),
                 left: Number(parentElement?.getBoundingClientRect().left ?? 0),
                 right: Number(parentElement?.getBoundingClientRect().right ?? window.innerWidth),
-                bottom: Number(parentElement?.getBoundingClientRect().bottom ?? window.innerHeight)
+                bottom: this.getBottomBoundaryBasedOnMediaQuery(parentElement)
             },
 
             childRect = this.DropDownElement.getBoundingClientRect()
@@ -132,6 +154,14 @@ export default defineComponent({
 
                     ...(this.hookFromRight && {right: "0px"})
                 })
+        },
+        
+        getBottomBoundaryBasedOnMediaQuery (parentElement?: HTMLElement) {
+            const isMobileView = window.innerWidth < 500,
+
+            boundary = Number(parentElement?.getBoundingClientRect().bottom ?? window.innerHeight)
+            
+            return isMobileView ? boundary - 150 : boundary
         }
     },
 

@@ -1,0 +1,33 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [lesson-availability-component] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    min-height: 300px;
+
+    #main {
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize;
+
+        header {
+            h4 {
+                text-transform: capitalize;
+            }
+
+            p{
+                color: $pallet_purple;
+                font-size: $mediumSize;
+            }
+        }
+
+        section {
+            b{
+                color: $primary;
+                text-transform: capitalize;
+            }
+        }
+    }
+}

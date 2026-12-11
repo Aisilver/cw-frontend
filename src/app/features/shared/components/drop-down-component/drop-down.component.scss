@@ -4,7 +4,7 @@ main [drob-down-component] {
     @include BoxContainer(100%);
     position: relative;
 
-    .drop-down {
+    & > #dropDown {
        @include BoxContainer(max-content);
        position: absolute;
        opacity: 0;
