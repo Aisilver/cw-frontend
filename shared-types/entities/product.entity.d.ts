@@ -15,7 +15,7 @@ export interface Product<TID = string> extends EntityBase<TID> {
     location: string;
 
     enrollments?: Enrollment[];
-    teacherLessons?: TeacherLesson[]
+    teacherLessons?: TeacherLesson[];
 
     productImg?: Media;
     productImgId?: TID;

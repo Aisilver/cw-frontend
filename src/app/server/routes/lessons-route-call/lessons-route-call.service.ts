@@ -11,7 +11,7 @@ class LessonRouteCallService extends APIRouteHandler {
 
     verifylessonName = (lessonName: string) => this.httpCall<ItExists>(["verify-lesson-name", lessonName]).get()
 
-    getLesson = (lessonId: string) => this.httpCall<Product>(lessonId).get()
+    getLesson = (lessonId: string, query?: GetLessonQueryMap) => this.httpCall<Product | null>(lessonId, query).get()
 
     getLessons = (query?: GetLessonQueryMap) => this.httpCall<Product[]>(undefined, query).get()
 }

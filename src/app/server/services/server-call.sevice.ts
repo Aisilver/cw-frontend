@@ -76,7 +76,7 @@ class ServerCallService {
       
       queryStr = Object.entries(queries)
         
-        .filter(([, value]) => value !== undefined && value !== null)
+        .filter(([, value]) => value !== undefined && value !== null && value != "")
 
         .map((query) => {
           const [key, value] = query

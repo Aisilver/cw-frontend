@@ -4,6 +4,7 @@ import { InjectService } from "@/app/functions/inject-service.func";
 import { _EnrolmentRouteCallService } from "@/app/server/routes/enrolment-route-call/enrolment-route-call.service";
 import type { Product } from "@shared/entities";
 import { defineComponent, ref } from "vue";
+import { TextDeserializer } from "@/app/functions/text-deseralizer.func.ts";
 
 export default defineComponent({
     components: {
@@ -30,9 +31,11 @@ export default defineComponent({
 
         EnrolmentApiCall = InjectService(_EnrolmentRouteCallService),
 
-        SpacesPurchased = ref(0)
+        SpacesPurchased = ref(0),
 
-        return { lesson, Loader, EnrolmentApiCall, SpacesPurchased }
+        OccupancyPercentage = ref(0)
+
+        return { lesson, Loader, EnrolmentApiCall, SpacesPurchased, OccupancyPercentage }
     },
 
     async mounted() {
@@ -43,5 +46,27 @@ export default defineComponent({
       if(!this.EnrolmentApiCall.responseChecker(response)) return
 
       this.SpacesPurchased = response.data
+
+      setTimeout(() => this.CalculateOccupancyPercentage(), 1000)
     },
+
+    computed: {
+      availableSpaces () {
+        return this.lesson.totalSpaces - this.SpacesPurchased
+      },
+
+      hasAvailabilty () {
+        return this.availableSpaces > 0
+      }
+    },
+
+    methods: {
+      deseralize(str: string) {
+        return TextDeserializer(str)
+      },
+
+      CalculateOccupancyPercentage () {
+        this.OccupancyPercentage = (this.SpacesPurchased / this.lesson.totalSpaces) * 100
+      }
+    }
 })

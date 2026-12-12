@@ -44,7 +44,7 @@ main [panel-structure-component] {
         display: flex;
         grid-area: content;
         margin-bottom: $mediumSize;
-        min-height: 600px;
+        min-height: 90%;
         height: max-content;
     }
 

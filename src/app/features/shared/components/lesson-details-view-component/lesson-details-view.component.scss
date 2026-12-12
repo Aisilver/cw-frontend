@@ -1,0 +1,226 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/functions" as *;
+
+main [lessons-details-view-component] {
+    container-type: inline-size;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+    padding: $mediumSize;
+    
+    & > header {
+        position: relative;
+        display: flex;
+        height: 400px;
+
+        [image-component] {
+            flex: 1;
+            border-radius: $mediumSize;
+        }
+
+        .over-lay {
+            position: absolute;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, $white, transparent);
+            bottom: -10px;
+            display: flex;
+            align-items: flex-end;
+            padding-left: $largeSize;
+            padding-bottom: $largeSize;
+
+            h1 {
+                font-size: $largeSize * 2;
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    & > section {
+        max-width: 1000px;
+    }
+
+    .empty {
+        @include CenterChild;
+        height: 150px;
+        background-color: custom_transparentize($grey);
+        color: $grey;
+        border-radius: $largeSize;
+        border: dotted 4px $grey;
+        font-size: $largeSize;
+    }
+
+    .description {
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize * 2;
+        margin-top: $mediumSize * 2;
+
+        div {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+            padding: $mediumSize;
+            background-color: custom_transparentize($grey);
+            border-radius: $mediumSize;
+            box-shadow: 5px 5px 5px custom_transparentize($black, -.9);
+
+            & > p {
+                font-size: $preferred_font_size;
+                line-height: $mediumSize * 2;
+            }
+
+            hr {
+                opacity: .3;
+            }
+
+            span {
+                display: inherit;
+                gap: $mediumSize;
+                align-items: center;
+                font-size: $preferred_font_size;
+                text-transform: capitalize;
+            }
+        }
+    }
+
+    .call_to_action {
+        display: flex;
+        justify-content: flex-end;
+
+        button {
+            @include ButtonTemplate;
+            display: flex;
+            align-items: center;
+            gap: $mediumSize;
+            transition: .4s ease;
+
+            &.disabled {
+                @include Disabled;
+            }
+
+            &:hover {
+                @include ButtonTemplate($grey, $black);
+            } 
+        }
+    }
+
+    .spaces-info {
+        display: flex;
+        justify-content: space-between;
+        margin: $largeSize 0px;
+
+        div {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+
+            b{
+                font-size: $mediumSize * 2;
+            }
+
+            &:nth-child(2) b {
+                color: $pallet_green;
+            }
+        }
+    }
+
+    .teachers, .students {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+        margin-bottom: $largeSize;
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            b{
+                background-color: custom_transparentize($grey);
+                border-radius: $mediumSize;
+                padding: $smallSize $mediumSize;
+                font-size: $preferred_font_size;
+            }
+        }
+
+        ul {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize + $smallSize;
+
+            li {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: $mediumSize;
+                border-radius: $smallSize;
+                list-style: none;
+                transition: .4s ease;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: custom_transparentize($grey, -.7);
+                }
+            }
+
+            p {
+                padding: $smallSize $mediumSize;
+                background-color: custom_transparentize($pallet_green, -.8);
+                color: $pallet_green;
+                border-radius: $mediumSize;
+                font-size: $preferred_font_size;
+            }
+        }
+    }
+
+    @container (max-width: 650px) {
+        & > header {
+            height: 300px;
+
+            .over-lay h1 {
+                font-size: $largeSize;
+            }
+        }
+    }
+
+    @container (max-width: 550px) {
+        & > header {
+            height: 200px;
+
+            .over-lay {
+                height: 30%;
+                padding-left: $mediumSize;
+                padding-bottom: $mediumSize;
+                background: linear-gradient(to top, $white 60%, transparent);
+
+                h1 {
+                    font-size: $mediumSize + $smallSize;
+                }
+            }
+        }
+
+        .spaces-info {
+            div {
+                align-items: center;
+
+                p {
+                    font-size: $preferred_font_size;
+                }
+            }
+        }
+
+        .teachers, .students {
+            header {
+                h3 {
+                    font-size: $preferred_font_size;
+                }
+
+                b {
+                    font-size: $mediumSize;
+                }
+            }
+        }
+    }
+}

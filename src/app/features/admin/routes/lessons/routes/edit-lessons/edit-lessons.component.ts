@@ -1,8 +1,7 @@
 import loaderComponent from '@/app/features/shared/components/loader-component/loader.component.vue'
 import type { Product } from '@shared/entities'
 import { defineComponent, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import lessonsManagementComponent from '../../components/lessons-mangement/lessons-management.component.vue'
+import lessonsManagementComponent from '../../lessons-mangement/lessons-management.component.vue'
 import { InjectService } from '@/app/functions/inject-service.func.ts'
 import { _GCModalService } from '@/app/features/shared/modals/g-centered-modal.service.ts'
 import { MainFeaturesRouter } from '@/app/features/shared/services/features-router.service.ts'
@@ -20,7 +19,7 @@ export default defineComponent({
   },
 
   setup() {
-    const LessonToEdit = ref<Product>(),
+    const LessonToEdit = ref<Product | null>(null),
       mainFeaturesRouter = ref<MainFeaturesRouter>(),
       BannerImgUrl = APP_IMAGE_PATHs_CONFIGURATIONS.MISSING_PIECE,
       LessonApiCall = InjectService(_LessonRouteCallService),
@@ -48,9 +47,9 @@ export default defineComponent({
       'spinner-loader': { text: 'getting lesson' },
     })
 
-    if (this.LessonApiCall.responseChecker(response)) {
-      this.LessonToEdit = response.data
-    }
+    if (!this.LessonApiCall.responseChecker(response)) return
+
+    this.LessonToEdit = response.data
   },
 
   methods: {

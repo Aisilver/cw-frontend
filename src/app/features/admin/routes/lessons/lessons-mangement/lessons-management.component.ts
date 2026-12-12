@@ -11,15 +11,15 @@ import radioComponent from '@/app/features/shared/components/radio-component/rad
 import type { ImageUploaderData } from '@/app/interfaces/image-uploader-data.int'
 import type { Media, Product } from '@shared/entities'
 import { defineComponent, ref } from 'vue'
-import { LessonPriceValidator } from '../../validators/lesson-price.validator'
-import { LessonSpacesValidator } from '../../validators/lessons-spaces.validator'
-import { APP_LESSON_LOCATIONS } from '../../configurations/lesson-locations.config'
+import { LessonPriceValidator } from '../validators/lesson-price.validator'
+import { LessonSpacesValidator } from '../validators/lessons-spaces.validator'
+import { APP_LESSON_LOCATIONS } from '../configurations/lesson-locations.config'
 import { CopyOf } from '@/app/functions/copy-of.func'
 import dropDownComponent from '@/app/features/shared/components/drop-down-component/drop-down.component.vue'
 import { InjectService } from '@/app/functions/inject-service.func'
 import { _LessonRouteCallService } from '@/app/server/routes/lessons-route-call/lessons-route-call.service'
 import { SessionStorage } from '@/app/classes/client-storage/clientStorage.class'
-import { LessonNameValidator } from '../../validators/lesson-name-validator'
+import { LessonNameValidator } from '../validators/lesson-name-validator'
 import { TextDeserializer } from '@/app/functions/text-deseralizer.func'
 
 const sessionStorage = new SessionStorage()
@@ -189,6 +189,8 @@ export default defineComponent({
       try {
         if (!this.isEditMode) {
           if (!this.CreateLessonLoader) return
+
+          this.NewProduct.availabaleSpaces = this.NewProduct.totalSpaces
 
           const response = await this.CreateLessonLoader.load(
             () =>

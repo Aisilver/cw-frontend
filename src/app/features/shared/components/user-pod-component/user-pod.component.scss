@@ -1,9 +1,42 @@
+@use "/src/partial-styles/variables" as *;
+
 main [user-pod-component] {
     display: flex;
-    border-radius: 50%;
-    overflow: hidden;
+    width: max-content;
 
-    [image-component] {
+    [loader-component] {
         flex: 1;
+    }
+
+    #main {
+        display: flex;
+        align-items: center;
+        gap: $mediumSize;
+        
+        .img-hold {
+            display: flex;
+            border-radius: 50%;
+            overflow: hidden;
+            
+            [image-component] {
+                flex: 1;
+            }
+        }
+    
+        .info {
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            gap: $smallSize;
+        
+            b{
+                text-transform: capitalize;
+            }
+        
+            p{
+                color: $pallet_purple;
+                font-size: $mediumSize;
+            }
+        }
     }
 }

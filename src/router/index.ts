@@ -57,6 +57,24 @@ const router = createRouter({
             }
           ]
         },
+        {
+          path: "/panel/users",
+          component: () => import("../app/features/admin/routes/users/users.component.vue"),
+          children: [
+            {
+              path: "/panel/users",
+              component: () => import("../app/features/admin/routes/users/routes/users-page/users-page.component.vue")
+            },
+            {
+              path: "/panel/users/users-view",
+              component: () => import("../app/features/admin/routes/users/routes/users-view/users-view.component.vue")
+            },
+            {
+              path: "/panel/users/users-view/:userId",
+              component: () => import("../app/features/admin/routes/users/routes/users-view/users-view.component.vue")
+            }
+          ]
+        }
       ]
     }
   ],

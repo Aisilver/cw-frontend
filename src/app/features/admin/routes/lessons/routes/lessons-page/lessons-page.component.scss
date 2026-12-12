@@ -72,6 +72,7 @@ main [lessons-page-component] {
             flex-flow: column;
             border-radius: $mediumSize;
             border: solid 1px $grey;
+            height: max-content;
 
             tr {
                 display: grid;
@@ -156,7 +157,7 @@ main [lessons-page-component] {
                 }
 
                 th, td{
-                    &:nth-child(2) {
+                    &:nth-child(3) {
                         display: none;
                     }
                 }
@@ -180,16 +181,13 @@ main [lessons-page-component] {
                 }
 
                 th, td{
-                    &:nth-child(3) {
+                    &:nth-child(4) {
                         display: none;
                     }
                 }
             }
 
             @container (max-width: 550px) {
-                th {
-                    font-size: $preferred_font_size;
-                }
 
                 tr {
                     grid-template-columns: minmax(150px, 1fr) minmax(80px, 1fr) 80px;
@@ -207,10 +205,21 @@ main [lessons-page-component] {
                     grid-template-columns: minmax(150px, 1fr) minmax(40px, 1fr) 80px;
                 }
 
-                th, td{
+                th, td {
+                    &:nth-child(2) {
+                        font-size: $mediumSize;
+
+                        p{
+                            font-size: $mediumSize;
+                        }
+                    }
+                }
+
+                th, td{                    
                     &:nth-child(6) {
                         display: none;
                     }
+                    
                 }
             }
         }

@@ -37,8 +37,9 @@ main [panel-search-component] {
         width: 500px;
         height: max-content;
         min-height: 150px;
-        max-height: 400px;
+        max-height: 500px;
         display: flex;
+        overflow-y: scroll;
 
         [loader-component] {
             flex: 1;

@@ -1,6 +1,6 @@
 import iconComponent from '@/app/features/shared/components/icon-component/icon.component.vue'
 import { defineComponent, ref } from 'vue'
-import lessonsManagementComponent from '../../components/lessons-mangement/lessons-management.component.vue'
+import lessonsManagementComponent from '../../lessons-mangement/lessons-management.component.vue'
 import type { Product } from '@shared/entities/product.entity.js'
 import { InjectService } from '@/app/functions/inject-service.func.ts'
 import { _GCModalService } from '@/app/features/shared/modals/g-centered-modal.service.ts'

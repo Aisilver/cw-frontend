@@ -96,8 +96,10 @@ export default defineComponent({
                 if(!this.LoaderContainer) return
 
                 const [ui_float, content] = this.LoaderContainer.children
-                
-                this.animator.set(content as HTMLElement, {opacity: "1"})
+
+               Delay(500)
+
+               .then(() => this.animator.set(content as HTMLElement, {opacity: "1"}))
             }
 
             this.Loading = false
@@ -110,7 +112,7 @@ export default defineComponent({
 
             targetValue = await target()
 
-            Delay(1000).then(() => this.closeLoader())
+            this.closeLoader()
 
             return targetValue
         }

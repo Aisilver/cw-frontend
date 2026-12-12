@@ -1,4 +1,5 @@
 @use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/functions" as *;
 @use "/src/partial-styles/mixings" as *;
 
 main [lesson-availability-component] {
@@ -12,21 +13,147 @@ main [lesson-availability-component] {
         flex-flow: column;
         gap: $mediumSize;
 
-        header {
+        & > header {
+            display: flex;
+            flex-flow: column;
+            gap: $smallSize;
+
             h4 {
                 text-transform: capitalize;
             }
 
             p{
-                color: $pallet_purple;
                 font-size: $mediumSize;
             }
         }
 
-        section {
-            b{
+        hr{
+            margin: $mediumSize 0;
+        }
+
+        & > section {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+
+            & > b {
                 color: $primary;
                 text-transform: capitalize;
+            }
+
+            & > div {
+                display: flex;
+                align-items: center;
+                gap: $smallSize;
+                font-size: $mediumSize;
+                text-transform: capitalize;
+            }
+
+            & > .display {
+                display: inherit;
+                flex-flow: inherit;
+                gap: inherit;
+                background-color: custom_transparentize($grey);
+                border-radius: $mediumSize;
+                padding: $mediumSize;
+
+                header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    p{
+                        font-size: $preferred_font_size;
+                        padding: $smallSize $mediumSize;
+                        border-radius: $mediumSize;
+                        background-color: $grey;
+
+                        &.active {
+                            background-color: custom_transparentize($pallet_green, -.8);
+                            color: $pallet_green;
+                        }
+                    }
+                }
+
+                .space-details {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: $mediumSize;
+
+                    p {
+                        font-size: $mediumSize;
+                    }
+
+                    .avail-spaces {
+                        display: flex;
+                        flex-flow: column;
+                        gap: $smallSize;
+
+                        b{
+                            font-size: $mediumSize * 2;
+                            color: $pallet_green;
+                        }
+                    }
+
+                    .total-spaces {
+                        display: flex;
+                        flex-flow: column;
+                        align-items: flex-end;
+
+                        b{
+                            font-size: $preferred_font_size;
+                        }
+                    }
+                }
+
+                .line-chart {
+                    display: flex;
+                    margin: $mediumSize 0px;
+                    height: $mediumSize;
+                    border-radius: $smallSize;
+                    background-color: $grey;
+
+                    .line {
+                        border-radius: inherit;
+                        background-color: $pallet_green;
+                        transition: 2s ease;
+                    }
+                }
+
+                .mini-data {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    p{
+                        font-size: $mediumSize;
+                        b {
+                            margin-left: $smallSize;
+                        }
+                    }
+                }
+
+                .info {
+                    display: flex;
+                    gap: $smallSize;
+                    font-size: $preferred_font_size;
+                    margin-top: $largeSize;
+
+                    @media (max-width: 500px) {
+                        font-size: $mediumSize;
+                    }
+                }
+            }
+        }
+
+        & > footer {
+            margin-top: $largeSize;
+            display: flex;
+            justify-content: flex-end;
+
+            button {
+                @include ButtonTemplate($grey, $black);
             }
         }
     }
