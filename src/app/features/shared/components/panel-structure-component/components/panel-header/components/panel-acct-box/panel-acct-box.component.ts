@@ -54,7 +54,7 @@ export default defineComponent({
     },
 
     LogOut() {
-      this.PanelService.logOut(this.$router, this.GC_Modal)
+      this.PanelService.logOut(this.$router)
     },
   },
 })

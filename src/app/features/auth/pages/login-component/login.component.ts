@@ -68,7 +68,7 @@ export default defineComponent({
           if(savedUrl)
             window.location.href = savedUrl
           else
-            this.mainFeaturesRouter?.toApp(payload.account.userName)
+            this.mainFeaturesRouter?.toApp()
         },
 
         (errMessage) => {

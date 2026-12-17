@@ -13,7 +13,7 @@ export async function AuthAutoLoginGuard (to: RouteLocationNormalizedGeneric, fr
     try {
         if(!userService.isLoggedIn) throw Error
 
-        mainFeaturesRouter.toApp(userService.MyAccount.userName)
+        mainFeaturesRouter.toApp()
 
         result = false
     } catch  {

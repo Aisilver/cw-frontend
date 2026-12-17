@@ -1,7 +1,7 @@
 export class Debouncer {
     private declare time: number
 
-    private declare timeout: number
+    private declare timeout: any
     
     constructor (debounceTime: number) {
         this.time = debounceTime

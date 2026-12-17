@@ -52,7 +52,7 @@ export default defineComponent({
 
     methods: {
         ToBase() {
-            this.mainFeatures?.toApp(this.userService.MyAccount.userName)
+            this.mainFeatures?.toApp()
         }
     }
 })
