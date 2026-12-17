@@ -34,7 +34,7 @@
                         </div>
                     </section>
 
-                    <button v-if="UserService.MyAccount.admin" @click="SwitchRole()">
+                    <button v-if="UserService.MyAccount.adminId" @click="SwitchRole()">
                         <icon-component name="shuffle"/> 
                         <b>Switch to {{ UserService.Role == 'admin' ? 'User' : 'Admin' }}</b>
                     </button>
