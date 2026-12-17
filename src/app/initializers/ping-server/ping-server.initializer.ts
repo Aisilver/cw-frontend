@@ -5,7 +5,7 @@ import { fetchRetry } from '@/app/functions/fetch-retry.func'
 import { _PingComponent } from './ping-component'
 
 export async function INIT_pingServer() {
-  const TotalRetries = 2,
+  const TotalRetries = 5,
 
   TryDurationinMS = 15_000, //15s,
 
