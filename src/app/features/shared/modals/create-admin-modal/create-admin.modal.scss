@@ -1,0 +1,67 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [create-admin-modal] {
+    @include CenteredModalBasicStyles(small);
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: $largeSize;
+
+    header {
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize;
+
+        font-size: $preferred_font_size;
+        text-align: center;
+
+        p {
+            font-size: $mediumSize;
+        }
+    }
+
+    section {
+        width: 100%;
+        height: 40px;
+        border: solid 1px $grey;
+        border-radius: $mediumSize;
+        display: flex;
+        gap: $mediumSize;
+        padding-left: $mediumSize;
+
+        label {
+            flex: 1;
+            display: flex;
+            padding: $mediumSize 0px;
+
+            input {
+                @include NoLine;
+                flex: 1
+            }
+
+        }
+
+        & > div {
+            @include BoxContainer(40px);
+            display: flex;
+            
+            [loader-component] {
+                flex: 1;
+            }
+        }
+    }
+
+    & > p {
+        @include CapitalizeFirstLetter;
+        font-size: $mediumSize;
+        color: $err;
+    }
+
+    button {
+        @include ButtonTemplate;
+        padding: $mediumSize;
+        align-self: flex-end;
+        font-size: $mediumSize;
+    }
+}

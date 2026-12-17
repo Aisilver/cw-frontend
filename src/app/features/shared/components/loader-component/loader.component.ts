@@ -47,6 +47,8 @@ export default defineComponent({
 
         this.animator.set(content as HTMLElement, {flex: "1"})
 
+        Delay(500).then(() => this.animator.set(content as HTMLElement, {flex: "1"}))
+
         if(this.hideContent) this.animator.set(content as HTMLElement, {opacity: "0"})
     },
 
@@ -97,9 +99,7 @@ export default defineComponent({
 
                 const [ui_float, content] = this.LoaderContainer.children
 
-               Delay(500)
-
-               .then(() => this.animator.set(content as HTMLElement, {opacity: "1"}))
+               this.animator.set(content as HTMLElement, {opacity: "1"})
             }
 
             this.Loading = false

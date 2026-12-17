@@ -48,11 +48,11 @@ export default defineComponent({
 
   methods: {
     GetIcon(config: PanelNavigationIconConfig) {
-      return config[this.Userservice.Role]
+      return config['any'] ?? config[this.Userservice.Role]
     },
 
     GetName(config?: PanelNavigationNameConfig) {
-      return config?.[this.Userservice.Role]
+      return config?.['any'] ?? config?.[this.Userservice.Role]
     },
 
     RouteTo(navigation: PanelNavigationConfiguration) {
@@ -60,6 +60,7 @@ export default defineComponent({
         { baseRoute } = navigation
 
       if (baseRoute == '/') this.$router.push(`/${panelBaseRoute}`)
+         
       else this.$router.push(`/${panelBaseRoute}/${baseRoute}`)
     },
 

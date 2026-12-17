@@ -5,6 +5,8 @@ import { InjectService } from '@/app/functions/inject-service.func'
 import { _UserService } from '@/app/main-services/user-service/user.service'
 import { defineComponent, ref } from 'vue'
 import { _PanelStructureService } from '../../../../services/panel-structure.service'
+import { _GCModalService } from '@/app/features/shared/modals/g-centered-modal.service'
+import { MainFeaturesRouter } from '@/app/features/shared/services/features-router.service'
 
 export default defineComponent({
   components: {
@@ -16,14 +18,43 @@ export default defineComponent({
   setup() {
     const UserService = InjectService(_UserService),
       DropDownComp = ref<InstanceType<typeof dropDownComponent>>(),
-      PanelService = InjectService(_PanelStructureService)
+      PanelService = InjectService(_PanelStructureService),
+      GC_Modal = InjectService(_GCModalService),
+      mainFeaturesRouter = ref<MainFeaturesRouter>()
 
-    return { UserService, DropDownComp, PanelService }
+    return { UserService, DropDownComp, PanelService, GC_Modal, mainFeaturesRouter }
+  },
+
+  mounted() {
+    this.mainFeaturesRouter = new MainFeaturesRouter(this.$router)
   },
 
   methods: {
+    SwitchRole () {
+      const {userName} = this.UserService.MyAccount
+
+      if(this.UserService.Role == "admin"){
+        this.UserService.onSwitchToUser()
+
+        this.mainFeaturesRouter?.toApp()
+        
+      } else
+        this.mainFeaturesRouter?.toPanel()
+    },
+
+    CreateAdmin() {
+      if(!this.UserService.MyAccount.admin) {
+        this.GC_Modal.openCreateAdminModal(res => {
+          if(res && res.state == "succeeded")
+            this.mainFeaturesRouter?.toPanel()
+        })
+
+        this.DropDownComp?.CloseDropDown()
+      }
+    },
+
     LogOut() {
-      this.PanelService.logOut(this.$router)
+      this.PanelService.logOut(this.$router, this.GC_Modal)
     },
   },
 })

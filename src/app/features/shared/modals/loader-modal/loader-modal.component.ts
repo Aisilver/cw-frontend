@@ -27,11 +27,13 @@ export default defineComponent({
         return { Loader }
     },
 
-    mounted(){
+    async mounted(){
         const {loaderText, target} = this.$props.inputs as LoaderModalParam
 
-        this.Loader?.load(target, {"spinner-loader": {text: loaderText ?? 'loading', spinnerSize: 80}})
+        await Delay(500)
 
-        .then(res => Delay(1500).then(() => this.$props.onClose(res)))
+        this.Loader?.load(() => target(), {"spinner-loader": {text: loaderText ?? 'loading', spinnerSize: 80}})
+
+        .then(res => Delay(1000).then(() => this.$props.onClose(res)))
     }
 })

@@ -7,6 +7,7 @@ main [panel-orders-component] {
     font-size: $largeSize;
     color: $pallet_purple;
     position: relative;
+    cursor: pointer;
 
     &.disabled {
         @include Disabled;

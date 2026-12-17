@@ -1,0 +1,233 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/placeholders" as *;
+
+main [order-view-modal] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    flex-flow: column;
+
+    & > header {
+        display: flex;
+        justify-content: flex-end;
+
+        button {
+            @include BoxContainer(35px);
+            @include CenterChild;
+            @include NoLine;
+            background-color: transparent;
+            font-size: $mediumSize + $smallSize;
+        }
+    }
+
+    [loader-component] {
+        flex: 1;
+    }
+
+    #main {
+        display: flex;
+        max-height: 500px;
+        overflow-y: scroll;
+
+        & > * {
+            flex: 1;
+        }
+
+        .order-section {
+            display: flex;
+            flex-flow: column;
+            gap: $largeSize;
+            padding: ($mediumSize * 2) $mediumSize;
+
+            & > header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                div {
+                    display: inherit;
+                    flex-flow: column;
+                    gap: $mediumSize;
+
+                    p{
+                        font-size: $preferred_font_size;
+                        color: gray;
+                    }
+                }
+
+                & > p {
+                    @include TabletTemplate($pallet_green, $pallet_green);
+                }
+            }
+
+            hr{
+                opacity: .9;
+            }
+
+            .order-details {
+                display: flex;
+                flex-flow: column;
+                gap: $largeSize;
+
+                header {
+                    display: flex;
+                    justify-content: space-between;
+
+                    p {
+                        color: gray;
+                        font-size: $preferred_font_size;
+                    }
+                }
+
+                section {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    grid-template-rows: 1fr, 1fr;
+                    gap: $largeSize;
+
+                    div {
+                        display: flex;
+                        flex-flow: column;
+                        gap: $mediumSize;
+
+                        b{ 
+                            @include CapitalizeFirstLetter;
+                            font-size: $preferred_font_size;
+                        }
+
+                        p{
+                            font-size: $mediumSize;
+                            color: gray;
+                        }
+                    }
+                }
+            }
+
+            .customer-details {
+                display: flex;
+                flex-flow: column;
+                gap: $largeSize;
+
+                [acct-casket-component] {
+                    #customer_content {
+                        display: flex;
+                        align-items: center;
+                        gap: $mediumSize;
+
+                        .info {
+                            display: flex;
+                            flex-flow: column;
+                            gap: $mediumSize;
+
+                            b, p {
+                                text-transform: capitalize;
+                            }
+
+                            p {
+                                @include TabletTemplate;
+                                font-size: $mediumSize;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .enrollments {
+                display: flex;
+                flex-flow: column;
+                gap: $largeSize;
+
+                ul {
+                    display: flex;
+                    flex-flow: column;
+                    gap: $largeSize;
+                    border: solid 1px $grey;
+                    padding: $mediumSize;
+                    border-radius: $mediumSize;
+                    list-style: none;
+
+                    li {
+                        display: flex;
+                        flex-flow: column;
+                        gap: $mediumSize;
+                        border: inherit;
+                        border-radius: inherit;
+                        padding: $mediumSize;
+
+                        [lesson-casket-component] {
+                            min-height: 70px;
+
+                            #lesson_content {
+                                display: flex;
+                                align-items: center;
+                                gap: $largeSize;
+
+                                [image-component] {
+                                    width: 150px;
+                                    height: 70px;
+                                    border-radius: $mediumSize;
+
+                                    @media ((max-width: 450px)) {
+                                        width: 100px;
+                                        height: 50%;
+                                    }
+                                }
+
+                                .info {
+                                    display: flex;
+                                    flex-flow: column;
+                                    gap: $smallSize;
+
+                                    b {
+                                        font-size: $preferred_font_size;
+                                        text-transform: capitalize;
+                                    }
+
+                                    p{
+                                        &.price {
+                                            font-size: $mediumSize + 7;
+                                            font-weight: bold;
+                                        }
+
+                                        &.type {
+                                            font-size: $mediumSize;
+                                        }
+                                    }
+
+                                    span {
+                                        @include EnrolmentStatusTablet;
+                                        font-size: $mediumSize !important;
+                                    }
+                                }
+                            }
+                        }
+
+                        [acct-casket-component] {
+                            #student_content {
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+
+                                div {
+                                    display: flex;
+                                    gap: $mediumSize;
+                                    align-items: center;
+
+                                    b{
+                                        text-transform: capitalize;
+                                        font-size: $mediumSize;
+                                    }
+                                }
+
+                                p{
+                                    font-size: $mediumSize;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

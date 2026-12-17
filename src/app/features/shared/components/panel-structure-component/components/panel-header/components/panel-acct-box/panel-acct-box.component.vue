@@ -16,7 +16,7 @@
 
             <template #content>
                 <section class="acct-details-display">
-                    <header>
+                    <header @click="CreateAdmin">
                         <h3>User Profile</h3>
                     </header>
 
@@ -34,11 +34,15 @@
                         </div>
                     </section>
 
+                    <button v-if="UserService.MyAccount.admin" @click="SwitchRole()">
+                        <icon-component name="shuffle"/> 
+                        <b>Switch to {{ UserService.Role == 'admin' ? 'User' : 'Admin' }}</b>
+                    </button>
+
                     <button @click="LogOut"> 
                         <icon-component name="door-open"/> 
                         <b>Logout</b>
                     </button>
-
                 </section>
             </template>
         </drop-down-component>

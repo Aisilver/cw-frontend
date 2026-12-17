@@ -3,6 +3,6 @@
 
 <template>
     <panelStructureComponent :navigation="Navigations">
-        <RouterView />
+        <RouterView :key="$route.fullPath"/>
     </panelStructureComponent>
 </template> 

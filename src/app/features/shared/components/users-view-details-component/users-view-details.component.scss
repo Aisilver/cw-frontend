@@ -1,0 +1,146 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/placeholders" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [users-view-details-component] {
+    container-type: inline-size;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize * 2;
+    padding: 0 $mediumSize + $smallSize;
+    padding-top: $largeSize;
+
+    & > header {
+        display: flex;
+        gap: $mediumSize + $smallSize;
+
+        .info {
+            flex: 1;
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            gap: $mediumSize;
+            padding: $mediumSize;
+
+            b{
+                font-size: $largeSize;
+                text-transform: capitalize;
+            }
+
+            p{
+                font-weight: bold;
+                font-size: $preferred_font_size;
+            }
+
+            span {
+                text-transform: capitalize;
+                padding: $smallSize $mediumSize;
+                background-color: custom_transparentize($pallet_green, -.8);
+                border-radius: $smallSize;
+                width: max-content;
+                font-size: $mediumSize;
+                color: $pallet_green;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .parent, .my-kids  {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        [acct-casket-component] { 
+            #parent_content, #child_content {
+                display: flex;
+                align-items: center;
+                gap: $largeSize;
+                cursor: pointer;
+
+                b{
+                    text-transform: capitalize;
+                }
+            }
+        }
+    }
+
+    section:has(header) {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        & > header {
+            display: flex;
+            justify-content: space-between;
+
+            p {
+                font-size: $preferred_font_size;
+                padding: $smallSize $mediumSize;
+                background-color: $grey;
+                border-radius: $mediumSize;
+            }
+        }
+    }
+
+    ul {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+        list-style: none;
+    }
+
+    .empty {
+        @include Empty;
+    }
+
+    .personal-details {
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        & > section {
+            flex: 1;
+            display: flex;
+
+            ul {
+                flex: 1;
+
+                li {
+                    display: flex;
+                    flex-flow: column;
+                    gap: $smallSize;
+
+                    p {
+                        font-size: $preferred_font_size;
+                    }
+
+                    b{
+                        text-transform: capitalize;
+                    }
+                }
+            }
+        }
+    }
+
+    @container (max-width: 400px) {
+        
+        & > header {
+            .info {
+                b {
+                    font-size: $preferred_font_size;
+                }
+
+                p {
+                    font-weight: normal;
+                }
+            }
+        }
+
+        .personal-details {
+            b {
+                font-size: $preferred_font_size;
+            }
+        }
+    }
+}

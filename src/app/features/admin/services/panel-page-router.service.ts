@@ -14,18 +14,15 @@ export class PanelPageRouterService extends RouteHandler {
     this.router.push(`/panel/lessons/view-lessons/${lessonId}`)
   }
 
-  toAccountView (accountId?: string, query?: GetAccountQueryMap) {
-    if(accountId)
-      this.router.push(`/panel/users/users-view/${accountId}`)
-    else
-      this.router.push({
-        path: "/panel/users/users-view/",
-        //@ts-ignore
-        query: {...query}
-      })
+  toAccountView(accountId?: string, query?: GetAccountQueryMap) {
+    this.router.push({
+      path: `/panel/view-user/${accountId}`,
+      //@ts-ignore
+      query: { ...query },
+    })
   }
 
-  toOrders () {
-    this.router.push("/panel/orders")
+  toPanelHome() {
+    this.router.push('/panel/')
   }
 }

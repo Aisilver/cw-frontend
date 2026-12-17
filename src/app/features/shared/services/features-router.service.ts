@@ -3,9 +3,9 @@ import { InjectService } from "@/app/functions/inject-service.func";
 import { _UserService } from "@/app/main-services/user-service/user.service";
 
 export class MainFeaturesRouter extends RouteHandler {
-    goBack (returnBase: "home" | "panel" | "user") {
-        const UserService = InjectService(_UserService)
+    private userService = InjectService(_UserService)
 
+    goBack (returnBase: "home" | "panel" | "user") {
         if (window.history.state.back) {
             this.router.back();
         } else {
@@ -14,7 +14,7 @@ export class MainFeaturesRouter extends RouteHandler {
                     break
                 case "panel": this.toPanel()
                     break
-                case "user": this.toApp(UserService.MyAccount.userName)
+                case "user": this.toApp()
                 break
             }
         }
@@ -31,9 +31,10 @@ export class MainFeaturesRouter extends RouteHandler {
             this.router.push(`/auth/${where}`)
     }
 
-    toApp (username: string) {
-        // this.router.push(`/@${username}`)
-        this.router.push(`/panel`)
+    toApp () {
+        const {userName} = this.userService.MyAccount
+
+        this.router.push(`/@${userName}`)
     }
 
     toPanel () {

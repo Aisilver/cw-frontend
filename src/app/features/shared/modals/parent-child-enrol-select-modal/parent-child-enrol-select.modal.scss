@@ -1,0 +1,108 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [parent-child-enrol-select-modal] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    flex-flow: column;
+    gap: $mediumSize;
+
+    & > header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        div {
+            display: flex;
+            flex-flow: column;
+            gap: $smallSize;
+
+            p{
+                font-size: $preferred_font_size
+            }
+        }
+
+        button {
+            @include BoxContainer(30px);
+            @include CenterChild;
+            @include NoLine;
+            background: none;
+            cursor: pointer;
+        }
+    }
+
+    hr {
+        opacity: .5;
+    }
+
+    section {
+        max-height: 500px;
+        min-height: 350px;
+        overflow-y: scroll;
+        display: flex;
+        margin-top: $largeSize;
+
+        [loader-component] {
+            flex: 1;
+            display: flex;
+        }
+
+        #children_content {
+            flex: 1;
+            display: flex;
+            flex-flow: column;
+            gap: $largeSize;
+            list-style: none;
+
+            #child_content {
+                display: flex;
+                flex-flow: column;
+                gap: $mediumSize;
+
+                .top {
+                    display: flex;
+                    justify-content: space-between;
+                    border: solid 1px solid;
+
+                    &.blur {
+                        @include Disabled;
+                    }
+
+                    & > div {
+                        display: flex;
+                        align-items: center;
+                        gap: $mediumSize;
+
+                        b{
+                            text-transform: capitalize;
+                            font-size: $preferred_font_size;
+                        }
+                    }
+
+                    button {
+                        @include BoxContainer(25px);
+                        @include CenterChild;
+                        @include NoLine;
+                        border: solid 1px;
+                        border-radius: $smallSize;
+                        background-color: $white;
+
+                        &.active {
+                            background-color: $pallet_green;
+                            color: $white;
+                        }
+                    }
+                }
+
+                & > p {
+                    font-size: $preferred_font_size;
+                    color: $grey;
+                }
+            }
+        }
+    }
+
+    @media (min-width: 700px) {
+        @include CenteredModalBasicStyles(small);
+    }
+}

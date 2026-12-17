@@ -13,9 +13,12 @@ main[fade-loader-component] {
 
     .overlap {
         @include BoxContainer(100%);
+        @include CenterChild;
+        @include CapitalizeFirstLetter;
         background-image: linear-gradient(to right, $bg 0%, custom_transparentize($overlap_bg, -.8) 20%, $bg 50%, $bg 100%);
         background-size: 100% 150%;
         background-repeat: no-repeat;
+        color: $white;
         animation: shimmer 1s linear infinite;
 
         @keyframes shimmer {

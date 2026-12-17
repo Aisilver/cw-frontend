@@ -14,6 +14,10 @@ main [panel-acct-box-component] {
         align-items: center;
         cursor: pointer;
 
+        [user-pod-component] {
+            width: 40px;
+        }
+
         .info {
             @include CenterChild;
             flex: 1;
@@ -44,20 +48,27 @@ main [panel-acct-box-component] {
             display: flex;
             gap: $mediumSize;
 
+            [user-pod-component] {
+                width: 90px;
+            }
+
             .info {
                 flex: 1;
                 display: flex;
                 flex-flow: column;
                 gap: $smallSize;
-                justify-content: center;
+                justify-content: space-evenly;
+                font-size: $preferred_font_size;
+
 
                 b{
                     text-transform: capitalize;
                 }
 
                 p {
-                    @include CapitalizeFirstLetter;
-                    font-size: $preferred_font_size;
+                    @include TabletTemplate($pallet_green, $pallet_green);
+                    width: max-content;
+                    font-size: $mediumSize;
                 }
 
                 & > div {
@@ -73,6 +84,7 @@ main [panel-acct-box-component] {
             display: flex;
             justify-content: center;
             gap: $mediumSize;
+            font-size: $mediumSize;
         }
     }
 

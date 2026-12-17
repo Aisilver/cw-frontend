@@ -6,7 +6,11 @@ main [loader-modal-component] {
     display: flex;
     height: 250px;
 
-    @media (min-width: 1500px) {
+    [loader-component] {
+        flex: 1;
+    }
+
+    @media (min-width: 700px) {
         @include CenteredModalBasicStyles(small);
         height: 350px;
     }

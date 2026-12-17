@@ -32,3 +32,41 @@
         }
     }
 }
+
+@mixin Empty {
+    @include CenterChild;
+    height: 60px;
+    background-color: custom_transparentize($grey);
+    color: custom_transparentize($black);
+    border-radius: $largeSize;
+    border: dotted 4px $grey;
+    font-size: $largeSize;
+}
+
+@mixin OrderStatusTablet {
+    &:is(.pending) {
+        @include TabletTemplate($pallet_orange, $err);
+    }
+
+    &:is(.processing) {
+        @include TabletTemplate($grey, $black);
+    }
+
+    &:is(.completed) {
+        @include TabletTemplate($pallet_green, $pallet_green);
+    }
+}
+
+@mixin EnrolmentStatusTablet {
+    &:is(.pending) {
+        @include TabletTemplate($pallet_orange, $err);
+    }
+
+    &:is(.rejected) {
+        @include TabletTemplate($err, $err);
+    }
+
+    &:is(.confirmed) {
+        @include TabletTemplate($pallet_green, $pallet_green);
+    }
+}

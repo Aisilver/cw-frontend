@@ -3,6 +3,10 @@
 
 <template>
     <main loader-modal-component>
-        <loader-component ref="Loader"/>
+        <loader-component ref="Loader">
+            <template #content>
+                <section></section>
+            </template>
+        </loader-component>
     </main>
 </template>

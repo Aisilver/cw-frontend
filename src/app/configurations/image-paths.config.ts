@@ -65,5 +65,7 @@ export const APP_IMAGE_PATHs_CONFIGURATIONS = {
 
   MISSING_PIECE: AssetsPathBuilder({folder: "images", name: "undraw_missing-piece_ji4z", ext: "svg"}),
 
-  EMPTY: AssetsPathBuilder({folder: "images", name: "undraw_empty_4zx0", ext: "svg"})
+  EMPTY: AssetsPathBuilder({folder: "images", name: "undraw_empty_4zx0", ext: "svg"}),
+
+  EMPTY_CART: AssetsPathBuilder({folder: 'images', name: "undraw_empty-cart_574u", ext: "svg"})
 }

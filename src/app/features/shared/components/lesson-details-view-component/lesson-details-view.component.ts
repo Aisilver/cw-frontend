@@ -4,11 +4,13 @@ import type { Product } from "@shared/entities/product.entity.js";
 import { TextDeserializer } from "@/app/functions/text-deseralizer.func.ts";
 import iconComponent from "../icon-component/icon.component.vue";
 import userPodComponent from "../user-pod-component/user-pod.component.vue";
+import acctCasketComponent from "../acct-casket-component/acct-casket.component.vue";
 
 export default defineComponent({
     components: {
         imageComponent,
         iconComponent,
+        acctCasketComponent,
         userPodComponent
     },
 
@@ -31,7 +33,7 @@ export default defineComponent({
         }
     },
 
-    emits: ["studentSelected", "teacherSelected", "cta"],
+    emits: ["account_select", "cta"],
 
     setup(props) {
         const Lesson = ref<Product>(Object(props.lesson))
@@ -54,12 +56,8 @@ export default defineComponent({
             return TextDeserializer(str)
         },
 
-        SelectTeacher (teacherId: string) {
-            this.$emit("teacherSelected", teacherId)
-        },
-
-        SelectStudent (studentId: string) {
-            this.$emit("studentSelected", studentId)
+        SelectAccount(accountId: string){
+            this.$emit("account_select", accountId)
         }
     }
 })

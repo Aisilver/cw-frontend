@@ -3,7 +3,7 @@
 
 <template>
     <main panel-search-component>
-        <drop-down-component ref="DropDown" @opened="Search" @closed="OnDropClose">
+        <drop-down-component ref="DropDown" @opened="Search" @closed="OnDropClose" :exemptFromBottomMediaQueryFeature="true">
             <div class="search-container">
                 <div>
                     <iconComponent name="magnifying-glass"/>

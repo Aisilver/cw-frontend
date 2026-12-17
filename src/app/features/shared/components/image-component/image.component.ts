@@ -72,10 +72,6 @@ export default defineComponent({
       }
     },
 
-    async animateImgElement(duration = 3) {
-      if (this.ImgElement) await this.animator.from(this.ImgElement, { opacity: '0', duration })
-    },
-
     async loadImage() {
       if (!this.ImgElement) return
 
@@ -87,8 +83,6 @@ export default defineComponent({
         this.service.ImgRecord.set(String(finalSrc), true)
       } else {
         this.ImgElement.src = url ?? this.getDefaultImage()
-
-        this.animateImgElement(1)
       }
     },
 
@@ -115,8 +109,6 @@ export default defineComponent({
             this.ImgElement.src = url
           }),
       )
-
-      await this.animateImgElement()
 
       return url
     },

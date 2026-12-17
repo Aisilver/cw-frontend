@@ -59,10 +59,15 @@
                                         <p v-if="!hasEnrollments(lesson.enrollments)">None</p>
 
                                         <div v-if="hasEnrollments(lesson.enrollments)">
-                                            <userPodComponent 
-                                                v-for=" enrollment in getFirstFourStudents(lesson.enrollments)" 
-                                                :studentId="enrollment.studentId"
-                                                :key="enrollment._id"/>
+                                            <div v-for=" enrollment in getFirstFourStudents(lesson.enrollments)" :key="enrollment._id">
+                                                <acctCasketComponent :studentId="enrollment.studentId" v-slot="{ acct }">
+                                                
+                                                    <userPodComponent :acct="acct" :size="35" />
+                                                
+                                                </acctCasketComponent>
+                                            </div>
+
+                                            
                                         </div>
                                     </td>
 

@@ -1,0 +1,125 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [orders-component] {
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+    flex: 1;
+
+    & > header {
+        @include WhiteContainer;
+    }
+
+    & > section {
+        @include WhiteContainer; 
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        & > div {
+            display: flex;
+            justify-content: flex-end;
+
+            button {
+                @include ButtonTemplate;
+                display: flex;
+                align-items: center;
+                gap: $mediumSize;
+            }
+        }
+
+        [loader-component] {
+            flex: 1;
+        }
+
+        #main {
+            display: flex;
+
+            & > * {
+                flex: 1;
+            }
+            
+            table {
+                container-type: inline-size;
+                display: flex;
+                flex-flow: column;
+                gap: $mediumSize;
+                border: solid 1px $grey;
+                border-radius: $mediumSize;
+                padding: $mediumSize;
+
+                thead tr, #student_content {
+                    display: grid;
+                    grid-template-columns: minmax(300px, 1fr) minmax(60px, 1fr) minmax(80px, 1fr) 150px;
+                    column-gap: $mediumSize;
+                    border-bottom: solid $grey 1px;
+
+                    th, td {
+                        display: flex;
+                        align-items: center;
+                        padding: $mediumSize 0;
+                        text-transform: capitalize;
+                    }
+                }
+
+                thead tr {
+                    grid-template-rows: 45px;
+                    
+                    th {
+                        font-size: $preferred_font_size;
+                    }
+                }
+
+                tbody {
+                    display: flex;
+                    flex-flow: column;
+                    gap: $mediumSize;
+
+                    #student_content {
+                        .img-hold {
+                            gap: $mediumSize;
+
+                            b{
+                                text-transform: capitalize;
+                            }
+                        }
+
+                        button {
+                            @include ButtonTemplate;
+                        }
+                    } 
+                }
+            
+                @container (max-width: 700px) {
+                    thead tr, #student_content {
+                        grid-template-columns: minmax(250px, 1fr) minmax(80px, 1fr) 150px;
+                    
+                        th,td {
+                            &:nth-child(2) {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+
+                @container (max-width: 500px) {
+                    thead tr, #student_content {
+                        grid-template-columns: minmax(200px, 1fr) 120px;
+                    
+                        th,td {
+                            &:nth-child(3) {
+                                display: none;
+                            }
+
+                            button {
+                                padding: $mediumSize !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

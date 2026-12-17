@@ -14,6 +14,7 @@ import userPodComponent from '@/app/features/shared/components/user-pod-componen
 import dropDownComponent from '@/app/features/shared/components/drop-down-component/drop-down.component.vue'
 import { _DropDownService } from '@/app/features/shared/components/drop-down-component/services/drop-down.service'
 import { _GCModalService } from '@/app/features/shared/modals/g-centered-modal.service'
+import acctCasketComponent from '@/app/features/shared/components/acct-casket-component/acct-casket.component.vue'
 
 export default defineComponent({
   components: {
@@ -23,6 +24,7 @@ export default defineComponent({
     imageComponent,
     userPodComponent,
     dropDownComponent,
+    acctCasketComponent
   },
 
   setup() {

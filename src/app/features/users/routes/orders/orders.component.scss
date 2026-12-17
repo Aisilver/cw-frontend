@@ -1,0 +1,38 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [orders-component] {
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+    flex: 1;
+
+    & > header {
+        @include WhiteContainer;
+    }
+
+    & > section {
+        @include WhiteContainer;
+        flex: 1;
+        display: flex;
+
+        [loader-component] {
+            flex: 1;
+        }
+
+        #main {
+            display: flex;
+
+            & > * {
+                flex: 1;
+            }
+
+            ul {
+                list-style: none;
+                display: flex;
+                flex-flow: column;
+                gap: $mediumSize;
+            }            
+        }
+    }
+}

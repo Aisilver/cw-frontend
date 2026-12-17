@@ -63,12 +63,18 @@
             <div v-if="!hasTeachers" class="empty">No Teachers</div>
 
             <ul v-if="hasTeachers">
-                <li v-for="t_lesson in Lesson.teacherLessons" @click="$emit('teacherSelected', t_lesson.teacherId)">
+                <li v-for="t_lesson in Lesson.teacherLessons">
+                    <acctCasketComponent :teacherId="t_lesson.teacherId"  v-slot="{ acct, user }">
+                        <div id="teacher_content" @click="SelectAccount(acct?._id)">
+                            <div>
+                                <userPodComponent :acct="acct" :size="45"/>
 
-                    <userPodComponent :teacherId="t_lesson.teacherId" :showInfo="true"/>
+                                <b>{{ user?.firstName }}  {{ user?.lastName }}</b>
+                            </div>
                     
-                    <iconComponent name="user"/>
-                    
+                            <iconComponent name="user"/>
+                        </div>
+                    </acctCasketComponent>
                 </li>
             </ul>
         </section>
@@ -83,12 +89,18 @@
             <div v-if="!hasEnrolments" class="empty">No Students</div>
 
             <ul v-if="hasEnrolments">
-                <li v-for="student in Lesson.enrollments" @click="$emit('studentSelected', student.studentId)">
+                <li v-for="enrol in Lesson.enrollments">
+                    <acctCasketComponent :studentId="enrol.studentId" v-slot="{ acct, user }">
+                        <div id="student_content" @click="SelectAccount(acct?._id)">
+                            <div>
+                                <userPodComponent :acct="acct" :size="45"/>
 
-                    <userPodComponent :studentId="student.studentId" :showInfo="true"/>
+                                <b>{{ user?.firstName }}  {{ user?.lastName }}</b>
+                            </div>
 
-                    <p>Enrolled</p>
-                
+                            <p :class="enrol.status">{{ enrol.status }}</p>
+                        </div>
+                    </acctCasketComponent>
                 </li>
             </ul>
         </section>

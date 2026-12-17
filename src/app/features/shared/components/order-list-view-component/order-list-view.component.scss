@@ -1,0 +1,61 @@
+@use "/src/partial-styles/mixings" as *;
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/placeholders" as *;
+
+main [order-list-view-component] {
+    container-type: inline-size;
+    display: flex;
+    justify-content: space-between;
+    border: solid 1px $grey;
+    border-radius: $mediumSize;
+    padding: $mediumSize;
+
+    section {
+        display: flex;
+        flex-flow: column;
+
+        p {
+            font-size: $preferred_font_size;
+        }
+    }
+
+    .left {
+        justify-content: space-evenly;
+        gap: $mediumSize;
+
+        span {
+            @include OrderStatusTablet;
+        }
+    }
+
+    .right {
+        justify-content: space-between;
+        align-items: flex-end;
+
+        button {
+            @include ButtonTemplate($pallet_green, $white);
+            transition: .4s easex;
+
+            &:hover {
+                @include ButtonTemplate($white, $pallet_green);
+            } 
+        }
+    }
+
+    @container (max-width: 350px) {
+        .left {
+            font-size: $preferred_font_size;
+        }
+
+        .right {
+            b {
+                font-size: $preferred_font_size;
+            }   
+
+            button {
+                font-size: $mediumSize;
+                padding: $smallSize $mediumSize;
+            }
+        }
+    }
+}

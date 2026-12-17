@@ -1,0 +1,182 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [panel-base-component] {
+    @include WhiteContainer;
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+
+    header {
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize;
+
+        p {
+            span {
+                color: $primary;
+                font-weight: bold;
+                text-transform: capitalize;
+            }
+        }
+    }
+
+    hr{
+        opacity: .9;
+    }
+
+    .analytics{
+        width: 100%;
+        display: flex;
+
+        [loader-component] {
+            flex: 1;
+        }
+
+        .analytics-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: $largeSize * 3;
+
+            & > div {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: $largeSize * 2;
+                border: solid $grey 1px;
+                border-radius: $mediumSize;
+
+                .info {
+                    display: flex;
+                    flex-flow: column;
+                    gap: $mediumSize;
+                    
+                    b {
+                        font-size: $largeSize * 2;
+                    }
+
+                    p{
+                        font-size: $largeSize;
+                    }
+                }
+
+                .icon {
+                    [icon-component] {
+                        @include CenterChild;
+                        background-color: custom_transparentize($pallet_purple);
+                        border-radius: 50%;
+                        font-size: $largeSize * 2;
+                        color: $primary;
+                    }
+                }
+            }
+
+            @media (max-width: 1450px) {
+                padding: $largeSize;
+                gap: $largeSize;
+                
+                & > div {
+                    padding: $largeSize;
+                }
+
+                .info {
+                    b {
+                        font-size: $largeSize * 2;
+                    }
+
+                    p {
+                        font-size: $mediumSize + $smallSize;
+                    }
+                }
+
+                .icon {
+                    [icon-component] {
+                        @include BoxContainer(100px);
+                    }
+                }
+            }
+
+            @media (max-width: 1100px) {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                padding: $mediumSize;
+                gap: $mediumSize;
+
+                & > div {
+                    padding: $mediumSize;
+                
+                    .info {
+                        b {
+                            font-size: $largeSize;
+                        }
+
+                        p {
+                            font-size: $preferred_font_size;
+                        }
+                    }
+
+                    .icon {
+                        [icon-component] {
+                            @include BoxContainer(70px);
+                            font-size: $largeSize;
+                        }
+                    }
+                }
+            }
+
+            @media (max-width: 500px) {
+                padding: $mediumSize;
+                gap: $mediumSize;
+
+                & > div {
+                    padding: $mediumSize;
+                
+                    .info {
+                        b {
+                            font-size: $mediumSize + 7;
+                        }
+
+                        p {
+                            font-size: $preferred_font_size;
+                        }
+                    }
+
+                    .icon {
+                        [icon-component] {
+                            @include BoxContainer(40px);
+                            font-size: $mediumSize + $smallSize;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .orders {
+        display: flex;
+        flex-flow: column;
+        min-height: 400px;
+        gap: $largeSize;
+
+        .orders-content {
+            border: solid 1px $grey;
+            border-radius: $mediumSize;
+            padding: $mediumSize;
+            display: flex;
+
+            & > * {
+                flex: 1;
+            }
+
+            ul {
+                display: flex;
+                flex-flow: column;
+                gap: $largeSize;
+                list-style: none;
+            }
+        }
+    }
+}

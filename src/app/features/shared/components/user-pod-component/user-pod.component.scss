@@ -2,41 +2,10 @@
 
 main [user-pod-component] {
     display: flex;
-    width: max-content;
-
-    [loader-component] {
-        flex: 1;
-    }
-
-    #main {
-        display: flex;
-        align-items: center;
-        gap: $mediumSize;
-        
-        .img-hold {
-            display: flex;
-            border-radius: 50%;
-            overflow: hidden;
-            
-            [image-component] {
-                flex: 1;
-            }
-        }
+    border-radius: 50%;
+    overflow: hidden;
     
-        .info {
-            display: flex;
-            flex-flow: column;
-            justify-content: center;
-            gap: $smallSize;
-        
-            b{
-                text-transform: capitalize;
-            }
-        
-            p{
-                color: $pallet_purple;
-                font-size: $mediumSize;
-            }
-        }
+    [image-component] {
+        flex: 1;
     }
 }

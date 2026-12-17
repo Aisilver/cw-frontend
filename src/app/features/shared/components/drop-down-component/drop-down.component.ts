@@ -21,6 +21,10 @@ export default defineComponent({
 
         parentElement: {
             type: Object
+        },
+
+        exemptFromBottomMediaQueryFeature: {
+            type: Boolean
         }
     },
 
@@ -161,7 +165,7 @@ export default defineComponent({
 
             boundary = Number(parentElement?.getBoundingClientRect().bottom ?? window.innerHeight)
             
-            return isMobileView ? boundary - 150 : boundary
+            return isMobileView && !this.exemptFromBottomMediaQueryFeature ? boundary - 150 : boundary
         }
     },
 

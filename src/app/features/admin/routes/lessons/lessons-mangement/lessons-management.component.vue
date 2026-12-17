@@ -130,7 +130,7 @@
                 </dropDownComponent>
             </section>
 
-            <label>
+            <label v-if="!isEditMode">
                 <inputComponent :formContextKey="formKey" ref="SpacesModel">
                     <input 
                         type="number"

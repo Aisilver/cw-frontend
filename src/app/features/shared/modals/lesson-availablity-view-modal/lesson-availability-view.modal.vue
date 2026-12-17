@@ -64,7 +64,7 @@
                     </section>
 
                     <footer>
-                        <button @click="$props.onClose()">Close</button>
+                        <button @click="Close">Close</button>
                     </footer>
                 </main>
             </template>

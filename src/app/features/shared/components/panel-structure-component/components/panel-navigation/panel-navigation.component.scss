@@ -112,6 +112,7 @@ main [panel-navigation-component] {
             place-items: center;
             cursor: pointer;
             margin-left: $mediumSize * 2;
+            flex-shrink: 0;
             transition: .4s ease;
 
             &:hover {
@@ -158,11 +159,12 @@ main [panel-navigation-component] {
         ul {
             flex: 1;
             flex-flow: row;
-            justify-content: space-between;
+            justify-content: space-evenly;
             padding: 0px $mediumSize $mediumSize $mediumSize;
 
             li {
-                @include BoxContainer(30px);
+                width: 40px;
+                height: 25px;
                 @include CenterChild;
                 padding-left: 0px;
                 position: relative;

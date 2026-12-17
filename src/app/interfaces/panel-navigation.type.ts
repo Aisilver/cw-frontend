@@ -1,13 +1,11 @@
 import type { Roles } from "@shared/common"
 import type { IconConfig } from "./icon-configuration.type"
 
-export type PagesKeys = "/" | "lessons" | "orders" | "users"
+export type PanelNavigationNameConfig =  Partial<Record<Roles | 'any', string>>
 
-export type PanelNavigationNameConfig =  Partial<Record<Roles, string>>
+export type PanelNavigationIconConfig = Partial<Record<Roles | "any", IconConfig>>
 
-export type PanelNavigationIconConfig = Partial<Record<Roles, IconConfig>>
-
-export type PanelNavigationConfiguration = {
+export type PanelNavigationConfiguration <PagesKeys = string> = {
     nameConfig: PanelNavigationNameConfig,
     baseRoute: PagesKeys,
     active?: boolean,
@@ -15,7 +13,7 @@ export type PanelNavigationConfiguration = {
     iconConfig: PanelNavigationIconConfig
 }
 
-export type PanelNavigation = {
+export type PanelNavigation <PagesKeys = unknown> = {
     panelBaseRoute: string,
-    routes: PanelNavigationConfiguration []
+    routes: PanelNavigationConfiguration <PagesKeys> []
 }

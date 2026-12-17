@@ -1,0 +1,41 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [user-view-component] {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+
+    & > header {
+        @include WhiteContainer;
+    }
+
+    & > section {
+        @include WhiteContainer;
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+        gap: $largeSize;
+
+        & > header {
+            display: flex;
+            justify-content: flex-start;
+
+            button {
+                @include ButtonTemplate(transparent, $black);
+                display: flex;
+                align-items: center;
+                gap: $mediumSize;
+            }
+        }
+
+        #main {
+            display: flex;
+
+            & > * {
+                flex: 1;
+            }
+        }
+    } 
+}

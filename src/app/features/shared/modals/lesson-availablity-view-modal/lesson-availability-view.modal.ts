@@ -66,7 +66,11 @@ export default defineComponent({
       },
 
       CalculateOccupancyPercentage () {
-        this.OccupancyPercentage = (this.SpacesPurchased / this.lesson.totalSpaces) * 100
+        this.OccupancyPercentage = Math.floor((this.SpacesPurchased / this.lesson.totalSpaces) * 100)
+      },
+
+      Close () {
+        this.onClose(this.SpacesPurchased ?? undefined)
       }
     }
 })

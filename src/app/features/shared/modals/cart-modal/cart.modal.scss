@@ -1,0 +1,297 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [cart-modal] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;
+    padding: $largeSize $mediumSize;
+    min-height: 400px;
+
+    & > header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        & > div {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+            
+            h4 {
+                display: flex;
+                gap: $mediumSize;
+                align-items: center;
+            }
+
+            p {
+                font-size: $preferred_font_size
+            }
+        }
+
+        button {
+            @include NoLine;
+            @include CenterChild;
+            @include BoxContainer(35px);
+            background: none;
+            font-size: $preferred_font_size;
+            cursor: pointer;
+        }
+    }
+
+    & > section, [banner-component] {
+        flex: 1;
+    }
+
+    & > section {
+        display: flex;
+        flex-flow: column;
+        gap: $mediumSize * 2;
+
+        ul {
+            display: flex;
+            flex-flow: column;
+            list-style: none;
+            padding: $mediumSize;
+
+            li { 
+                display: flex;
+            }
+        }
+
+        .enrol-wrap {
+            overflow-y: scroll;
+            max-height: 250px;
+            gap: $largeSize;
+        
+            & > li {
+                flex-flow: column;
+                gap: $mediumSize * 2;
+                border: solid 1px $grey;
+                border-radius: $mediumSize;
+                padding: $mediumSize;
+
+                [lesson-casket-component] {
+                    height: 80px;
+
+                    #lesson_content{
+                        display: flex;
+                        gap: $largeSize;
+                        align-items: center;
+                    
+                        & > div {
+                            flex: 1;
+                            display: flex;
+                            gap: $largeSize;
+                            height: 100%;
+                        
+                            [image-component] {
+                                width: 140px;
+                                height: 100%;
+                                border-radius: $mediumSize;
+                            }
+
+                            .info {
+                                display: flex;
+                                flex-flow: column;
+                                justify-content: center;
+                                gap: $mediumSize;
+
+                                b, p{
+                                    @include CapitalizeFirstLetter;
+                                }
+
+                                p{
+                                    font-size: $preferred_font_size;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .stu-del-btn {
+                    @include NoLine;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background-color: $grey;
+                    border: solid 1px $grey;
+                    border-radius: $largeSize;
+                    height: 45px;
+                    gap: $mediumSize;
+                    cursor: pointer;
+                    transition: .3s ease;
+
+                    [icon-component] {
+                        color: $err;
+                    }
+
+                    &:hover {
+                        background-color: $err;
+                        color: $white;
+
+                        [icon-component] {
+                            color: $white;
+                        }
+                    }
+                }
+
+                .kids-wrap {
+                    display: flex;
+                    flex-flow: column;
+                    gap: 0px;
+                    margin-top: $mediumSize;
+
+                    & > header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+
+                        b{
+                            font-size: $preferred_font_size;
+                        }
+
+                        button {
+                            @include NoLine;
+                            @include CenterChild;
+                            @include CapitalizeFirstLetter;
+                            padding: $smallSize $mediumSize;
+                            border-radius: $smallSize;
+                            background-color: $grey;
+                            cursor: pointer;
+                        }
+                    }
+
+                    .kids-overlap {
+                        @include CollapsableContainer;
+
+                        ul {
+                            @include OverlappingContainer;
+                        }
+                    }
+
+                    .assigned-kids-container {
+                        @include CollapsableContainer;
+
+                        ul {
+                            padding: 0;
+
+                            li {         
+                                height: 70px;
+                                flex-flow: row;
+                                align-items: center;
+
+                                [acct-casket-component] {
+                                    flex: 1;
+                                    height: 100%;
+
+                                    #kid-content {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: $mediumSize;
+                                        text-transform: capitalize
+                                    }
+                                }
+
+                                & > button {
+                                    @include BoxContainer(50px);
+                                    @include CenterChild;
+                                    @include NoLine;
+                                    font-size: $mediumSize * 2;
+                                    color: $err;
+                                    background: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        footer {
+            display: flex;
+            flex-flow: column;
+            padding: 0 $mediumSize;
+            gap: $largeSize;
+
+            & > div {
+                display: flex;
+                justify-content: space-between;
+                margin: $mediumSize 0;
+
+                b:nth-child(2){
+                    font-size: $mediumSize * 2;
+                }
+            }
+
+            [loader-component] {
+                #btn-group {
+                    display: flex;
+                    gap: $largeSize;
+                    
+                    button {
+                        @include NoLine;
+                        flex: 1;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: $mediumSize;
+                        height: 45px;
+                        border-radius: $largeSize;
+
+                        &:nth-child(2){
+                            background-color: $primary;
+                            color: $white;
+                        }
+
+                        b{
+                            font-size: $preferred_font_size;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (min-height: 650px) {
+        .enrol-wrap {
+            max-height: 500px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        & > section {
+            b {
+                font-size: $preferred_font_size;
+            }
+
+            .enrol-wrap {
+
+                [lesson-casket-component] {
+                    #lesson_content {
+                        & > div {
+                            .info {
+                                b {
+                                    font-size: $preferred_font_size;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .stu-del-btn {
+                    height: 35px !important;
+                }
+            }
+
+            footer {
+                [loader-component] {
+                    #btn-group {
+                        gap: $mediumSize;
+                    }
+                }
+            }
+        }
+    }
+}

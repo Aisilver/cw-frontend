@@ -1,0 +1,161 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [users-lessons-component] {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    gap: $largeSize;    
+
+    header {
+        @include WhiteContainer;
+        text-transform: capitalize;
+    }
+
+    & > section {
+        @include WhiteContainer;
+        flex: 1;
+        display: flex;
+
+        [loader-component] {
+            flex: 1;
+
+            #main {
+                display: flex;
+
+                & > * {
+                    flex: 1;
+                }
+
+                table {
+                    container-type: inline-size;
+                    display: flex;
+                    flex-flow: column;
+                    gap: $mediumSize;
+                    border-radius: $mediumSize;
+                    border: solid 1px $grey;
+
+
+                    thead tr, tbody #lesson_content {
+                        display: grid;
+                        grid-template-columns: minmax(350px, 1fr) repeat(2, minmax(60px, 1fr)) 150px;
+
+                        th, td {
+                            display: flex;
+                            align-items: center;
+                            border-bottom: solid 1px $grey;
+                            padding-left: $mediumSize;
+                            padding-bottom: $smallSize;
+                            text-transform: capitalize;
+                        }
+                    }
+
+                    thead {
+                        tr {
+                            grid-template-rows: 45px;
+
+                            th {
+                                font-size: $preferred_font_size;
+                                text-align: start;
+                                text-transform: capitalize;
+                            }
+                        }
+                    }
+
+                    tbody {
+                        display: flex;
+                        flex-flow: column;
+                        gap: $largeSize;
+
+                        #lesson_content {
+                            .lesson-img {
+                                display: flex;
+                                gap: $mediumSize;
+
+                                [image-component] {
+                                    flex-shrink: 0;
+                                    width: 150px;
+                                    height: 80px;
+                                    border-radius: $mediumSize;
+                                }
+
+                                b {
+                                    text-transform: capitalize;
+                                    font-size: $preferred_font_size;
+                                }
+                            }
+
+                            button {
+                                @include ButtonTemplate;
+                                font-size: $preferred_font_size
+                            }
+                        }
+                    }
+
+                    @container (max-width: 700px) {
+                        thead tr, tbody #lesson_content {
+                            grid-template-columns: minmax(350px, 1fr) minmax(60px, 1fr) 150px;
+                            
+                            th,td {
+                                &:nth-child(3) {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+
+                    @container (max-width: 600px) {
+                        thead tr, tbody #lesson_content {
+                            grid-template-columns: minmax(350px, 1fr) 150px;
+                            
+                            th,td {
+                                &:nth-child(2) {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+
+                    @container (max-width: 600px) {
+                        thead tr, tbody #lesson_content {
+                            grid-template-columns: minmax(250px, 1fr) 150px;
+                            
+                            th,td {
+                                &:nth-child(2) {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+
+                    @container (max-width: 450px) {
+                        thead tr, tbody #lesson_content {
+                            grid-template-columns: minmax(150px, 1fr) 75px;
+                        }
+
+                        #lesson_content {
+                            .lesson-img {
+                                [image-component] {
+                                    width: 100px !important;
+                                    height: 50px !important;
+                                }
+
+                                b {
+                                    font-size: $mediumSize !important;
+                                }
+                            }
+
+                            td:has(button) {
+                                padding-left: 0px;
+                                button {
+                                    padding: $smallSize;
+                                    font-size: $mediumSize;
+                                }
+                            }
+                        }
+                    } 
+                }
+            }
+        }
+    } 
+}

@@ -1,6 +1,7 @@
 @use "/src/partial-styles/variables" as *;
 @use "/src/partial-styles/mixings" as *;
 @use "/src/partial-styles/functions" as *;
+@use "/src/partial-styles/placeholders" as *;
 
 main [lessons-details-view-component] {
     container-type: inline-size;
@@ -37,18 +38,8 @@ main [lessons-details-view-component] {
         }
     }
 
-    & > section {
-        max-width: 1000px;
-    }
-
     .empty {
-        @include CenterChild;
-        height: 150px;
-        background-color: custom_transparentize($grey);
-        color: $grey;
-        border-radius: $largeSize;
-        border: dotted 4px $grey;
-        font-size: $largeSize;
+        @include Empty;
     }
 
     .description {
@@ -152,25 +143,76 @@ main [lessons-details-view-component] {
 
             li {
                 display: flex;
-                justify-content: space-between;
-                align-items: center;
                 padding: $mediumSize;
                 border-radius: $smallSize;
                 list-style: none;
                 transition: .4s ease;
                 cursor: pointer;
 
+                [acct-casket-component] {
+                    flex: 1;
+                }
+
                 &:hover {
                     background-color: custom_transparentize($grey, -.7);
                 }
             }
+        }
 
-            p {
-                padding: $smallSize $mediumSize;
-                background-color: custom_transparentize($pallet_green, -.8);
-                color: $pallet_green;
-                border-radius: $mediumSize;
-                font-size: $preferred_font_size;
+        &.students {
+            li {
+                display: flex;
+
+                [acct-casket-component] {                
+                    #student_content {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+
+                        div {
+                            display: flex;
+                            gap: $mediumSize;
+                            align-items: center;
+
+                            b {
+                                text-transform: capitalize;
+                            }
+                        }
+                                        
+                        p {
+                            &:is(.confirmed) {
+                                @include TabletTemplate($pallet_green, $pallet_green);
+                            }
+
+                            &:is(.pending) {
+                                @include TabletTemplate($pallet_orange, $err);
+                            }
+
+                            &:is(.rejected) {
+                                @include TabletTemplate($err, $err);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.teachers {
+            li {
+
+                [acct-casket-component] {
+                    #teacher_content {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+
+                        div {
+                            display: flex;
+                            gap: $mediumSize;
+                            align-items: center;
+                        }
+                    }
+                }
             }
         }
     }
@@ -221,6 +263,20 @@ main [lessons-details-view-component] {
                     font-size: $mediumSize;
                 }
             }
+
+            #teacher_content, #student_content {
+                &#student_content {
+                    p {
+                        font-size: $mediumSize;
+                    }
+                }
+
+                div {
+                    b {
+                        font-size: $preferred_font_size;
+                    }
+                }
+            } 
         }
     }
 }

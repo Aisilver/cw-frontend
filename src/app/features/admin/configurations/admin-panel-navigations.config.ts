@@ -1,6 +1,8 @@
 import type { PanelNavigation } from '../../../interfaces/panel-navigation.type'
 
-export const ADMIN_PANEL_NAVIGATIONS_CONFIGURATIONS: PanelNavigation = {
+type AdminPagesKeys = "/" | "lessons" | "orders" | "users"
+
+export const ADMIN_PANEL_NAVIGATIONS_CONFIGURATIONS: PanelNavigation <AdminPagesKeys> = {
   panelBaseRoute: "panel",
 
   routes: [
@@ -45,19 +47,6 @@ export const ADMIN_PANEL_NAVIGATIONS_CONFIGURATIONS: PanelNavigation = {
           name: 'book-open',
         },
       },
-    },
-
-    {
-      nameConfig: {
-        "admin": "orders"
-      },
-      baseRoute: 'orders',
-      accessibility: ['admin'],
-      iconConfig: {
-        admin: {
-          name: 'shopping-bag',
-        },
-      },
-    },
+    }
   ]
 }

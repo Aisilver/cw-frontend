@@ -1,0 +1,60 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [lesson-list-view-component] {
+    container-type: inline-size;
+    display: flex;
+    gap: $largeSize;
+    width: 100%;
+
+    [loader-component] {
+        flex: 1;
+    }
+
+    .main {
+        display: flex;
+        gap: $largeSize;
+        align-items: center;
+
+        [image-component] {
+            width: 150px;
+            height: 100%;
+            border-radius: $mediumSize;
+        }
+
+        .info {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+            text-transform: capitalize;
+
+            p{
+                font-size: $preferred_font_size;
+                text-transform: capitalize;
+            }
+        }
+    }
+
+    @container (max-width: 300px) {
+        .main {
+            gap: $mediumSize;
+
+            [image-component] {
+                width: 80px;
+                height: 40px;
+            }
+
+            .info {
+                gap: $smallSize;
+
+                b {
+                    font-size: $mediumSize;
+                }
+
+                p {
+                    font-size: $mediumSize !important;
+                }
+            }
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { AutoLoginGuard } from './guards/auto-login.guard.ts'
 import { AuthAutoLoginGuard } from './guards/auth-auto-login.guard.ts'
+import { AdminPanelGuard } from './guards/admin-panel.guard.ts'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -29,7 +30,7 @@ const router = createRouter({
     {
       path: "/panel",
       component: () => import("../app/features/admin/admin-panel.component.vue"),
-      beforeEnter: AutoLoginGuard,
+      beforeEnter: [AutoLoginGuard, AdminPanelGuard],
       children: [
         {
           path: "/panel",
@@ -59,22 +60,54 @@ const router = createRouter({
         },
         {
           path: "/panel/users",
-          component: () => import("../app/features/admin/routes/users/users.component.vue"),
-          children: [
-            {
-              path: "/panel/users",
-              component: () => import("../app/features/admin/routes/users/routes/users-page/users-page.component.vue")
-            },
-            {
-              path: "/panel/users/users-view",
-              component: () => import("../app/features/admin/routes/users/routes/users-view/users-view.component.vue")
-            },
-            {
-              path: "/panel/users/users-view/:userId",
-              component: () => import("../app/features/admin/routes/users/routes/users-view/users-view.component.vue")
-            }
-          ]
+          component: () => import("../app/features/admin/routes/users-page/users-page.component.vue"),
+        },
+
+        {
+          path: "/panel/view-user/:accountId",
+          component: () => import("../app/features/shared/components/users-view-component/users-view.component.vue")
         }
+      ]
+    },
+
+    {
+      path: "/:username", 
+      component: () => import("../app/features/users/users-panel.component.vue"),
+      beforeEnter: AutoLoginGuard,
+      children: [
+        {
+          path: "/:username", 
+          component: () => import("../app/features/users/routes/base/users-panel-base.component.vue")
+        },
+        {
+          path: "/:username/orders",
+          component: () => import("../app/features/users/routes/orders/orders.component.vue")
+        },
+
+        {
+          path: "/:username/my-lessons",
+          component: () => import("../app/features/users/routes/users-lessons/users-lessons.component.vue")
+        },
+
+        {
+          path: "/:username/my-kids",
+          component: () => import("../app/features/users/routes/my-kids/my-kids.component.vue")
+        },
+
+        {
+          path: "/:username/lesson/:lessonId",
+          component: () => import("../app/features/users/routes/users-lesson-view/users-lesson-view.component.vue")
+        },
+
+        {
+          path: "/:username/user-view/",
+          component: () => import("../app/features/shared/components/users-view-component/users-view.component.vue")
+        },
+
+        {
+          path: "/:username/user-view/:accountId",
+          component: () => import("../app/features/shared/components/users-view-component/users-view.component.vue")
+        },
       ]
     }
   ],

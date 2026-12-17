@@ -1,0 +1,103 @@
+@use "/src/partial-styles/variables" as *;
+@use "/src/partial-styles/mixings" as *;
+
+main [register-new-child-modal] {
+    @include CenteredModalBasicStyles(medium);
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: $largeSize;
+    padding-top: $largeSize;
+    overflow-y: scroll;
+
+    & > header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0px $mediumSize;
+
+        button {
+            @include BoxContainer(30px);
+            @include CenterChild;
+            @include NoLine;
+            background: none;
+            cursor: pointer;
+            font-size: $mediumSize + 6;
+        }
+    }
+
+    & > section {
+        flex: 1;
+        position: relative;
+        padding: $smallSize;
+        border-radius: 50%;
+        border: solid 1px $primary;
+
+        [image-component] {
+            @include BoxContainer(150px);
+            border-radius: inherit;
+        }
+
+        .upload-btn-container {
+            @include BoxContainer(40px);
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            display: flex;
+            border-radius: 50%;
+
+            [loader-component] {
+                flex: 1;
+
+                #btn {
+                    @include WhiteContainer;
+                    @include CenterChild;
+                    @include NoLine;
+                    color: $primary;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+
+    .err-msg {
+        @include CapitalizeFirstLetter;
+        padding: $smallSize $largeSize;
+        color: $white;
+        background-color: $err;
+        font-size: $preferred_font_size;
+        border-radius: $mediumSize;
+    }
+
+    [form-component] {
+        width: 100%;
+        max-width: 500px;
+
+        .radio-label {
+            display: flex;
+            flex-flow: column;
+            gap: $mediumSize;
+            font-size: $preferred_font_size;
+
+            & > div {
+                display: flex;
+                gap: $largeSize;
+
+                & > div {
+                    display: flex;
+                    gap: $mediumSize;
+                }
+            }
+        }
+
+        #subButton {
+            @include ButtonTemplate;
+            height: 45px;
+
+            &.disabled {
+                @include Disabled;
+            }
+        }
+    }
+}
