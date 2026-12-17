@@ -6,9 +6,9 @@ export async function AdminPanelGuard (to: RouteLocationNormalizedGeneric, from:
     const userService = InjectService(_UserService)
 
     try {
-        const {admin} = userService.MyAccount
+        const {adminId} = userService.MyAccount
 
-        if(!admin) throw Error
+        if(!adminId) throw Error
 
         userService.onSwitchToAdmin()
 
