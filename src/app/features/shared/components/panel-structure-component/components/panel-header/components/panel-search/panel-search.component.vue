@@ -10,7 +10,7 @@
                 </div>
             
                 <label>
-                    <input type="text" placeholder="Try to searching..." name="search" v-model="Searchtext" @input="OnInput">
+                    <input type="text" placeholder="Searching..." name="search" v-model="Searchtext" @input="OnInput">
                 </label>
             </div>
 
